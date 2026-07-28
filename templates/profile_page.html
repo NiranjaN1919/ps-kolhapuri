@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Profile | PS KOLHAPURI</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400&amp;family=Manrope:wght@300;400;500;600;700;800&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@100..900&amp;family=Playfair+Display:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-surface": "#1c1b1b",
+                    "on-error-container": "#93000a",
+                    "inverse-primary": "#ffb68c",
+                    "surface-container-lowest": "#ffffff",
+                    "on-tertiary-container": "#f2c97e",
+                    "inverse-on-surface": "#f3f0ef",
+                    "surface-dim": "#dcd9d9",
+                    "outline-variant": "#dac2b6",
+                    "on-secondary-container": "#fffbff",
+                    "background": "#fcf9f8",
+                    "on-secondary-fixed": "#410003",
+                    "inverse-surface": "#313030",
+                    "on-secondary-fixed-variant": "#930010",
+                    "primary-container": "#8b4513",
+                    "surface": "#fcf9f8",
+                    "outline": "#877369",
+                    "on-primary-container": "#ffc29f",
+                    "on-tertiary-fixed": "#261900",
+                    "secondary": "#b6171e",
+                    "on-primary-fixed": "#321200",
+                    "surface-container-highest": "#e5e2e1",
+                    "secondary-container": "#da3433",
+                    "on-background": "#1c1b1b",
+                    "error-container": "#ffdad6",
+                    "on-primary-fixed-variant": "#753401",
+                    "tertiary": "#563c00",
+                    "secondary-fixed-dim": "#ffb3ac",
+                    "error": "#ba1a1a",
+                    "surface-tint": "#934b19",
+                    "on-tertiary": "#ffffff",
+                    "surface-container-low": "#f6f3f2",
+                    "primary-fixed": "#ffdbc9",
+                    "on-primary": "#ffffff",
+                    "secondary-fixed": "#ffdad6",
+                    "on-surface-variant": "#54433a",
+                    "surface-container-high": "#eae7e7",
+                    "on-tertiary-fixed-variant": "#5d4201",
+                    "tertiary-fixed": "#ffdea5",
+                    "surface-bright": "#fcf9f8",
+                    "tertiary-container": "#705313",
+                    "surface-container": "#f0eded",
+                    "on-error": "#ffffff",
+                    "primary": "#6c2f00",
+                    "tertiary-fixed-dim": "#e9c176",
+                    "surface-variant": "#e5e2e1",
+                    "primary-fixed-dim": "#ffb68c",
+                    "on-secondary": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "gutter": "24px",
+                    "unit": "8px",
+                    "margin-mobile": "20px",
+                    "container-max": "1280px",
+                    "section-padding": "120px",
+                    "margin-desktop": "64px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Playfair Display"],
+                    "headline-lg-mobile": ["Playfair Display"],
+                    "headline-lg": ["Playfair Display"],
+                    "body-lg": ["Manrope"],
+                    "display-hero": ["Playfair Display"],
+                    "body-md": ["Manrope"],
+                    "label-caps": ["Manrope"]
+            },
+            "fontSize": {
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                    "headline-lg": ["48px", {"lineHeight": "56px", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "display-hero": ["84px", {"lineHeight": "90px", "letterSpacing": "-0.02em", "fontWeight": "900"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .active-nav-indicator {
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 4px;
+            height: 24px;
+            background-color: #6c2f00;
+        }
+        .text-stroke {
+            -webkit-text-stroke: 1px rgba(108, 47, 0, 0.15);
+            color: transparent;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md overflow-x-hidden">
+<div class="px-6 py-4 bg-surface border-b border-outline-variant/20 hidden md:block">
+    <a href="{{ url_for('index') }}" class="flex items-center gap-3">
+        <img src="{{ url_for('static', filename='logo.svg') }}" alt="Prasad Shoes Logo" class="h-10 w-10 object-contain"/>
+        <span class="font-headline-md text-headline-md font-bold text-primary">PS Kolhapuri</span>
+    </a>
+</div>
+<!-- Desktop Side Navigation (Authority: JSON & Design System) -->
+<aside class="hidden md:flex flex-col h-full w-80 fixed left-0 top-0 border-r border-outline-variant/30 z-50 p-8 space-y-12" style="background-color: rgb(215, 186, 157);">
+<div class="flex flex-col items-center space-y-4">
+<div class="text-center">
+<h2 class="font-headline-md text-headline-md text-primary">Welcome, {{ user_name }}</h2>
+<p class="font-body-md text-on-surface-variant italic">Crafting your heritage</p>
+</div>
+</div>
+<nav class="flex-grow space-y-2"><!-- Order History -->
+<a class="flex items-center space-x-4 px-4 py-3 text-on-surface-variant hover:bg-surface-container-highest transition-all rounded-lg group" href="#">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform">package_2</span>
+<span class="font-body-md">Order History</span>
+</a>
+<!-- Account Settings (Active) -->
+<a class="flex items-center space-x-4 px-4 py-3 bg-primary-container text-on-primary-container font-bold rounded-lg relative overflow-hidden" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-body-md">Account Settings</span>
+<div class="absolute right-0 top-0 h-full w-1 bg-secondary"></div>
+</a>
+<!-- Help Center -->
+<a class="flex items-center space-x-4 px-4 py-3 text-on-surface-variant hover:bg-surface-container-highest transition-all rounded-lg group" href="#">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform">support</span>
+<span class="font-body-md">Help Center</span>
+</a>
+<!-- My Cart -->
+<a class="flex items-center space-x-4 px-4 py-3 text-on-surface-variant hover:bg-surface-container-highest transition-all rounded-lg group" href="#">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform">shopping_cart</span>
+<span class="font-body-md">My Cart</span>
+</a>
+<!-- Favorites -->
+<a class="flex items-center space-x-4 px-4 py-3 text-on-surface-variant hover:bg-surface-container-highest transition-all rounded-lg group" href="#">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform">favorite</span>
+<span class="font-body-md">Favorites</span>
+</a></nav>
+<a href="{{ url_for('logout') }}" class="mt-auto flex items-center justify-center space-x-2 w-full py-3 border border-primary text-primary hover:bg-primary hover:text-white transition-all font-label-caps uppercase tracking-widest text-label-caps rounded-lg">
+<span class="">Log Out</span>
+</a>
+</aside>
+<!-- Top Bar for Mobile -->
+<header class="md:hidden fixed top-0 w-full z-50 bg-surface/90 backdrop-blur-md px-6 py-4 flex justify-between items-center">
+<span class="font-headline-md text-headline-md tracking-widest text-primary">KOLHAPURI</span>
+<div class="flex items-center space-x-4">
+<span class="material-symbols-outlined text-primary">shopping_cart</span>
+<span class="material-symbols-outlined text-primary">person</span>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="md:ml-80 min-h-screen pt-20 md:pt-0 pb-32">
+<div class="max-w-6xl mx-auto px-6 md:px-16 py-12 md:py-24">
+<!-- User Header -->
+<section class="flex flex-col md:flex-row md:items-end justify-between border-b border-outline-variant pb-12 mb-16 gap-8 transition-all duration-700 ease-out opacity-100 translate-y-0">
+<div class="space-y-4">
+<div class="flex items-center gap-4">
+<span class="bg-primary-container text-on-primary-container px-3 py-1 font-label-caps text-[10px] tracking-widest uppercase rounded">Patron of Craft</span>
+<span class="font-label-caps text-label-caps text-secondary flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+                            Member since 1942
+                        </span>
+</div>
+<h1 class="font-display-hero text-headline-lg-mobile md:text-display-hero leading-tight text-primary">Artisan Rohan</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl">Curating a legacy of authentic Kolhapuri craftsmanship, one step at a time.</p>
+</div>
+<div class="hidden lg:block relative">
+<span class="absolute -top-16 -right-8 text-[120px] font-black text-stroke opacity-10 select-none">1942</span>
+</div>
+</section>
+<!-- Grid Layout for Main Content -->
+<section class="bg-white rounded-xl shadow-sm border border-outline-variant/20 overflow-hidden transition-all duration-700 ease-out opacity-100 translate-y-0">
+<div class="p-8 border-b border-outline-variant/10 bg-surface-container-low">
+<h3 class="font-headline-md text-headline-md text-primary">Account Settings</h3>
+<p class="font-body-md text-on-surface-variant">Manage your personal information and artisan profile</p>
+</div>
+<div class="p-8 space-y-8">
+<form class="grid grid-cols-1 md:grid-cols-2 gap-8" action="{{ url_for('profile') }}" method="POST">
+<div class="space-y-1">
+<p class="font-label-caps text-label-caps text-secondary uppercase tracking-widest">Full Name</p>
+<input name="fullname" class="w-full bg-surface-container-low border border-outline-variant/30 rounded-lg px-4 py-3 font-headline-md text-[20px] text-on-surface" value="{{ user_name or 'Artisan' }}" required />
+</div>
+<div class="space-y-1">
+<p class="font-label-caps text-label-caps text-secondary uppercase tracking-widest">Mobile Number</p>
+<input name="mobile" class="w-full bg-surface-container-low border border-outline-variant/30 rounded-lg px-4 py-3 font-headline-md text-[20px] text-on-surface" value="{{ mobile or '' }}" placeholder="+91 98765 43210" />
+</div>
+<div class="space-y-1">
+<p class="font-label-caps text-label-caps text-secondary uppercase tracking-widest">Email Address</p>
+<input name="email" type="email" class="w-full bg-surface-container-low border border-outline-variant/30 rounded-lg px-4 py-3 font-headline-md text-[20px] text-on-surface" value="{{ user_email or 'user@example.com' }}" required />
+</div>
+<div class="space-y-1">
+<p class="font-label-caps text-label-caps text-secondary uppercase tracking-widest">Primary Address</p>
+<textarea name="address" rows="3" class="w-full bg-surface-container-low border border-outline-variant/30 rounded-lg px-4 py-3 font-body-lg text-on-surface" placeholder="123 Heritage Street, Kolhapur">{{ address or '12/B, Weaver\'s Lane, Old Kolhapur, Maharashtra - 416012' }}</textarea>
+</div>
+<div class="md:col-span-2 pt-8 border-t border-outline-variant/10 flex justify-end">
+<button type="submit" class="flex items-center space-x-2 px-6 py-3 bg-primary text-white hover:bg-secondary transition-all font-label-caps uppercase tracking-widest text-label-caps rounded-lg shadow-sm">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+<span>Save Details</span>
+</button>
+</div>
+</form>
+</div>
+</section>
+</div>
+</main>
+<!-- Mobile Navigation (Authority: JSON & Design System) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-3 pb-safe bg-surface border-t border-outline-variant/30">
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:opacity-80 transition-opacity" href="#">
+<span class="material-symbols-outlined">history_edu</span>
+<span class="font-label-caps text-[10px] uppercase">Heritage</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:opacity-80 transition-opacity" href="#">
+<span class="material-symbols-outlined">storefront</span>
+<span class="font-label-caps text-[10px] uppercase">Shop</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:opacity-80 transition-opacity" href="#">
+<span class="material-symbols-outlined">favorite</span>
+<span class="font-label-caps text-[10px] uppercase">Favorites</span>
+</a>
+<!-- Mapping Profile to current page -->
+<a class="flex flex-col items-center justify-center text-secondary font-bold hover:opacity-80 transition-opacity" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">person</span>
+<span class="font-label-caps text-[10px] uppercase">Profile</span>
+</a>
+</nav>
+<script>
+        // Smooth reveal animations
+        document.addEventListener('DOMContentLoaded', () => {
+            const sections = document.querySelectorAll('section, .grid > div');
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('opacity-100', 'translate-y-0');
+                        entry.target.classList.remove('opacity-0', 'translate-y-10');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            sections.forEach(section => {
+                section.classList.add('transition-all', 'duration-700', 'ease-out', 'opacity-0', 'translate-y-10');
+                observer.observe(section);
+            });
+        });
+
+        // Micro-interactions for navigation
+        const navItems = document.querySelectorAll('aside nav a');
+        navItems.forEach(item => {
+            item.addEventListener('mousedown', () => {
+                item.style.transform = 'scale(0.95)';
+            });
+            item.addEventListener('mouseup', () => {
+                item.style.transform = 'scale(1)';
+            });
+            item.addEventListener('mouseleave', () => {
+                item.style.transform = 'scale(1)';
+            });
+        });
+    </script>
+</body></html>

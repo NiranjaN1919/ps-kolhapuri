@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>{% block title %}PS Kolhapuri | Heritage Handcrafted Footwear{% endblock %}</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet"/>
+    
+    <!-- Google Material Symbols -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    
+    <!-- Tailwind CSS with Forms and Container Queries -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-fixed-variant": "#5d4201",
+                        "surface-container-highest": "#e5e2e1",
+                        "outline-variant": "#dac2b6",
+                        "tertiary-fixed": "#ffdea5",
+                        "on-secondary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "on-secondary-fixed": "#410003",
+                        "background": "#fcf9f8",
+                        "tertiary": "#563c00",
+                        "on-background": "#1c1b1b",
+                        "secondary": "#b6171e",
+                        "tertiary-fixed-dim": "#e9c176",
+                        "on-surface-variant": "#54433a",
+                        "primary-fixed-dim": "#ffb68c",
+                        "primary-fixed": "#ffdbc9",
+                        "primary-container": "#8b4513",
+                        "secondary-fixed-dim": "#ffb3ac",
+                        "tertiary-container": "#705313",
+                        "on-surface": "#1c1b1b",
+                        "surface-dim": "#dcd9d9",
+                        "on-tertiary-container": "#f2c97e",
+                        "on-primary": "#ffffff",
+                        "surface": "#D4AF8A",
+                        "inverse-surface": "#313030",
+                        "inverse-primary": "#ffb68c",
+                        "on-primary-fixed": "#321200",
+                        "error-container": "#ffdad6",
+                        "on-secondary-fixed-variant": "#930010",
+                        "on-primary-container": "#ffc29f",
+                        "primary": "#6c2f00",
+                        "surface-container": "#f0eded",
+                        "surface-variant": "#e5e2e1",
+                        "on-tertiary-fixed": "#261900",
+                        "on-secondary-container": "#fffbff",
+                        "surface-container-low": "#f6f3f2",
+                        "on-primary-fixed-variant": "#753401",
+                        "surface-container-high": "#eae7e7",
+                        "secondary-fixed": "#ffdad6",
+                        "on-tertiary": "#ffffff",
+                        "surface-bright": "#fcf9f8",
+                        "on-error-container": "#93000a",
+                        "surface-tint": "#934b19",
+                        "error": "#ba1a1a",
+                        "inverse-on-surface": "#f3f0ef",
+                        "outline": "#877369"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "section-padding": "120px",
+                        "gutter": "24px",
+                        "container-max": "1280px",
+                        "unit": "8px",
+                        "margin-desktop": "64px",
+                        "margin-mobile": "20px"
+                    },
+                    "fontFamily": {
+                        "display-hero": ["Playfair Display"],
+                        "body-md": ["Manrope"],
+                        "label-caps": ["Manrope"],
+                        "headline-lg": ["Playfair Display"],
+                        "headline-md": ["Playfair Display"],
+                        "headline-lg-mobile": ["Playfair Display"],
+                        "body-lg": ["Manrope"]
+                    },
+                    "fontSize": {
+                        "display-hero": ["84px", { "lineHeight": "90px", "letterSpacing": "-0.02em", "fontWeight": "900" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "700" }],
+                        "headline-lg": ["48px", { "lineHeight": "56px", "fontWeight": "700" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["32px", { "lineHeight": "40px", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }]
+                    }
+                },
+            },
+        }
+    </script>
+    
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        .hero-gradient {
+            background: transparent 
+        }
+        .category-card:hover .category-image {
+            transform: scale(1.05);
+        }
+        .product-card {
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+        .product-card:hover {
+            transform: translateY(-8px);
+        }
+        body{
+            background: linear-gradient(
+                90deg,
+                #D4AF8A 0%,
+                #D4AF8A 10%,
+                #D4AF8A 22%,
+                #D4AF8A 50%,
+                #D4AF8A 78%,
+                #D4AF8A 90%,
+                #D4AF8A 100%
+                ) !important;
+        }
+    
+</style>
+    {% block extra_head %}{% endblock %}
+</head>
+<body class="font-body-md text-on-surface overflow-x-hidden min-h-screen flex flex-col justify-between">
+
+    <!-- Top Navigation Bar -->
+    <nav class="fixed top-0 w-full z-40  backdrop-blur-md border-b border-outline-variant/30">
+        <div class="flex justify-between items-center h-20 px-4 md:px-margin-desktop max-w-container-max mx-auto">
+            <a href="{{ url_for('index') }}" class="flex items-center gap-3">
+                <img alt="Prasad Shoes Logo" class="h-10 w-10 object-contain text-primary" src="{{ url_for('static', filename='logo.svg') }}"/>
+                <span class="font-display-hero text-headline-md tracking-tighter text-primary">PS Kolhapuri</span>
+            </a>
+            
+            <div class="hidden md:flex gap-8">
+                <a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors uppercase" href="{{ url_for('index') }}#collection">Collection</a>
+                <a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors uppercase" href="{{ url_for('index') }}#heritage">Heritage</a>
+                <a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors uppercase" href="{{ url_for('index') }}#about">Our Story</a>
+            </div>
+            
+            <div class="flex items-center gap-6">
+                <!-- User Account Info -->
+                {% if user_name %}
+                    <div class="relative group">
+                        <button class="flex items-center gap-2 font-label-caps text-[12px] text-primary focus:outline-none">
+                            <span class="material-symbols-outlined">person</span>
+                            <span class="hidden sm:inline">{{ user_name.split()[0] }}</span>
+                        </button>
+                        <div class="absolute right-0 mt-2 w-48 bg-white border border-outline-variant/30 rounded-lg shadow-xl py-2 hidden group-hover:block z-50">
+                            <span class="block px-4 py-2 text-xs text-on-surface-variant uppercase tracking-wider">Signed in as <br><strong class="text-on-surface">{{ user_name }}</strong></span>
+                            <hr class="my-1 border-outline-variant/20">
+                            <a href="{{ url_for('logout') }}" class="block px-4 py-2 text-sm text-secondary hover:bg-surface-container-low transition-colors">Sign Out</a>
+                        </div>
+                    </div>
+                {% else %}
+                    <a href="{{ url_for('login') }}" class="material-symbols-outlined cursor-pointer text-on-surface hover:text-primary transition-colors" title="Login">person</a>
+                {% endif %}
+                
+                <!-- Shopping Cart Icon -->
+                <div class="relative cursor-pointer group" onclick="toggleCartDrawer()">
+                    <span class="material-symbols-outlined text-primary hover:scale-110 transition-transform">shopping_bag</span>
+                    <span id="cart-badge" class="absolute -top-2 -right-2 bg-secondary text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center font-bold {% if not cart_count or cart_count == 0 %}hidden{% endif %}">
+                        {{ cart_count or 0 }}
+                    </span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content wrapper with top spacing for fixed nav -->
+    <div class="pt-20 flex-grow">
+        <!-- Toast Notification Area -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="max-w-container-max mx-auto px-4 md:px-margin-desktop mt-4">
+                    {% for category, message in messages %}
+                        <div class="p-4 mb-4 rounded-lg {% if category == 'error' %}bg-error-container text-on-error-container{% else %}bg-primary-fixed text-on-primary-fixed-variant{% endif %} flex justify-between items-center shadow-sm">
+                            <span class="font-body-md">{{ message }}</span>
+                            <button onclick="this.parentElement.remove()" class="material-symbols-outlined hover:opacity-70">close</button>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </div>
+
+    <!-- Sliding Cart Drawer (Overlay + Drawer) -->
+    <div id="cart-drawer-overlay" class="fixed inset-0 bg-black/50 z-50 opacity-0 pointer-events-none transition-opacity duration-300" onclick="toggleCartDrawer()"></div>
+    <div id="cart-drawer" class="fixed top-0 right-0 h-screen w-full sm:w-[450px] bg-surface-bright shadow-2xl z-50 translate-x-full transition-transform duration-300 flex flex-col">
+        <!-- Drawer Header -->
+        <div class="h-20 border-b border-outline-variant/30 px-6 flex justify-between items-center flex-shrink-0">
+            <h3 class="font-headline-md text-primary">Your Collection</h3>
+            <button class="material-symbols-outlined text-outline hover:text-primary text-2xl" onclick="toggleCartDrawer()">close</button>
+        </div>
+        
+        <!-- Cart Items (Scrollable) -->
+        <div id="cart-items-container" class="flex-grow overflow-y-auto p-6 space-y-6">
+            <!-- Dynamically populated via Javascript -->
+            <div class="text-center text-on-surface-variant/70 py-12">
+                <span class="material-symbols-outlined text-4xl mb-4">shopping_bag</span>
+                <p>Your shopping bag is empty.</p>
+            </div>
+        </div>
+        
+        <!-- Drawer Footer -->
+        <div class="border-t border-outline-variant/30 p-6 space-y-4 bg-surface-container-low flex-shrink-0">
+            <div class="flex justify-between items-center font-body-lg">
+                <span class="font-bold">Total:</span>
+                <span id="cart-total-price" class="font-display-hero text-headline-md text-primary">₹0</span>
+            </div>
+            
+            <button id="checkout-btn" class="w-full bg-secondary text-white font-label-caps text-label-caps py-5 rounded-lg hover:bg-secondary-container transition-all active:scale-[0.98] tracking-widest uppercase" onclick="checkoutCart()">
+                SECURE CHECKOUT
+            </button>
+        </div>
+    </div>
+
+    <!-- Global Footer -->
+    <footer class="container-low py-12 border-t border-outline-variant/20">
+        <div class="max-w-container-max mx-auto px-4 md:px-margin-desktop flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="text-on-surface-variant font-label-caps text-[11px] tracking-widest uppercase">
+                © 2026 Prasad Shoes. Handcrafted in Kolhapur.
+            </div>
+            <div class="flex gap-8 text-[11px] font-label-caps tracking-wider uppercase text-outline">
+                <a class="hover:text-primary transition-colors" href="#">Privacy Policy</a>
+                <a class="hover:text-primary transition-colors" href="#">Shipping & Return</a>
+                <a class="hover:text-primary transition-colors" href="#">Contact Us</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Management Script -->
+    <script>
+        function toggleCartDrawer() {
+            const overlay = document.getElementById('cart-drawer-overlay');
+            const drawer = document.getElementById('cart-drawer');
+            
+            if (drawer.classList.contains('translate-x-full')) {
+                // Open
+                overlay.classList.remove('pointer-events-none');
+                overlay.classList.add('opacity-100');
+                drawer.classList.remove('translate-x-full');
+                loadCartDetails();
+            } else {
+                // Close
+                overlay.classList.add('pointer-events-none');
+                overlay.classList.remove('opacity-100');
+                drawer.classList.add('translate-x-full');
+            }
+        }
+
+        function updateCartBadge(count) {
+            const badge = document.getElementById('cart-badge');
+            badge.innerText = count;
+            if (count > 0) {
+                badge.classList.remove('hidden');
+            } else {
+                badge.classList.add('hidden');
+            }
+        }
+
+        function loadCartDetails() {
+            const container = document.getElementById('cart-items-container');
+            const totalPrice = document.getElementById('cart-total-price');
+            const checkoutBtn = document.getElementById('checkout-btn');
+            
+            fetch('/cart-details')
+                .then(res => res.json())
+                .then(data => {
+                    updateCartBadge(data.count);
+                    totalPrice.innerText = '₹' + data.total;
+                    
+                    if (data.items.length === 0) {
+                        checkoutBtn.disabled = true;
+                        checkoutBtn.classList.add('opacity-50', 'cursor-not-allowed');
+                        container.innerHTML = `
+                            <div class="text-center text-on-surface-variant/70 py-12">
+                                <span class="material-symbols-outlined text-4xl mb-4">shopping_bag</span>
+                                <p>Your shopping bag is empty.</p>
+                            </div>
+                        `;
+                        return;
+                    }
+                    
+                    checkoutBtn.disabled = false;
+                    checkoutBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+                    
+                    let html = '';
+                    data.items.forEach(item => {
+                        html += `
+                            <div class="flex items-center gap-4 py-4 border-b border-outline-variant/20">
+                                <img src="${item.image_url}" alt="${item.name}" class="h-20 w-20 object-cover rounded bg-surface-container">
+                                <div class="flex-grow min-w-0">
+                                    <h4 class="font-headline-md text-base truncate mb-1 text-on-surface">${item.name}</h4>
+                                    <p class="font-bold text-primary-container text-sm">₹${item.price}</p>
+                                    <div class="flex items-center gap-3 mt-2">
+                                        <button class="w-6 h-6 border border-outline rounded flex items-center justify-center hover:bg-surface-container" onclick="modifyCartQty('${item.id}', 'remove')">-</button>
+                                        <span class="font-body-md text-sm">${item.qty}</span>
+                                        <button class="w-6 h-6 border border-outline rounded flex items-center justify-center hover:bg-surface-container" onclick="modifyCartQty('${item.id}', 'add')">+</button>
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <p class="font-bold text-sm">₹${item.subtotal}</p>
+                                </div>
+                            </div>
+                        `;
+                    });
+                    container.innerHTML = html;
+                });
+        }
+
+        function modifyCartQty(productId, action) {
+            const endpoint = action === 'add' ? '/add-to-cart' : '/remove-from-cart';
+            fetch(endpoint, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ product_id: productId })
+            })
+            .then(res => res.json())
+            .then(data => {
+                loadCartDetails();
+            });
+        }
+
+        function addToCart(productId) {
+            fetch('/add-to-cart', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ product_id: productId })
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.success) {
+                    updateCartBadge(data.cart_count);
+                    toggleCartDrawer(); // open the drawer to show the success addition!
+                }
+            });
+        }
+
+        function checkoutCart() {
+            const btn = document.getElementById('checkout-btn');
+            btn.disabled = true;
+            btn.innerText = 'PROCESSING...';
+            
+            fetch('/checkout', { method: 'POST' })
+                .then(res => res.json())
+                .then(data => {
+                    if (data.success) {
+                        btn.innerText = 'SUCCESS!';
+                        setTimeout(() => {
+                            window.location.reload();
+                        }, 1000);
+                    }
+                });
+        }
+    </script>
+    {% block extra_scripts %}{% endblock %}
+</body>
+</html>

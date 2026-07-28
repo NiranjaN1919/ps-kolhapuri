@@ -1,0 +1,268 @@
+{% extends "base.html" %}
+
+{% block title %}PS Kolhapuri | Heritage Handcrafted Footwear{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="relative min-h-[50vh] flex items-center overflow-hidden hero-gradient px-4 md:px-margin-desktop">
+    <div class="max-w-container-max mx-auto w-full grid grid-cols-1 lg:grid-cols-2 gap-12 items-center py-16">
+        <div class="z-10 space-y-8">
+            <div class="space-y-4">
+                <span class="font-label-caps text-label-caps text-outline tracking-[0.2em] uppercase">Est. 1924 • Handcrafted Heritage</span>
+                <h1 class="font-display-hero text-headline-lg-mobile md:text-display-hero leading-tight text-on-surface">
+                    Heritage in <br>Every Step
+                </h1>
+                <p class="font-body-lg text-body-lg text-on-surface-variant max-w-lg">
+                    Discover the soul of Maharashtra through our artisanal Kolhapuri chappals. Each pair is hand-sewn by master craftsmen using premium, chemical-free leather.
+                </p>
+            </div>
+            <div class="flex gap-4 pt-4">
+                <a href="#collection" class="bg-primary text-white px-8 md:px-10 py-4 rounded font-label-caps text-label-caps uppercase tracking-widest hover:bg-primary-container transition-all text-center">
+                    Shop Collection
+                </a>
+                <a href="#heritage" class="border border-primary text-primary px-8 md:px-10 py-4 rounded font-label-caps text-label-caps uppercase tracking-widest hover:bg-primary hover:text-white transition-all text-center">
+                    Our Story
+                </a>
+            </div>
+        </div>
+        <div class="relative h-[400px] lg:h-[400px] flex items-center justify-center">
+            <div class="absolute inset-0 flex items-center justify-center pointer-events-none opacity-[0.09] select-none">
+                <span class="text-[120px] lg:text-[150px] font-black leading-none uppercase text-primary">KOLHAPURI</span>
+            </div>
+            <!-- Standard hero shoe image -->
+            <img class="relative z-10 max-h-[100%] object-contain drop-shadow-2xl transform hover:rotate-3 transition-transform duration-700" 
+                 src="https://lh3.googleusercontent.com/aida-public/AB6AXuBhz0qnGihwY15pP-S-3XsI2UpB3D3jnuFzq29yDJeF_0GouZ5vdx2ll9YhMVA1StJJhyiexNt74OjQrwS1rqAJOAqV1ndr3blw9s_HF_DdPvOUjI0pCCjfwcabYkeTtT2p-yRIbyKfNR5Aa0m1fhbeZiwmGCMzA7jOKC69DlGNHjHLyNU2G1uchvMXtfTqpwzXBdnOfwBirgbaoiTBAlF_wix9iyUfjBm8Lw09rqosILP5aFyc-Wu2icElU-29ruAXd1pkjOXSmrEa" 
+                 alt="Premium handcrafted leather chappal">
+        </div>
+    </div>
+</section>
+
+<!-- Trust Bar -->
+<section class=" py-12 border-y border-outline-variant/20">
+    <div class="max-w-container-max mx-auto px-4 md:px-margin-desktop grid grid-cols-2 lg:grid-cols-4 gap-8">
+        <div class="flex items-center gap-4 group">
+            <div class="w-12 h-12 rounded-full bg-primary-fixed flex items-center justify-center text-primary-container group-hover:bg-primary transition-colors group-hover:text-white">
+                <span class="material-symbols-outlined" data-icon="verified">verified</span>
+            </div>
+            <div>
+                <p class="font-bold text-on-surface">Genuine Leather</p>
+                <p class="text-xs text-on-surface-variant uppercase tracking-wider">Bespoke Quality</p>
+            </div>
+        </div>
+        <div class="flex items-center gap-4 group">
+            <div class="w-12 h-12 rounded-full bg-primary-fixed flex items-center justify-center text-primary-container group-hover:bg-primary transition-colors group-hover:text-white">
+                <span class="material-symbols-outlined" data-icon="pan_tool">pan_tool</span>
+            </div>
+            <div>
+                <p class="font-bold text-on-surface">Handcrafted</p>
+                <p class="text-xs text-on-surface-variant uppercase tracking-wider">Made in India</p>
+            </div>
+        </div>
+        <div class="flex items-center gap-4 group">
+            <div class="w-12 h-12 rounded-full bg-primary-fixed flex items-center justify-center text-primary-container group-hover:bg-primary transition-colors group-hover:text-white">
+                <span class="material-symbols-outlined" data-icon="local_shipping">local_shipping</span>
+            </div>
+            <div>
+                <p class="font-bold text-on-surface">Free Shipping</p>
+                <p class="text-xs text-on-surface-variant uppercase tracking-wider">Across India</p>
+            </div>
+        </div>
+        <div class="flex items-center gap-4 group">
+            <div class="w-12 h-12 rounded-full bg-primary-fixed flex items-center justify-center text-primary-container group-hover:bg-primary transition-colors group-hover:text-white">
+                <span class="material-symbols-outlined" data-icon="lock">lock</span>
+            </div>
+            <div>
+                <p class="font-bold text-on-surface">Secure Payment</p>
+                <p class="text-xs text-on-surface-variant uppercase tracking-wider">100% Protected</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Category Grid -->
+<section id="categories" class="py-section-padding max-w-container-max mx-auto px-4 md:px-margin-desktop">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter">
+        <!-- Men's Classics -->
+        <div class="group relative overflow-hidden bg-surface-container-highest rounded-lg h-[400px] cursor-pointer">
+            <div class="absolute inset-0 category-image transition-transform duration-700">
+                <div class="w-full h-full bg-cover bg-center group-hover:scale-110 transition-transform duration-700" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDbpvAhvYdRRZIN2R1hMosbHHKpMoY8FoJRrmslmUDUB48OyCK7OK7f-ceNX5MpSDghRRB-cwzZDXs-EUIpPc-aecL3E3W0nZZJH4HisOjJysbj69LhEl0Bga4s6XAfAYih23robu3FoKEMOOvCNB45c8vp7JVOrRLvsv4p_4aY6aJ6VvDf0ZKDoNgrH4TLaFxXy-_QzUBKlRg3WEEU6J1pElZ7xymnAYZTfQXOCs-L2SsQsy_rDtVV_4zXATlvSY71zdOrAZKZ2p3_')"></div>
+                <div class="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition-colors"></div>
+            </div>
+            <div class="absolute bottom-0 left-0 p-8 w-full">
+                <p class="font-label-caps text-label-caps text-white mb-2">Heritage</p>
+                <h3 class="font-headline-md text-headline-md text-white mb-4">Men's Classics</h3>
+                <a href="#collection" class="inline-block bg-white text-on-surface px-6 py-2 rounded-full font-label-caps text-[10px] uppercase tracking-widest hover:bg-secondary hover:text-white transition-all transform translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100">View Shop</a>
+            </div>
+        </div>
+        <!-- Women's Elegance -->
+        <div class="group relative overflow-hidden bg-surface-container-highest rounded-lg h-[400px] cursor-pointer md:mt-12">
+            <div class="absolute inset-0 category-image transition-transform duration-700">
+                <div class="w-full h-full bg-cover bg-center group-hover:scale-110 transition-transform duration-700" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCDytakyzis64uZlgv38Rh83_27QtzO-T2rDwA5bW0cantfNRVWRGSMypSk0Dy3m8hxoacqrEutawiVu7fdOLcrIvIZAFUSU6heeAO1qufzCdkx9lOWvIviGhYS8Ni2mVacxNzIuQHJl6sP2-5QrnMGkVcvUtBY-gLcFAIiz46S0h6qp07RXRbjw7yZ1GCVcGEMyLcfinmal9wB2ADvgG4cHsqTnYNSCy7qdeIK02pY9thhpnJ2-S4QOvs8ugY-2X-EK-TMv3FNr0uG')"></div>
+                <div class="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition-colors"></div>
+            </div>
+            <div class="absolute bottom-0 left-0 p-8 w-full">
+                <p class="font-label-caps text-label-caps text-white mb-2">Refined</p>
+                <h3 class="font-headline-md text-headline-md text-white mb-4">Women's Elegance</h3>
+                <a href="#collection" class="inline-block bg-white text-on-surface px-6 py-2 rounded-full font-label-caps text-[10px] uppercase tracking-widest hover:bg-secondary hover:text-white transition-all transform translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100">View Shop</a>
+            </div>
+        </div>
+        <!-- Festive Gold -->
+        <div class="group relative overflow-hidden  rounded-lg h-[400px] cursor-pointer">
+            <div class="absolute inset-0 category-image transition-transform duration-700">
+                <div class="w-full h-full bg-cover bg-center group-hover:scale-110 transition-transform duration-700" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAY0WYFuo81PXjLjk-cl1z1430D1hxlC6rO03QMexUUxg34dI_UisU2FSFak86OtUSA8BDo_Wn8mhrRbdn8mwxVKXko8EJFxLeUc2NKi14loyFTStPQ8A_6v3mCFr41k9XJp0AGN6D9GEMluAA3FcOff0OgjyQL_7yh9rEXS_EABl2SlGKp_U6Fst6BQhlzUwYwG7VZacZNavqt4tNXj7kC3PT55wajtXVpU9Yzb1ttDkD-DPVNpNFske_hfPk2Q57q7AH8a3qyxZk7')"></div>
+                <div class="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition-colors"></div>
+            </div>
+            <div class="absolute bottom-0 left-0 p-8 w-full">
+                <p class="font-label-caps text-label-caps text-white mb-2">Celebration</p>
+                <h3 class="font-headline-md text-headline-md text-white mb-4">Festive Gold</h3>
+                <a href="#collection" class="inline-block bg-white text-on-surface px-6 py-2 rounded-full font-label-caps text-[10px] uppercase tracking-widest hover:bg-secondary hover:text-white transition-all transform translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100">View Shop</a>
+            </div>
+        </div>
+        <!-- Daily Comfort -->
+        <div class="group relative overflow-hidden bg-surface-container-highest rounded-lg h-[400px] cursor-pointer md:mt-12">
+            <div class="absolute inset-0 category-image transition-transform duration-700">
+                <div class="w-full h-full bg-cover bg-center group-hover:scale-110 transition-transform duration-700" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCNJra7210MvHzvj6QJ1FThcgKV9lwWyXhKCe_vrnHFmR2Rjrjph35cKAJNHLnyjZFPLO5anFRuPFqGvsmf_GzHkwgSJatl2ZWJhGdAsJ-RTLdY6T10oxsX7A3DGKkgukt3f_IFHm4tuGiRx4F8fdRjI6oGQo-e_aANpVV28lXtYu0mZH1nCRfwCm-c5_gsftWlY9FBj5kasn0hWn6GVbamwdPee3gAgY3UCxI6uP9dhgW2EYJ-XEeuFCZh8OAtO5XABCKe7rRtMNlf')"></div>
+                <div class="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition-colors"></div>
+            </div>
+            <div class="absolute bottom-0 left-0 p-8 w-full">
+                <p class="font-label-caps text-label-caps text-white mb-2">Lifestyle</p>
+                <h3 class="font-headline-md text-headline-md text-white mb-4">Daily Comfort</h3>
+                <a href="#collection" class="inline-block bg-white text-on-surface px-6 py-2 rounded-full font-label-caps text-[10px] uppercase tracking-widest hover:bg-secondary hover:text-white transition-all transform translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100">View Shop</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Section (Horizontal Spotlight) -->
+<section class="bg-surface-container py-section-padding overflow-hidden">
+    <div class="max-w-container-max mx-auto px-4 md:px-margin-desktop grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+        <div class="order-2 lg:order-1">
+            <div class="space-y-6">
+                <div class="flex items-center gap-4">
+                    <span class="w-12 h-px bg-primary-container"></span>
+                    <span class="font-label-caps text-label-caps text-primary uppercase tracking-[0.2em]">Our Masterpiece</span>
+                </div>
+                <h2 class="font-display-hero text-headline-lg text-on-surface">Signature Tan Kolhapuri</h2>
+                <p class="font-body-lg text-body-lg text-on-surface-variant">
+                    Engineered for those who appreciate the finer things. Our signature model features an ergonomically designed footbed and vegetable-tanned straps that age beautifully over time, developing a unique patina that tells your story.
+                </p>
+                <div class="py-8 border-y border-outline-variant/30 flex items-center justify-between">
+                    <div>
+                        <p class="text-label-caps font-label-caps text-on-surface-variant mb-1">MSRP</p>
+                        <p class="font-display-hero text-headline-lg text-primary-container">₹2,499</p>
+                    </div>
+                    <div class="flex items-center gap-1">
+                        <span class="material-symbols-outlined text-tertiary" style="font-variation-settings: 'FILL' 1">star</span>
+                        <span class="material-symbols-outlined text-tertiary" style="font-variation-settings: 'FILL' 1">star</span>
+                        <span class="material-symbols-outlined text-tertiary" style="font-variation-settings: 'FILL' 1">star</span>
+                        <span class="material-symbols-outlined text-tertiary" style="font-variation-settings: 'FILL' 1">star</span>
+                        <span class="material-symbols-outlined text-tertiary" style="font-variation-settings: 'FILL' 1">star</span>
+                        <span class="font-label-caps text-label-caps text-on-surface-variant ml-2">(4.9/5)</span>
+                    </div>
+                </div>
+                <button class="w-full lg:w-auto bg-primary-container text-white px-12 py-5 rounded flex items-center justify-center gap-3 font-label-caps text-label-caps uppercase tracking-widest hover:bg-primary transition-all shadow-md shadow-primary-container/10 active:scale-95" 
+                        onclick="addToCart('0')">
+                    <span class="material-symbols-outlined">shopping_cart</span>
+                    Add to Cart
+                </button>
+            </div>
+        </div>
+        <div class="order-1 lg:order-2 relative group">
+            <div class="absolute -inset-10 bg-primary-fixed/50 rounded-full blur-3xl opacity-50 group-hover:opacity-70 transition-opacity"></div>
+            <img class="relative z-10 w-full max-h-[450px] object-contain drop-shadow-2xl hover:scale-105 transition-transform duration-500" 
+                 src="https://lh3.googleusercontent.com/aida-public/AB6AXuBWYjS7C6sq3OoonvyyZ30WZ2iZVSK7bRxQ-LTcSZxFZ6T3RMO1MNJjQNfdODUkMrCGJ6L11jXaBo-dMkqAk35u3gCUfRGS3LAokUQCqK_lj5LMB_4kLx2cS_tZM-UCDaigitQPJA-aOGGC8L7i8JTBaKawSpKYSXI3r1sSB8l4vUuawmu-XZiSn84nrYgHlxr_tIJCGzXAQMUvT-nz4yuW2rPb6se_-Vwo8lhBsf_HFIp60oDz_Z5Y6ugPYVkisDp2XO_lyuFfYGN6"
+                 alt="Signature Tan Kolhapuri close-up detail"/>
+        </div>
+    </div>
+</section>
+
+<!-- Bestsellers Grid -->
+<section id="collection" class="py-section-padding max-w-container-max mx-auto px-4 md:px-margin-desktop">
+    <div class="text-center mb-16">
+        <h2 class="font-display-hero text-headline-lg text-on-surface mb-4">The Bestsellers</h2>
+        <p class="font-body-lg text-on-surface-variant">Time-tested designs loved by our community.</p>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter">
+        {% for product in products %}
+            <!-- Skip index '0' since it is highlighted above -->
+            {% if product.id != '0' %}
+                <div class="product-card group bg-surface-container-low border border-outline-variant/10 rounded-lg p-4 flex flex-col justify-between">
+                    <div>
+                        <div class="relative overflow-hidden aspect-square rounded-md mb-6 bg-surface-container-high flex items-center justify-center">
+                            <img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" 
+                                 src="{{ product.image_url }}" 
+                                 alt="{{ product.name }}"/>
+                            {% if product.tag %}
+                                <div class="absolute top-4 left-4 bg-secondary text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-widest">
+                                    {{ product.tag }}
+                                </div>
+                            {% endif %}
+                        </div>
+                        <div class="space-y-2">
+                            <p class="font-label-caps text-[10px] text-outline tracking-widest uppercase">{{ product.category }}</p>
+                            <h4 class="font-headline-md text-[18px] text-on-surface leading-tight hover:text-primary transition-colors cursor-pointer">{{ product.name }}</h4>
+                            <p class="font-bold text-primary-container text-lg">₹{{ product.price }}</p>
+                        </div>
+                    </div>
+                    
+                    <div class="pt-4 mt-6 border-t border-outline-variant/30 flex justify-between items-center gap-4">
+                        <button class="bg-primary/5 text-primary border border-primary/25 hover:bg-primary hover:text-white px-4 py-2.5 rounded font-label-caps text-[10px] tracking-wider uppercase transition-all flex-grow" 
+                                onclick="addToCart('{{ product.id }}')">
+                            Add to Cart
+                        </button>
+                        <span class="material-symbols-outlined text-outline hover:text-secondary cursor-pointer transition-colors" style="font-variation-settings: 'FILL' 0">favorite</span>
+                    </div>
+                </div>
+            {% endif %}
+        {% endfor %}
+    </div>
+</section>
+
+<!-- Heritage Story / About Section -->
+<section id="heritage" class="bg-surface-container-low py-section-padding border-t border-outline-variant/20">
+    <div class="max-w-container-max mx-auto px-4 md:px-margin-desktop grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+        <div class="space-y-6">
+            <span class="font-label-caps text-label-caps text-primary uppercase tracking-[0.2em]">Our Heritage</span>
+            <h2 class="font-display-hero text-headline-lg text-on-surface">The Legacy of Prasad Shoes</h2>
+            <p class="font-body-lg text-on-surface-variant leading-relaxed">
+                Passed down through three generations, Prasad Shoes was founded in Kolhapur in 1924. Our workshop continues to preserve the ancient, hand-dyed, and hand-stitched techniques of authentic Indian leathercraft.
+            </p>
+            <p class="font-body-md text-on-surface-variant/80">
+                Each sandal requires over 36 hours of rigorous manual craftsmanship, from preparing the bag-tanned leather to weaving the intricate instep cords. By marrying traditional craftsmanship with modern comfort standards, we ensure that every pair is built to last a lifetime.
+            </p>
+        </div>
+        <div class="relative rounded-xl overflow-hidden h-[400px] md:h-[500px]">
+            <div class="absolute inset-0 bg-cover bg-center hover:scale-105 transition-transform duration-[8000ms]" 
+                 style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAgsvjwWgiEV0GR9-AcmmZ7HzC4Yu-nCZXS8jvcJpUYt_ec2rEU_Mf3mKga61_Sxvf7QhUODlpYgBr-FhI5eXfOeMwXH6FoMBlJaCLhMuerM_bKf8WEDEFuFycbSLtv5Zmky0p0RZDr7iSqoaaErra2nJJcwiW3r7kbQThwjc_Jbeha5kt22qnLaUggfYGqsiL9mvtUBdw8hWTY4s11-cpL1Vmv8NRpRk13kp8DgPfLt3tP7of8RQDr8M-EL6CyQtWYapfvwop-62JW')">
+            </div>
+            <div class="absolute inset-0 bg-primary/20"></div>
+        </div>
+    </div>
+</section>
+
+<!-- Newsletter Section -->
+<section class="max-w-container-max mx-auto px-4 md:px-margin-desktop py-section-padding">
+    <div class="bg-primary-container rounded-2xl overflow-hidden flex flex-col lg:flex-row items-center relative shadow-xl shadow-primary-container/10">
+        <!-- Abstract shape backgrounds -->
+        <div class="absolute top-0 right-0 w-96 h-96 bg-primary-fixed-dim/10 rounded-full blur-3xl -z-0"></div>
+        
+        <div class="p-8 md:p-16 lg:p-24 lg:w-3/5 z-10 space-y-6">
+            <span class="font-label-caps text-label-caps text-primary-fixed mb-2 block uppercase tracking-[0.3em]">Join the PS Inner Circle</span>
+            <h2 class="font-display-hero text-headline-lg text-white">Walk with Heritage, <br/>Save with Love.</h2>
+            <p class="text-primary-fixed/80 font-body-lg max-w-md">Subscribe to our newsletter and get 15% off your first handcrafted pair, plus early access to limited edition drops.</p>
+            
+            <form class="flex flex-col sm:flex-row gap-4 max-w-md pt-4" onsubmit="event.preventDefault(); alert('Thank you for subscribing to our heritage newsletter!'); this.reset();">
+                <input class="flex-1 bg-white/10 border-0 border-b border-white/30 text-white placeholder:text-white/50 px-2 py-4 focus:outline-none focus:border-white transition-all font-body-md" 
+                       placeholder="Enter your email address" 
+                       type="email" required/>
+                <button type="submit" class="bg-white text-primary-container px-8 py-4 rounded font-label-caps text-label-caps uppercase tracking-widest hover:bg-secondary hover:text-white transition-all whitespace-nowrap">
+                    Subscribe
+                </button>
+            </form>
+        </div>
+        <div class="hidden lg:block lg:w-2/5 self-stretch bg-cover bg-center" 
+             style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCwvp2BT__x5put_C1z86ueE4-hzxGb7wZL9j1z9NWBnn6Bfxw4D4f_UWuTc--xhQy9yziXQ5dzLuth2aB5tJv6fqOLTp2lDz8fzzNjU_KIvsVP8agMV-dzWuPTnXWkIpc22kuMiFx1Tt6L2Kp1ToUPW5ig_y2kqXzYqmVW549A5gmw5R2xpQQRbojEdi4py88Hzc-ezVlqsHCK6qQ1FAGT8Ahyvvc99Yw44j_rhtR_63rzI_0D1FJ4FC5X0lc7HWMdv4trJnc8Be-b')">
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+{% block title %}Your Cart | PS Kolhapuri{% endblock %}
+
+{% block content %}
+<section class="px-4 md:px-margin-desktop py-12 max-w-container-max mx-auto">
+    <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-10">
+        <div>
+            <p class="font-label-caps text-label-caps text-primary uppercase tracking-[0.2em]">Your Collection</p>
+            <h1 class="font-display-hero text-headline-lg text-primary">Your Cart</h1>
+        </div>
+        <p class="text-on-surface-variant">Handcrafted pieces carefully selected for your next step.</p>
+    </div>
+
+    {% if cart_items %}
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div class="lg:col-span-8 space-y-4">
+                {% for item in cart_items %}
+                    <div class="flex flex-col md:flex-row gap-6 p-6 bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant/20">
+                        <img class="w-full md:w-32 h-32 object-cover rounded-lg" src="{{ item.image_url }}" alt="{{ item.name }}">
+                        <div class="flex-1 flex flex-col justify-between">
+                            <div class="flex flex-col md:flex-row md:justify-between gap-2">
+                                <div>
+                                    <h3 class="font-headline-md text-headline-md text-primary">{{ item.name }}</h3>
+                                    <p class="text-on-surface-variant mt-1">Crafted for timeless comfort and heritage style.</p>
+                                </div>
+                                <p class="font-headline-md text-headline-md text-primary">₹{{ item.price }}</p>
+                            </div>
+                            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mt-4">
+                                <div class="flex items-center border border-outline-variant rounded-lg p-1 w-fit">
+                                    <button class="w-9 h-9 flex items-center justify-center hover:bg-surface-container rounded" onclick="modifyCartQty('{{ item.id }}', 'remove')">-</button>
+                                    <span class="px-4 font-bold">{{ item.qty }}</span>
+                                    <button class="w-9 h-9 flex items-center justify-center hover:bg-surface-container rounded" onclick="modifyCartQty('{{ item.id }}', 'add')">+</button>
+                                </div>
+                                <div class="flex items-center justify-between gap-4">
+                                    <span class="font-bold text-primary">Subtotal: ₹{{ item.subtotal }}</span>
+                                    <button class="text-sm text-error hover:opacity-80" onclick="modifyCartQty('{{ item.id }}', 'remove')">Remove</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+
+            <aside class="lg:col-span-4 p-6 bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant/20 sticky top-28">
+                <h2 class="font-headline-md text-headline-md text-primary mb-6">Order Summary</h2>
+                <div class="space-y-4 text-sm text-on-surface-variant">
+                    <div class="flex justify-between"><span>Subtotal</span><span>₹{{ total }}</span></div>
+                    <div class="flex justify-between"><span>Shipping</span><span>Free</span></div>
+                    <div class="flex justify-between"><span>Tax</span><span>₹0</span></div>
+                </div>
+                <div class="border-t border-outline-variant mt-6 pt-6 flex justify-between items-center">
+                    <span class="font-headline-md text-headline-md text-primary">Total</span>
+                    <span class="font-headline-md text-headline-md text-primary">₹{{ total }}</span>
+                </div>
+                <button class="w-full mt-6 bg-secondary text-white py-4 rounded-lg font-label-caps text-label-caps uppercase tracking-widest hover:bg-secondary-container transition-all" onclick="checkoutCart()">Secure Checkout</button>
+            </aside>
+        </div>
+    {% else %}
+        <div class="bg-surface-container-lowest rounded-xl border border-outline-variant/20 p-10 text-center">
+            <p class="text-on-surface-variant mb-4">Your shopping bag is empty.</p>
+            <a href="{{ url_for('index') }}" class="inline-block bg-primary text-white px-6 py-3 rounded-lg font-label-caps text-label-caps uppercase tracking-widest">Continue Shopping</a>
+        </div>
+    {% endif %}
+</section>
+{% endblock %}

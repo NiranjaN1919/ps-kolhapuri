@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Explore PS Kolhapuri</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&amp;family=Manrope:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "error-container": "#ffdad6",
+                    "tertiary-fixed": "#ffdea5",
+                    "tertiary": "#563c00",
+                    "surface-container-high": "#eae7e7",
+                    "on-background": "#1c1b1b",
+                    "tertiary-fixed-dim": "#e9c176",
+                    "surface-container-low": "#f6f3f2",
+                    "error": "#ba1a1a",
+                    "on-surface-variant": "#54433a",
+                    "tertiary-container": "#705313",
+                    "surface": "#fcf9f8",
+                    "primary-fixed": "#ffdbc9",
+                    "on-primary-container": "#ffc29f",
+                    "surface-dim": "#dcd9d9",
+                    "outline-variant": "#dac2b6",
+                    "secondary-fixed-dim": "#ffb3ac",
+                    "outline": "#877369",
+                    "surface-container-highest": "#e5e2e1",
+                    "on-secondary-container": "#fffbff",
+                    "on-surface": "#1c1b1b",
+                    "secondary": "#b6171e",
+                    "on-secondary-fixed": "#410003",
+                    "surface-container": "#f0eded",
+                    "surface-variant": "#e5e2e1",
+                    "inverse-surface": "#313030",
+                    "on-primary": "#ffffff",
+                    "surface-bright": "#fcf9f8",
+                    "primary": "#6c2f00",
+                    "on-tertiary-fixed": "#261900",
+                    "secondary-container": "#da3433",
+                    "on-tertiary-container": "#f2c97e",
+                    "surface-tint": "#934b19",
+                    "primary-fixed-dim": "#ffb68c",
+                    "on-primary-fixed": "#321200",
+                    "on-error": "#ffffff",
+                    "primary-container": "#8b4513",
+                    "inverse-primary": "#ffb68c",
+                    "inverse-on-surface": "#f3f0ef",
+                    "on-secondary-fixed-variant": "#930010",
+                    "on-primary-fixed-variant": "#753401",
+                    "background": "#fcf9f8",
+                    "surface-container-lowest": "#ffffff",
+                    "on-tertiary-fixed-variant": "#5d4201",
+                    "on-error-container": "#93000a",
+                    "on-secondary": "#ffffff",
+                    "secondary-fixed": "#ffdad6",
+                    "on-tertiary": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "section-padding": "120px",
+                    "gutter": "24px",
+                    "margin-desktop": "64px",
+                    "container-max": "1280px",
+                    "unit": "8px",
+                    "margin-mobile": "20px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Playfair Display"],
+                    "body-md": ["Manrope"],
+                    "label-caps": ["Manrope"],
+                    "headline-lg-mobile": ["Playfair Display"],
+                    "display-hero": ["Playfair Display"],
+                    "headline-lg": ["Playfair Display"],
+                    "body-lg": ["Manrope"]
+            },
+            "fontSize": {
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "700"}],
+                    "headline-lg-mobile": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                    "display-hero": ["84px", {"lineHeight": "90px", "letterSpacing": "-0.02em", "fontWeight": "900"}],
+                    "headline-lg": ["48px", {"lineHeight": "56px", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .perspective-card {
+            perspective: 1000px;
+            transition: transform 0.5s ease-out;
+        }
+        .perspective-card:hover .card-inner {
+            transform: rotateY(10deg) rotateX(5deg) scale(1.02);
+            box-shadow: 20px 20px 40px rgba(108, 47, 0, 0.1);
+        }
+        .card-inner {
+            transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.5s ease;
+            transform-style: preserve-3d;
+        }
+
+        body{
+            background: linear-gradient(
+                90deg,
+                #D4AF8A 0%,
+                #D4AF8A 10%,
+                #D4AF8A 22%,
+                #D4AF8A 50%,
+                #D4AF8A 78%,
+                #D4AF8A 90%,
+                #D4AF8A 100%
+                );
+        }
+        /* Custom scrollbar for premium feel */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #fcf9f8; }
+        ::-webkit-scrollbar-thumb { background: #dac2b6; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #877369; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md overflow-x-hidden">
+<!-- TopNavBar -->
+<header class="bg-surface/80 dark:bg-surface-dim/80 backdrop-blur-xl docked full-width top-0 sticky z-50 border-b border-outline-variant/30 dark:border-outline/20">
+<div class="flex justify-between items-center w-full px-margin-desktop py-4 max-w-container-max mx-auto">
+
+<!-- Brand Logo -->
+<a class="flex items-center gap-3">
+        <img src="{{ url_for('static', filename='logo.svg') }}" alt="Prasad Shoes Logo" class="h-10 w-10 object-contain"/>
+        <span class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed-dim">PS Kolhapuri</span>
+</a>
+<nav class="hidden md:flex items-center gap-8">
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-primary transition-colors duration-200 font-label-caps text-label-caps" href="{{url_for('home')}}">Home</a>
+<a class="text-secondary dark:text-secondary-fixed-dim border-b-2 border-secondary font-bold pb-1 font-label-caps text-label-caps" href="{{ url_for('categories')}}">Categories</a>
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-primary transition-colors duration-200 font-label-caps text-label-caps" href="{{ url_for('mens_section')}}">Men</a>
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-primary transition-colors duration-200 font-label-caps text-label-caps" href="{{ url_for('womens_section')}}">Women</a>
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-primary transition-colors duration-200 font-label-caps text-label-caps" href="{{ url_for('festive_section')}}">Festive</a>
+</nav>
+<div class="flex items-center gap-6">
+<div class="hidden lg:flex items-center bg-surface-container-low px-4 py-2 rounded-full border border-outline-variant/20">
+<span class="material-symbols-outlined text-outline text-sm mr-2">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm w-48" placeholder="Search heritage..." type="text"/>
+</div>
+<div class="flex items-center gap-4">
+<a href="{{ url_for('profile') }}" class="hover:text-secondary transition-all duration-300 relative">
+<span class="material-symbols-outlined">person</span>
+<span class="absolute -top-1 -right-1 w-2 h-2 bg-secondary rounded-full"></span>
+</a>
+
+<!-- Cart link -->
+<a href="{{ url_for('cart') }}" class="hover:text-secondary transition-all duration-300">
+    <span class="material-symbols-outlined text-secondary">
+        shopping_cart
+    </span>
+</a>
+
+<button class="md:hidden">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</div>
+</div>
+</header>
+<main class="pt-20 pb-section-padding">
+<!-- Hero Section -->
+ 
+<header class="px-margin-desktop max-w-container-max mx-auto mb-16 text-center lg:text-left">
+<div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8">
+<div>
+<div class="inline-block bg-tertiary-fixed text-on-tertiary-fixed px-4 py-1 font-label-caps text-label-caps rounded-full">
+                        Since 1942
+                    </div>
+<h1 class="font-headline-lg text-headline-lg lg:text-display-hero text-on-background max-w-3xl leading-tight">
+                        Explore our <span class="italic font-normal">Artisanal Collections</span>
+</h1>
+</div>
+
+<div class="relative w-full md:w-auto">
+<select class="w-full md:w-48 bg-surface-container-low border-none border-b border-primary-container font-body-md py-3 pr-10 appearance-none focus:ring-0 focus:border-primary">
+<option>Popularity</option>
+<option>A-Z</option>
+<option>Style Count</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-primary-container pointer-events-none">expand_more</span>
+</div>
+</div>
+</div>
+</header>
+<!-- Category Grid -->
+<section class="px-margin-desktop max-w-container-max mx-auto">
+<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-gutter" id="collectionGrid">
+<!-- Generating Category Cards with JavaScript to ensure all 20 are present -->
+<!-- Hardcoded first few for SEO/Initial render, rest injected -->
+ <!-- Cat 1 -->
+<div class="perspective-card group cursor-pointer" data-category="Classic Flat">
+<div class="card-inner relative rounded-xl p-6 h-full flex flex-col justify-between overflow-hidden " style="background-color: #65360fa3;">
+<div class="absolute -right-4 -top-4 opacity-5 pointer-events-none select-none">
+
+</div>
+<div class="aspect-square  mb-6 overflow-hidden">
+<img class="w-full h-full object-contain scale-110 transition-transform duration-700 group-hover:scale-125" data-alt="A premium high-angle shot of a classic flat Kolhapuri chappal in a rich mahogany leather finish, placed on a sun-drenched parchment paper background. The lighting is soft and cinematic, highlighting the intricate hand-stitched detailing and the natural grain of the heritage leather. The composition is elegant and minimalist, perfectly capturing the artisanal craftsmanship of the brand's signature style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCtE3SzRat8RRiZPOSAYXrNpydLW3FTgQtSppzLdXU7ANwZusG8RzktnuIR5XvHXb5IvMPDAivdYLIdOQVHiTWzlF8zO3AASdRD_7HezLtAPmptRDuBQmfv_4JuaSE99pDJPGUJQc5-e1ONnCHVVARkD4hxpqYUO-2XNIN6MqLDIKgEBzAvh1QUp3W6gRuqWfVwbeG-4v84aVf6gLEo7aQ3oG3Xwn-YRlUYMBVTNvYJE7nE92FRUT7jG2ACwZT9uLctWSKTdZbYyiBt"/>
+</div>
+<div>
+<span class="font-label-caps text-label-caps text-white block mb-1">12 Styles</span>
+<h3 class="inline-block bg-white/90 text-black font-headline-md text-headline-md px-3 py-2 rounded-xl">
+    Classic Flat
+</h3>
+</div>
+</div>
+</div>
+
+ <!-- Cat 2-->
+<div class="perspective-card group cursor-pointer" data-category="Kapshi">
+<div class="card-inner relative rounded-xl bg-surface-container-low p-6 h-full flex flex-col justify-between overflow-hidden" style="background-color: #65360fa3;">
+<div class="absolute -right-4 -top-4 opacity-5 pointer-events-none select-none">
+
+</div>
+<div class="aspect-square mb-6 overflow-hidden">
+<img class="w-full h-full object-contain scale-110 transition-transform duration-700 group-hover:scale-125" data-alt="Close-up photograph of a Kapshi style Kolhapuri footwear, showcasing the traditional braided cord and thick buffalo leather base. The setting is an old-world artisan workshop with subtle shadows and warm, earthy tones. The focus is sharp on the texture of the hand-crafted knots, reflecting a legacy of heritage leathercraft in a modern, editorial aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB9WrMo0kC5WvT12QAoYKtW0T6JOU_vIkikMvcreC5XkdCUsQ698VHA3mnNfsBdyukDu4hMY3tIfoFGgbcRo5fz5jjrgsepV7UXAhCo_UJxvibZQr3ByuSDSo8rxUuWaJP1T6Ljicj9jHwAyGHNX0u1ApdpwTMI77NEuvtrSLtLRQT0FyE46gLw5u6KU3FJDi6TbNHiwPtsBZlQwaZtuxDxmIAuFvPD7HEN6aNDbPpAI4PeHMJJ2hLzZ2TDqAr85RGoVdKtRO1rSYpa"/>
+</div>
+<div>
+<span class="font-label-caps text-label-caps text-white block mb-1">8 Styles</span>
+<h3 class="inline-block bg-white/90 text-black font-headline-md text-headline-md px-3 py-2 rounded-xl">
+    Kapshi
+</h3>
+</div>
+</div>
+</div>
+
+<!-- Cat 3-->
+<div class="perspective-card group cursor-pointer" data-category="Kapshi">
+<div class="card-inner relative rounded-xl bg-surface-container-low p-6 h-full flex flex-col justify-between overflow-hidden" style="background-color: #65360fa3;">
+<div class="absolute -right-4 -top-4 opacity-5 pointer-events-none select-none">
+
+</div>
+<div class="aspect-square mb-6 overflow-hidden">
+<img class="w-full h-full object-contain scale-110 transition-transform duration-700 group-hover:scale-125" data-alt="Close-up photograph of a Kapshi style Kolhapuri footwear, showcasing the traditional braided cord and thick buffalo leather base. The setting is an old-world artisan workshop with subtle shadows and warm, earthy tones. The focus is sharp on the texture of the hand-crafted knots, reflecting a legacy of heritage leathercraft in a modern, editorial aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB9WrMo0kC5WvT12QAoYKtW0T6JOU_vIkikMvcreC5XkdCUsQ698VHA3mnNfsBdyukDu4hMY3tIfoFGgbcRo5fz5jjrgsepV7UXAhCo_UJxvibZQr3ByuSDSo8rxUuWaJP1T6Ljicj9jHwAyGHNX0u1ApdpwTMI77NEuvtrSLtLRQT0FyE46gLw5u6KU3FJDi6TbNHiwPtsBZlQwaZtuxDxmIAuFvPD7HEN6aNDbPpAI4PeHMJJ2hLzZ2TDqAr85RGoVdKtRO1rSYpa"/>
+</div>
+<div>
+<span class="font-label-caps text-label-caps text-white block mb-1">8 Styles</span>
+<h3 class="inline-block bg-white/90 text-black font-headline-md text-headline-md px-3 py-2 rounded-xl">
+     Pukari
+</h3>
+</div>
+</div>
+</div>
+
+<!-- Cat 4-->
+<div class="perspective-card group cursor-pointer" data-category="Kapshi">
+<div class="card-inner relative rounded-xl bg-surface-container-low p-6 h-full flex flex-col justify-between overflow-hidden" style="background-color: #65360fa3;">
+<div class="absolute -right-4 -top-4 opacity-5 pointer-events-none select-none">
+
+</div>
+<div class="aspect-square mb-6 overflow-hidden">
+<img class="w-full h-full object-contain scale-110 transition-transform duration-700 group-hover:scale-125" data-alt="Close-up photograph of a Kapshi style Kolhapuri footwear, showcasing the traditional braided cord and thick buffalo leather base. The setting is an old-world artisan workshop with subtle shadows and warm, earthy tones. The focus is sharp on the texture of the hand-crafted knots, reflecting a legacy of heritage leathercraft in a modern, editorial aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB9WrMo0kC5WvT12QAoYKtW0T6JOU_vIkikMvcreC5XkdCUsQ698VHA3mnNfsBdyukDu4hMY3tIfoFGgbcRo5fz5jjrgsepV7UXAhCo_UJxvibZQr3ByuSDSo8rxUuWaJP1T6Ljicj9jHwAyGHNX0u1ApdpwTMI77NEuvtrSLtLRQT0FyE46gLw5u6KU3FJDi6TbNHiwPtsBZlQwaZtuxDxmIAuFvPD7HEN6aNDbPpAI4PeHMJJ2hLzZ2TDqAr85RGoVdKtRO1rSYpa"/>
+</div>
+<div>
+<span class="font-label-caps text-label-caps text-white block mb-1">8 Styles</span>
+<h3 class="inline-block bg-white/90 text-black font-headline-md text-headline-md px-3 py-2 rounded-xl">
+    Angutha 
+</h3>
+</div>
+</div>
+</div>
+
+<!-- Cat 5-->
+<div class="perspective-card group cursor-pointer" data-category="Kapshi">
+<div class="card-inner relative rounded-xl bg-surface-container-low p-6 h-full flex flex-col justify-between overflow-hidden" style="background-color: #65360fa3;">
+<div class="absolute -right-4 -top-4 opacity-5 pointer-events-none select-none">
+
+</div>
+<div class="aspect-square mb-6 overflow-hidden">
+<img class="w-full h-full object-contain scale-110 transition-transform duration-700 group-hover:scale-125" data-alt="Close-up photograph of a Kapshi style Kolhapuri footwear, showcasing the traditional braided cord and thick buffalo leather base. The setting is an old-world artisan workshop with subtle shadows and warm, earthy tones. The focus is sharp on the texture of the hand-crafted knots, reflecting a legacy of heritage leathercraft in a modern, editorial aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB9WrMo0kC5WvT12QAoYKtW0T6JOU_vIkikMvcreC5XkdCUsQ698VHA3mnNfsBdyukDu4hMY3tIfoFGgbcRo5fz5jjrgsepV7UXAhCo_UJxvibZQr3ByuSDSo8rxUuWaJP1T6Ljicj9jHwAyGHNX0u1ApdpwTMI77NEuvtrSLtLRQT0FyE46gLw5u6KU3FJDi6TbNHiwPtsBZlQwaZtuxDxmIAuFvPD7HEN6aNDbPpAI4PeHMJJ2hLzZ2TDqAr85RGoVdKtRO1rSYpa"/>
+</div>
+<div>
+<span class="font-label-caps text-label-caps text-white block mb-1">8 Styles</span>
+<h3 class="inline-block bg-white/90 text-black font-headline-md text-headline-md  px-3 py-2 rounded-xl">
+    Single Strap
+</h3>
+</div>
+</div>
+</div>
+
+<!-- Cat 6-->
+<div class="perspective-card group cursor-pointer" data-category="Kapshi">
+<div class="card-inner relative rounded-xl bg-surface-container-low p-6 h-full flex flex-col justify-between overflow-hidden" style="background-color: #65360fa3;">
+<div class="absolute -right-4 -top-4 opacity-5 pointer-events-none select-none">
+
+</div>
+<div class="aspect-square mb-6 overflow-hidden">
+<img class="w-full h-full object-contain scale-110 transition-transform duration-700 group-hover:scale-125" data-alt="Close-up photograph of a Kapshi style Kolhapuri footwear, showcasing the traditional braided cord and thick buffalo leather base. The setting is an old-world artisan workshop with subtle shadows and warm, earthy tones. The focus is sharp on the texture of the hand-crafted knots, reflecting a legacy of heritage leathercraft in a modern, editorial aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB9WrMo0kC5WvT12QAoYKtW0T6JOU_vIkikMvcreC5XkdCUsQ698VHA3mnNfsBdyukDu4hMY3tIfoFGgbcRo5fz5jjrgsepV7UXAhCo_UJxvibZQr3ByuSDSo8rxUuWaJP1T6Ljicj9jHwAyGHNX0u1ApdpwTMI77NEuvtrSLtLRQT0FyE46gLw5u6KU3FJDi6TbNHiwPtsBZlQwaZtuxDxmIAuFvPD7HEN6aNDbPpAI4PeHMJJ2hLzZ2TDqAr85RGoVdKtRO1rSYpa"/>
+</div>
+<div>
+<span class="font-label-caps text-label-caps text-white block mb-1">8 Styles</span>
+<h3 class="inline-block bg-white/90 text-black font-headline-md text-headline-s font-bold px-3 py-2 rounded-xl">
+   Double Strap
+</h3>
+</div>
+</div>
+</div>
+
+<!-- Cat 7-->
+<div class="perspective-card group cursor-pointer" data-category="Kapshi">
+<div class="card-inner relative rounded-xl bg-surface-container-low p-6 h-full flex flex-col justify-between overflow-hidden" style="background-color: #65360fa3;">
+<div class="absolute -right-4 -top-4 opacity-5 pointer-events-none select-none">
+
+</div>
+<div class="aspect-square mb-6 overflow-hidden">
+<img class="w-full h-full object-contain scale-110 transition-transform duration-700 group-hover:scale-125" data-alt="Close-up photograph of a Kapshi style Kolhapuri footwear, showcasing the traditional braided cord and thick buffalo leather base. The setting is an old-world artisan workshop with subtle shadows and warm, earthy tones. The focus is sharp on the texture of the hand-crafted knots, reflecting a legacy of heritage leathercraft in a modern, editorial aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB9WrMo0kC5WvT12QAoYKtW0T6JOU_vIkikMvcreC5XkdCUsQ698VHA3mnNfsBdyukDu4hMY3tIfoFGgbcRo5fz5jjrgsepV7UXAhCo_UJxvibZQr3ByuSDSo8rxUuWaJP1T6Ljicj9jHwAyGHNX0u1ApdpwTMI77NEuvtrSLtLRQT0FyE46gLw5u6KU3FJDi6TbNHiwPtsBZlQwaZtuxDxmIAuFvPD7HEN6aNDbPpAI4PeHMJJ2hLzZ2TDqAr85RGoVdKtRO1rSYpa"/>
+</div>
+<div>
+<span class="font-label-caps text-label-caps text-white block mb-1">8 Styles</span>
+<h3 class="inline-block bg-white/90 text-black font-headline-md text-headline-s font-bold px-3 py-2 rounded-xl">
+    Back Strap 
+</h3>
+</div>
+</div>
+</div>
+
+<!-- Cat 8-->
+<div class="perspective-card group cursor-pointer" data-category="Kapshi">
+<div class="card-inner relative rounded-xl bg-surface-container-low p-6 h-full flex flex-col justify-between overflow-hidden" style="background-color: #65360fa3;">
+<div class="absolute -right-4 -top-4 opacity-5 pointer-events-none select-none">
+
+</div>
+<div class="aspect-square mb-6 overflow-hidden">
+<img class="w-full h-full object-contain scale-110 transition-transform duration-700 group-hover:scale-125" data-alt="Close-up photograph of a Kapshi style Kolhapuri footwear, showcasing the traditional braided cord and thick buffalo leather base. The setting is an old-world artisan workshop with subtle shadows and warm, earthy tones. The focus is sharp on the texture of the hand-crafted knots, reflecting a legacy of heritage leathercraft in a modern, editorial aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB9WrMo0kC5WvT12QAoYKtW0T6JOU_vIkikMvcreC5XkdCUsQ698VHA3mnNfsBdyukDu4hMY3tIfoFGgbcRo5fz5jjrgsepV7UXAhCo_UJxvibZQr3ByuSDSo8rxUuWaJP1T6Ljicj9jHwAyGHNX0u1ApdpwTMI77NEuvtrSLtLRQT0FyE46gLw5u6KU3FJDi6TbNHiwPtsBZlQwaZtuxDxmIAuFvPD7HEN6aNDbPpAI4PeHMJJ2hLzZ2TDqAr85RGoVdKtRO1rSYpa"/>
+</div>
+<div>
+<span class="font-label-caps text-label-caps text-white block mb-1">8 Styles</span>
+<h3 class="inline-block bg-white/90 text-black font-headline-md text-headline-s font-bold px-3 py-2 rounded-xl">
+    Heeled
+</h3>
+</div>
+</div>
+</div>
+
+<!-- Cat 9-->
+<div class="perspective-card group cursor-pointer" data-category="Kapshi">
+<div class="card-inner relative rounded-xl bg-surface-container-low p-6 h-full flex flex-col justify-between overflow-hidden" style="background-color: #65360fa3;">
+<div class="absolute -right-4 -top-4 opacity-5 pointer-events-none select-none">
+
+</div>
+<div class="aspect-square mb-6 overflow-hidden">
+<img class="w-full h-full object-contain scale-110 transition-transform duration-700 group-hover:scale-125" data-alt="Close-up photograph of a Kapshi style Kolhapuri footwear, showcasing the traditional braided cord and thick buffalo leather base. The setting is an old-world artisan workshop with subtle shadows and warm, earthy tones. The focus is sharp on the texture of the hand-crafted knots, reflecting a legacy of heritage leathercraft in a modern, editorial aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB9WrMo0kC5WvT12QAoYKtW0T6JOU_vIkikMvcreC5XkdCUsQ698VHA3mnNfsBdyukDu4hMY3tIfoFGgbcRo5fz5jjrgsepV7UXAhCo_UJxvibZQr3ByuSDSo8rxUuWaJP1T6Ljicj9jHwAyGHNX0u1ApdpwTMI77NEuvtrSLtLRQT0FyE46gLw5u6KU3FJDi6TbNHiwPtsBZlQwaZtuxDxmIAuFvPD7HEN6aNDbPpAI4PeHMJJ2hLzZ2TDqAr85RGoVdKtRO1rSYpa"/>
+</div>
+<div>
+<span class="font-label-caps text-label-caps text-white block mb-1">8 Styles</span>
+<h3 class="inline-block bg-white/90 text-black font-headline-md text-headline-s font-bold px-3 py-2 rounded-xl">
+    Embroidered
+</h3>
+</div>
+</div>
+</div>
+
+<!-- Cat 10-->
+<div class="perspective-card group cursor-pointer" data-category="Kapshi">
+<div class="card-inner relative rounded-xl bg-surface-container-low p-6 h-full flex flex-col justify-between overflow-hidden" style="background-color: #65360fa3;">
+<div class="absolute -right-4 -top-4 opacity-5 pointer-events-none select-none">
+
+</div>
+<div class="aspect-square mb-6 overflow-hidden">
+<img class="w-full h-full object-contain scale-110 transition-transform duration-700 group-hover:scale-125" data-alt="Close-up photograph of a Kapshi style Kolhapuri footwear, showcasing the traditional braided cord and thick buffalo leather base. The setting is an old-world artisan workshop with subtle shadows and warm, earthy tones. The focus is sharp on the texture of the hand-crafted knots, reflecting a legacy of heritage leathercraft in a modern, editorial aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB9WrMo0kC5WvT12QAoYKtW0T6JOU_vIkikMvcreC5XkdCUsQ698VHA3mnNfsBdyukDu4hMY3tIfoFGgbcRo5fz5jjrgsepV7UXAhCo_UJxvibZQr3ByuSDSo8rxUuWaJP1T6Ljicj9jHwAyGHNX0u1ApdpwTMI77NEuvtrSLtLRQT0FyE46gLw5u6KU3FJDi6TbNHiwPtsBZlQwaZtuxDxmIAuFvPD7HEN6aNDbPpAI4PeHMJJ2hLzZ2TDqAr85RGoVdKtRO1rSYpa"/>
+</div>
+<div>
+<span class="font-label-caps text-label-caps text-white block mb-1">8 Styles</span>
+<h3 class="inline-block bg-white/90 text-black font-headline-md text-headline-s font-bold px-3 py-2 rounded-xl">
+    Braided
+</h3>
+</div>
+</div>
+</div>
+
+<!-- Cat 11-->
+<div class="perspective-card group cursor-pointer" data-category="Kapshi">
+<div class="card-inner relative rounded-xl bg-surface-container-low p-6 h-full flex flex-col justify-between overflow-hidden" style="background-color: #65360fa3;">
+<div class="absolute -right-4 -top-4 opacity-5 pointer-events-none select-none">
+
+</div>
+<div class="aspect-square mb-6 overflow-hidden">
+<img class="w-full h-full object-contain scale-110 transition-transform duration-700 group-hover:scale-125" data-alt="Close-up photograph of a Kapshi style Kolhapuri footwear, showcasing the traditional braided cord and thick buffalo leather base. The setting is an old-world artisan workshop with subtle shadows and warm, earthy tones. The focus is sharp on the texture of the hand-crafted knots, reflecting a legacy of heritage leathercraft in a modern, editorial aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB9WrMo0kC5WvT12QAoYKtW0T6JOU_vIkikMvcreC5XkdCUsQ698VHA3mnNfsBdyukDu4hMY3tIfoFGgbcRo5fz5jjrgsepV7UXAhCo_UJxvibZQr3ByuSDSo8rxUuWaJP1T6Ljicj9jHwAyGHNX0u1ApdpwTMI77NEuvtrSLtLRQT0FyE46gLw5u6KU3FJDi6TbNHiwPtsBZlQwaZtuxDxmIAuFvPD7HEN6aNDbPpAI4PeHMJJ2hLzZ2TDqAr85RGoVdKtRO1rSYpa"/>
+</div>
+<div>
+<span class="font-label-caps text-label-caps text-white block mb-1">8 Styles</span>
+<h3 class="inline-block bg-white/90 text-black font-headline-md text-headline-s font-bold px-3 py-2 rounded-xl">
+    Hand-Tooled
+</h3>
+</div>
+</div>
+</div>
+
+<!-- Cat 12-->
+<div class="perspective-card group cursor-pointer" data-category="Kapshi">
+<div class="card-inner relative rounded-xl bg-surface-container-low p-6 h-full flex flex-col justify-between overflow-hidden" style="background-color: #65360fa3;">
+<div class="absolute -right-4 -top-4 opacity-5 pointer-events-none select-none">
+
+</div>
+<div class="aspect-square mb-6 overflow-hidden">
+<img class="w-full h-full object-contain scale-110 transition-transform duration-700 group-hover:scale-125" data-alt="Close-up photograph of a Kapshi style Kolhapuri footwear, showcasing the traditional braided cord and thick buffalo leather base. The setting is an old-world artisan workshop with subtle shadows and warm, earthy tones. The focus is sharp on the texture of the hand-crafted knots, reflecting a legacy of heritage leathercraft in a modern, editorial aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB9WrMo0kC5WvT12QAoYKtW0T6JOU_vIkikMvcreC5XkdCUsQ698VHA3mnNfsBdyukDu4hMY3tIfoFGgbcRo5fz5jjrgsepV7UXAhCo_UJxvibZQr3ByuSDSo8rxUuWaJP1T6Ljicj9jHwAyGHNX0u1ApdpwTMI77NEuvtrSLtLRQT0FyE46gLw5u6KU3FJDi6TbNHiwPtsBZlQwaZtuxDxmIAuFvPD7HEN6aNDbPpAI4PeHMJJ2hLzZ2TDqAr85RGoVdKtRO1rSYpa"/>
+</div>
+<div>
+<span class="font-label-caps text-label-caps text-white block mb-1">8 Styles</span>
+<h3 class="inline-block bg-white/90 text-black font-headline-md text-headline-s font-bold px-3 py-2 rounded-xl">
+    Jodhpuri
+</h3>
+</div>
+</div>
+</div>
+
+<!-- Cat 13-->
+<div class="perspective-card group cursor-pointer" data-category="Kapshi">
+<div class="card-inner relative rounded-xl bg-surface-container-low p-6 h-full flex flex-col justify-between overflow-hidden" style="background-color: #65360fa3;">
+<div class="absolute -right-4 -top-4 opacity-5 pointer-events-none select-none">
+
+</div>
+<div class="aspect-square mb-6 overflow-hidden">
+<img class="w-full h-full object-contain scale-110 transition-transform duration-700 group-hover:scale-125" data-alt="Close-up photograph of a Kapshi style Kolhapuri footwear, showcasing the traditional braided cord and thick buffalo leather base. The setting is an old-world artisan workshop with subtle shadows and warm, earthy tones. The focus is sharp on the texture of the hand-crafted knots, reflecting a legacy of heritage leathercraft in a modern, editorial aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB9WrMo0kC5WvT12QAoYKtW0T6JOU_vIkikMvcreC5XkdCUsQ698VHA3mnNfsBdyukDu4hMY3tIfoFGgbcRo5fz5jjrgsepV7UXAhCo_UJxvibZQr3ByuSDSo8rxUuWaJP1T6Ljicj9jHwAyGHNX0u1ApdpwTMI77NEuvtrSLtLRQT0FyE46gLw5u6KU3FJDi6TbNHiwPtsBZlQwaZtuxDxmIAuFvPD7HEN6aNDbPpAI4PeHMJJ2hLzZ2TDqAr85RGoVdKtRO1rSYpa"/>
+</div>
+<div>
+<span class="font-label-caps text-label-caps text-white block mb-1">8 Styles</span>
+<h3 class="inline-block bg-white/90 text-black font-headline-md text-headline-s font-bold px-3 py-2 rounded-xl">
+    Cushioned
+</h3>
+</div>
+</div>
+</div>
+
+<!-- Cat 14-->
+<div class="perspective-card group cursor-pointer" data-category="Kapshi">
+<div class="card-inner relative rounded-xl bg-surface-container-low p-6 h-full flex flex-col justify-between overflow-hidden" style="background-color: #65360fa3;">
+<div class="absolute -right-4 -top-4 opacity-5 pointer-events-none select-none">
+
+</div>
+<div class="aspect-square mb-6 overflow-hidden">
+<img class="w-full h-full object-contain scale-110 transition-transform duration-700 group-hover:scale-125" data-alt="Close-up photograph of a Kapshi style Kolhapuri footwear, showcasing the traditional braided cord and thick buffalo leather base. The setting is an old-world artisan workshop with subtle shadows and warm, earthy tones. The focus is sharp on the texture of the hand-crafted knots, reflecting a legacy of heritage leathercraft in a modern, editorial aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB9WrMo0kC5WvT12QAoYKtW0T6JOU_vIkikMvcreC5XkdCUsQ698VHA3mnNfsBdyukDu4hMY3tIfoFGgbcRo5fz5jjrgsepV7UXAhCo_UJxvibZQr3ByuSDSo8rxUuWaJP1T6Ljicj9jHwAyGHNX0u1ApdpwTMI77NEuvtrSLtLRQT0FyE46gLw5u6KU3FJDi6TbNHiwPtsBZlQwaZtuxDxmIAuFvPD7HEN6aNDbPpAI4PeHMJJ2hLzZ2TDqAr85RGoVdKtRO1rSYpa"/>
+</div>
+<div>
+<span class="font-label-caps text-label-caps text-white block mb-1">8 Styles</span>
+<h3 class="inline-block bg-white/90 text-black font-headline-md text-headline-s font-bold px-3 py-2 rounded-xl">
+    Open-Toe
+</h3>
+</div>
+</div>
+</div>
+
+<!-- Cat 15-->
+<div class="perspective-card group cursor-pointer" data-category="Kapshi">
+<div class="card-inner relative rounded-xl bg-surface-container-low p-6 h-full flex flex-col justify-between overflow-hidden" style="background-color: #65360fa3;">
+<div class="absolute -right-4 -top-4 opacity-5 pointer-events-none select-none">
+
+</div>
+<div class="aspect-square mb-6 overflow-hidden">
+<img class="w-full h-full object-contain scale-110 transition-transform duration-700 group-hover:scale-125" data-alt="Close-up photograph of a Kapshi style Kolhapuri footwear, showcasing the traditional braided cord and thick buffalo leather base. The setting is an old-world artisan workshop with subtle shadows and warm, earthy tones. The focus is sharp on the texture of the hand-crafted knots, reflecting a legacy of heritage leathercraft in a modern, editorial aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB9WrMo0kC5WvT12QAoYKtW0T6JOU_vIkikMvcreC5XkdCUsQ698VHA3mnNfsBdyukDu4hMY3tIfoFGgbcRo5fz5jjrgsepV7UXAhCo_UJxvibZQr3ByuSDSo8rxUuWaJP1T6Ljicj9jHwAyGHNX0u1ApdpwTMI77NEuvtrSLtLRQT0FyE46gLw5u6KU3FJDi6TbNHiwPtsBZlQwaZtuxDxmIAuFvPD7HEN6aNDbPpAI4PeHMJJ2hLzZ2TDqAr85RGoVdKtRO1rSYpa"/>
+</div>
+<div>
+<span class="font-label-caps text-label-caps text-white block mb-1">8 Styles</span>
+<h3 class="inline-block bg-white/90 text-black font-headline-md text-headline-s font-bold px-3 py-2 rounded-xl">
+    Closed-Toe
+</h3>
+</div>
+</div>
+</div>
+
+<!-- Cat 16-->
+<div class="perspective-card group cursor-pointer" data-category="Kapshi">
+<div class="card-inner relative rounded-xl bg-surface-container-low p-6 h-full flex flex-col justify-between overflow-hidden" style="background-color: #65360fa3;">
+<div class="absolute -right-4 -top-4 opacity-5 pointer-events-none select-none">
+
+</div>
+<div class="aspect-square mb-6 overflow-hidden">
+<img class="w-full h-full object-contain scale-110 transition-transform duration-700 group-hover:scale-125" data-alt="Close-up photograph of a Kapshi style Kolhapuri footwear, showcasing the traditional braided cord and thick buffalo leather base. The setting is an old-world artisan workshop with subtle shadows and warm, earthy tones. The focus is sharp on the texture of the hand-crafted knots, reflecting a legacy of heritage leathercraft in a modern, editorial aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB9WrMo0kC5WvT12QAoYKtW0T6JOU_vIkikMvcreC5XkdCUsQ698VHA3mnNfsBdyukDu4hMY3tIfoFGgbcRo5fz5jjrgsepV7UXAhCo_UJxvibZQr3ByuSDSo8rxUuWaJP1T6Ljicj9jHwAyGHNX0u1ApdpwTMI77NEuvtrSLtLRQT0FyE46gLw5u6KU3FJDi6TbNHiwPtsBZlQwaZtuxDxmIAuFvPD7HEN6aNDbPpAI4PeHMJJ2hLzZ2TDqAr85RGoVdKtRO1rSYpa"/>
+</div>
+<div>
+<span class="font-label-caps text-label-caps text-white block mb-1">8 Styles</span>
+<h3 class="inline-block bg-white/90 text-black font-headline-md text-headline-s font-bold px-3 py-2 rounded-xl">
+    Rubber Sole
+</h3>
+</div>
+</div>
+</div>
+
+<!-- Cat 17-->
+<div class="perspective-card group cursor-pointer" data-category="Kapshi">
+<div class="card-inner relative rounded-xl bg-surface-container-low p-6 h-full flex flex-col justify-between overflow-hidden" style="background-color: #65360fa3;">
+<div class="absolute -right-4 -top-4 opacity-5 pointer-events-none select-none">
+
+</div>
+<div class="aspect-square mb-6 overflow-hidden">
+<img class="w-full h-full object-contain scale-110 transition-transform duration-700 group-hover:scale-125" data-alt="Close-up photograph of a Kapshi style Kolhapuri footwear, showcasing the traditional braided cord and thick buffalo leather base. The setting is an old-world artisan workshop with subtle shadows and warm, earthy tones. The focus is sharp on the texture of the hand-crafted knots, reflecting a legacy of heritage leathercraft in a modern, editorial aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB9WrMo0kC5WvT12QAoYKtW0T6JOU_vIkikMvcreC5XkdCUsQ698VHA3mnNfsBdyukDu4hMY3tIfoFGgbcRo5fz5jjrgsepV7UXAhCo_UJxvibZQr3ByuSDSo8rxUuWaJP1T6Ljicj9jHwAyGHNX0u1ApdpwTMI77NEuvtrSLtLRQT0FyE46gLw5u6KU3FJDi6TbNHiwPtsBZlQwaZtuxDxmIAuFvPD7HEN6aNDbPpAI4PeHMJJ2hLzZ2TDqAr85RGoVdKtRO1rSYpa"/>
+</div>
+<div>
+<span class="font-label-caps text-label-caps text-white block mb-1">8 Styles</span>
+<h3 class="inline-block bg-white/90 text-black font-headline-md text-headline-s font-bold px-3 py-2 rounded-xl">
+    Vegetable-Tanned Leather
+</h3>
+</div>
+</div>
+</div>
+
+<!-- Cat 18-->
+<div class="perspective-card group cursor-pointer" data-category="Kapshi">
+<div class="card-inner relative rounded-xl bg-surface-container-low p-6 h-full flex flex-col justify-between overflow-hidden" style="background-color: #65360fa3;">
+<div class="absolute -right-4 -top-4 opacity-5 pointer-events-none select-none">
+
+</div>
+<div class="aspect-square mb-6 overflow-hidden">
+<img class="w-full h-full object-contain scale-110 transition-transform duration-700 group-hover:scale-125" data-alt="Close-up photograph of a Kapshi style Kolhapuri footwear, showcasing the traditional braided cord and thick buffalo leather base. The setting is an old-world artisan workshop with subtle shadows and warm, earthy tones. The focus is sharp on the texture of the hand-crafted knots, reflecting a legacy of heritage leathercraft in a modern, editorial aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB9WrMo0kC5WvT12QAoYKtW0T6JOU_vIkikMvcreC5XkdCUsQ698VHA3mnNfsBdyukDu4hMY3tIfoFGgbcRo5fz5jjrgsepV7UXAhCo_UJxvibZQr3ByuSDSo8rxUuWaJP1T6Ljicj9jHwAyGHNX0u1ApdpwTMI77NEuvtrSLtLRQT0FyE46gLw5u6KU3FJDi6TbNHiwPtsBZlQwaZtuxDxmIAuFvPD7HEN6aNDbPpAI4PeHMJJ2hLzZ2TDqAr85RGoVdKtRO1rSYpa"/>
+</div>
+<div>
+<span class="font-label-caps text-label-caps text-white block mb-1">8 Styles</span>
+<h3 class="inline-block bg-white/90 text-black font-headline-md text-headline-s font-bold px-3 py-2 rounded-xl">
+    Buffalo Leather
+</h3>
+</div>
+</div>
+</div>
+
+<!-- Cat 19-->
+<div class="perspective-card group cursor-pointer" data-category="Kapshi">
+<div class="card-inner relative rounded-xl bg-surface-container-low p-6 h-full flex flex-col justify-between overflow-hidden" style="background-color: #65360fa3;">
+<div class="absolute -right-4 -top-4 opacity-5 pointer-events-none select-none">
+
+</div>
+<div class="aspect-square mb-6 overflow-hidden">
+<img class="w-full h-full object-contain scale-110 transition-transform duration-700 group-hover:scale-125" data-alt="Close-up photograph of a Kapshi style Kolhapuri footwear, showcasing the traditional braided cord and thick buffalo leather base. The setting is an old-world artisan workshop with subtle shadows and warm, earthy tones. The focus is sharp on the texture of the hand-crafted knots, reflecting a legacy of heritage leathercraft in a modern, editorial aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB9WrMo0kC5WvT12QAoYKtW0T6JOU_vIkikMvcreC5XkdCUsQ698VHA3mnNfsBdyukDu4hMY3tIfoFGgbcRo5fz5jjrgsepV7UXAhCo_UJxvibZQr3ByuSDSo8rxUuWaJP1T6Ljicj9jHwAyGHNX0u1ApdpwTMI77NEuvtrSLtLRQT0FyE46gLw5u6KU3FJDi6TbNHiwPtsBZlQwaZtuxDxmIAuFvPD7HEN6aNDbPpAI4PeHMJJ2hLzZ2TDqAr85RGoVdKtRO1rSYpa"/>
+</div>
+<div>
+<span class="font-label-caps text-label-caps text-white block mb-1">8 Styles</span>
+<h3 class="inline-block bg-white/90 text-black font-headline-md text-headline-s font-bold px-3 py-2 rounded-xl">
+    Cow Leather
+</h3>
+</div>
+</div>
+</div>
+
+<!-- Cat 20-->
+<div class="perspective-card group cursor-pointer" data-category="Kapshi">
+<div class="card-inner relative rounded-xl bg-surface-container-low p-6 h-full flex flex-col justify-between overflow-hidden" style="background-color: #65360fa3;">
+<div class="absolute -right-4 -top-4 opacity-5 pointer-events-none select-none">
+
+</div>
+<div class="aspect-square mb-6 overflow-hidden">
+<img class="w-full h-full object-contain scale-110 transition-transform duration-700 group-hover:scale-125" data-alt="Close-up photograph of a Kapshi style Kolhapuri footwear, showcasing the traditional braided cord and thick buffalo leather base. The setting is an old-world artisan workshop with subtle shadows and warm, earthy tones. The focus is sharp on the texture of the hand-crafted knots, reflecting a legacy of heritage leathercraft in a modern, editorial aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB9WrMo0kC5WvT12QAoYKtW0T6JOU_vIkikMvcreC5XkdCUsQ698VHA3mnNfsBdyukDu4hMY3tIfoFGgbcRo5fz5jjrgsepV7UXAhCo_UJxvibZQr3ByuSDSo8rxUuWaJP1T6Ljicj9jHwAyGHNX0u1ApdpwTMI77NEuvtrSLtLRQT0FyE46gLw5u6KU3FJDi6TbNHiwPtsBZlQwaZtuxDxmIAuFvPD7HEN6aNDbPpAI4PeHMJJ2hLzZ2TDqAr85RGoVdKtRO1rSYpa"/>
+</div>
+<div>
+<span class="font-label-caps text-label-caps text-white block mb-1">8 Styles</span>
+<h3 class="inline-block bg-white/90 text-black font-headline-md text-headline-s font-bold px-3 py-2 rounded-xl">
+    Designer
+</h3>
+</div>
+</div>
+</div>
+
+
+
+<!-- ... Injected Cards Below ... -->
+</div>
+</section>
+<!-- Newsletter / Footer Callout -->
+<section class="mt-section-padding bg-primary-container text-on-primary py-24 px-margin-desktop overflow-hidden relative">
+<div class="absolute right-0 bottom-0 opacity-10 pointer-events-none">
+<span class="font-display-hero text-[300px] align-center ">PS Kolhapuri</span>
+</div>
+<div class="max-w-container-max mx-auto relative z-10 flex flex-col items-center text-center">
+<h2 class="font-headline-lg text-headline-lg mb-6">Join the Heritage Circle</h2>
+<p class="font-body-lg text-body-lg text-primary-fixed-dim max-w-2xl mb-10">Subscribe to receive exclusive previews of new artisanal drops and stories from our Kolhapuri workshop.</p>
+<div class="flex flex-col sm:flex-row w-full max-w-md gap-4">
+<input class="flex-grow bg-white/10 border-b border-white/30 text-white placeholder:text-white/50 px-4 py-4 focus:ring-0 focus:border-white transition-all" placeholder="Your email address" type="email"/>
+<button class="bg-secondary text-on-secondary px-8 py-4 font-label-caps tracking-widest uppercase hover:bg-secondary-container transition-colors">Join Now</button>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer (Shared Component) -->
+<footer class="bg-surface-container-low dark:bg-surface-container-highest">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter px-margin-desktop py-section-padding max-w-container-max mx-auto">
+<div>
+<span class="font-headline-md text-headline-md text-on-surface block mb-6">Heritage Leather</span>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">Preserving the legacy of Kolhapuri artisanal craft since 1942. Every stitch tells a story of tradition.</p>
+<div class="flex gap-4">
+<a class="text-primary hover:opacity-70 transition-opacity" href="#"><span class="material-symbols-outlined">public</span></a>
+<a class="text-primary hover:opacity-70 transition-opacity" href="#"><span class="material-symbols-outlined">mail</span></a>
+</div>
+</div>
+<div>
+<h4 class="font-label-caps text-label-caps text-primary mb-6">The Legacy</h4>
+<ul class="space-y-4">
+<li><a class="text-on-surface-variant font-body-md hover:text-primary transition-colors" href="#">The Kolhapuri Story</a></li>
+<li><a class="text-on-surface-variant font-body-md hover:text-primary transition-colors" href="#">Sustainably Sourced</a></li>
+<li><a class="text-on-surface-variant font-body-md hover:text-primary transition-colors" href="#">Artisanal Care</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-label-caps text-label-caps text-primary mb-6">Customer Care</h4>
+<ul class="space-y-4">
+<li><a class="text-on-surface-variant font-body-md hover:text-primary transition-colors" href="#">Returns &amp; Shipping</a></li>
+<li><a class="text-on-surface-variant font-body-md hover:text-primary transition-colors" href="#">Terms of Service</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-label-caps text-label-caps text-primary mb-6">Contact</h4>
+<p class="text-on-surface-variant font-body-md mb-2">Artisan Lane, Kolhapur</p>
+<p class="text-on-surface-variant font-body-md">India, 416012</p>
+</div>
+</div>
+<div class="border-t border-outline-variant/30 py-8 px-margin-desktop text-center">
+<p class="font-label-caps text-[10px] text-on-surface-variant opacity-60">© 2024 Heritage Leather Artisans. All rights reserved.</p>
+</div>
+</footer>
+<script>
+
+        // Simple Search Filtering Logic
+        const searchInput = document.getElementById('categoryFilter');
+        searchInput.addEventListener('input', (e) => {
+            const term = e.target.value.toLowerCase();
+            const cards = document.querySelectorAll('.perspective-card');
+            cards.forEach(card => {
+                const category = card.getAttribute('data-category').toLowerCase();
+                if (category.includes(term)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
+
+        // Hover tilt effect enhancement via JS
+        document.querySelectorAll('.perspective-card').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const inner = card.querySelector('.card-inner');
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                const rotateX = (y - centerY) / 10;
+                const rotateY = (centerX - x) / 10;
+
+                inner.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.02)`;
+            });
+
+            card.addEventListener('mouseleave', () => {
+                const inner = card.querySelector('.card-inner');
+                inner.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) scale(1)`;
+            });
+        });
+    </script>
+</body></html>

@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&amp;family=Manrope:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "tertiary-fixed": "#ffdea5",
+                "surface-container-lowest": "#ffffff",
+                "primary": "#6c2f00",
+                "on-secondary": "#ffffff",
+                "surface-container-low": "#f6f3f2",
+                "secondary-container": "#da3433",
+                "primary-container": "#8b4513",
+                "on-tertiary-fixed-variant": "#5d4201",
+                "inverse-primary": "#ffb68c",
+                "on-secondary-fixed": "#410003",
+                "error": "#ba1a1a",
+                "surface-container-high": "#eae7e7",
+                "surface": "#fcf9f8",
+                "background": "#fcf9f8",
+                "surface-variant": "#e5e2e1",
+                "primary-fixed-dim": "#ffb68c",
+                "on-surface": "#1c1b1b",
+                "tertiary": "#563c00",
+                "error-container": "#ffdad6",
+                "on-error-container": "#93000a",
+                "surface-bright": "#fcf9f8",
+                "on-secondary-container": "#fffbff",
+                "secondary": "#b6171e",
+                "secondary-fixed": "#ffdad6",
+                "surface-tint": "#934b19",
+                "on-tertiary-container": "#f2c97e",
+                "on-error": "#ffffff",
+                "secondary-fixed-dim": "#ffb3ac",
+                "on-tertiary": "#ffffff",
+                "on-primary-fixed-variant": "#753401",
+                "surface-container": "#f0eded",
+                "inverse-on-surface": "#f3f0ef",
+                "on-surface-variant": "#54433a",
+                "on-tertiary-fixed": "#261900",
+                "outline-variant": "#dac2b6",
+                "tertiary-fixed-dim": "#e9c176",
+                "on-primary-container": "#ffc29f",
+                "primary-fixed": "#ffdbc9",
+                "surface-container-highest": "#e5e2e1",
+                "on-primary": "#ffffff",
+                "surface-dim": "#dcd9d9",
+                "outline": "#877369",
+                "on-background": "#1c1b1b",
+                "tertiary-container": "#705313",
+                "on-secondary-fixed-variant": "#930010",
+                "on-primary-fixed": "#321200",
+                "inverse-surface": "#313030"
+            },
+            "borderRadius": {
+                "DEFAULT": "0.125rem",
+                "lg": "0.25rem",
+                "xl": "0.5rem",
+                "full": "0.75rem"
+            },
+            "spacing": {
+                "section-padding": "120px",
+                "margin-desktop": "64px",
+                "gutter": "24px",
+                "container-max": "1280px",
+                "unit": "8px",
+                "margin-mobile": "20px"
+            },
+            "fontFamily": {
+                "label-caps": ["Manrope"],
+                "headline-md": ["Playfair Display"],
+                "body-lg": ["Manrope"],
+                "headline-lg-mobile": ["Playfair Display"],
+                "display-hero": ["Playfair Display"],
+                "body-md": ["Manrope"],
+                "headline-lg": ["Playfair Display"]
+            },
+            "fontSize": {
+                "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "700"}],
+                "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                "headline-lg-mobile": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                "display-hero": ["84px", {"lineHeight": "90px", "letterSpacing": "-0.02em", "fontWeight": "900"}],
+                "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                "headline-lg": ["48px", {"lineHeight": "56px", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .hero-gradient {
+            background: radial-gradient(circle at 70% 50%, rgba(255, 235, 220, 1) 0%, rgba(252, 249, 248, 1) 70%);
+        }
+        .text-outline {
+            -webkit-text-stroke: 1px rgba(108, 47, 0, 0.1);
+            color: transparent;
+        }
+        body{
+            background: linear-gradient(
+                90deg,
+                #D4AF8A 0%,
+                #D4AF8A 10%,
+                #D4AF8A 22%,
+                #D4AF8A 50%,
+                #D4AF8A 78%,
+                #D4AF8A 90%,
+                #D4AF8A 100%
+                );
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md overflow-x-hidden">
+<!-- TopNavBar -->
+<header class="bg-surface/80 dark:bg-surface-dim/80 backdrop-blur-xl docked full-width top-0 sticky z-50 border-b border-outline-variant/30 dark:border-outline/20">
+<div class="flex justify-between items-center w-full px-margin-desktop py-4 max-w-container-max mx-auto">
+
+<!-- Brand Logo -->
+<a class="flex items-center gap-3">
+        <img src="{{ url_for('static', filename='logo.svg') }}" alt="Prasad Shoes Logo" class="h-10 w-10 object-contain"/>
+        <span class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed-dim">PS Kolhapuri</span>
+</a>
+<nav class="hidden md:flex items-center gap-8">
+<a class="text-secondary dark:text-secondary-fixed-dim border-b-2 border-secondary font-bold pb-1 font-label-caps text-label-caps" href="{{ url_for('home') }}">Home</a>
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-primary transition-colors duration-200 font-label-caps text-label-caps" href="{{ url_for('categories')}}">Categories</a>
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-primary transition-colors duration-200 font-label-caps text-label-caps" href="{{ url_for('mens_section') }}">Men</a>
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-primary transition-colors duration-200 font-label-caps text-label-caps" href="{{ url_for('womens_section') }}">Women</a>
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-primary transition-colors duration-200 font-label-caps text-label-caps" href="{{ url_for('festive_section') }}">Festive</a>
+</nav>
+<div class="flex items-center gap-6">
+<div class="hidden lg:flex items-center bg-surface-container-low px-4 py-2 rounded-full border border-outline-variant/20">
+<span class="material-symbols-outlined text-outline text-sm mr-2">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm w-48" placeholder="Search heritage..." type="text"/>
+</div>
+<div class="flex items-center gap-4">
+<a href="{{ url_for('profile') }}" class="hover:text-secondary transition-all duration-300 relative">
+<span class="material-symbols-outlined">person</span>
+<span class="absolute -top-1 -right-1 w-2 h-2 bg-secondary rounded-full"></span>
+</a>
+
+
+<!-- Cart link -->
+<a href="{{ url_for('cart') }}" class="hover:text-secondary transition-all duration-300">
+    <span class="material-symbols-outlined text-secondary">
+        shopping_cart
+    </span>
+</a>
+
+<button class="md:hidden">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</div>
+</div>
+</header>
+<main>
+<!-- Hero Section -->
+<section class="hero-gradient relative min-h-[500px] flex items-center overflow-hidden">
+<div class="max-w-container-max mx-auto px-margin-desktop w-full grid grid-cols-1 md:grid-cols-2 gap-gutter items-center relative z-10">
+<div class="space-y-6 animate-in fade-in slide-in-from-left duration-1000">
+<div class="inline-block bg-tertiary-fixed text-on-tertiary-fixed px-4 py-1 font-label-caps text-label-caps rounded-full">
+                        TRENDING NOW
+                    </div>
+<div class="relative">
+<span class="absolute -top-12 -left-4 text-[120px] font-black text-outline select-none leading-none z-0">CHAPPAL</span>
+<h1 class="font-display-hero text-display-hero text-primary relative z-10">
+                            PS<br/><span class="text-secondary">Kolhapuri</span>
+</h1>
+</div>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-md">
+                        Authentic handcrafted Kolhapuri leather footwear, merging centuries of tradition with modern comfort for the contemporary connoisseur.
+                    </p>
+<div class="flex items-center gap-6 pt-4">
+<button class="bg-secondary text-on-secondary px-10 py-4 font-label-caps text-label-caps rounded-[4px] hover:bg-secondary-container transition-all hover:shadow-xl hover:-translate-y-1">
+                            SHOP COLLECTION
+                        </button>
+<button class="flex items-center gap-2 font-label-caps text-label-caps text-primary group">
+                            LEARN OUR STORY
+                            <span class="material-symbols-outlined group-hover:translate-x-2 transition-transform">arrow_forward</span>
+</button>
+</div>
+</div>
+<div class="relative h-[600px] flex items-center justify-center">
+<!-- Large Background Circle -->
+<div class="absolute w-[500px] h-[500px] bg-white/40 rounded-full blur-3xl"></div>
+<!-- 3D Image Placeholder -->
+<div class="relative z-20 transform hover:scale-105 transition-transform duration-700">
+<img class="max-w-full h-auto drop-shadow-[0_35px_35px_rgba(108,47,0,0.3)]" data-alt="A premium close-up of a high-end, dark mahogany leather Kolhapuri chappal floating in mid-air with realistic soft-box lighting. The leather has a rich, glossy patina, showing intricate hand-braided patterns. The background is a clean, minimalist studio setting with soft warm amber lighting and long, soft shadows, creating a 3D luxury product aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBrlNmd219Vz7kSZR0eyZQJeD7kiTMl7RTkhymFYmMZo8tqaV52rymBcgNTq1hffwvrMtV3__76tnFltDNDMnkJv8ehFfuqgcp5uId7qOMNhhQIcFNIToRK8MVAb_POR-SNF1tnP-Qze5A2cApEf6cqLVnLOQkK6CBcEcwSXLxhuLggml8KbAUXco3znx4P-Y6mkY5vF6u6OzBjlv3gxW31MKaU145oZpqbS-QofOEg3VQOZkdpoyk3eA9vyP5TuOLW0E7X-E8hCbfx"/>
+</div>
+</div>
+</div>
+</section>
+<!-- Trust Badges -->
+<section class="py-12 bg-white border-y border-outline-variant/100">
+<div class="max-w-container-max mx-auto px-margin-desktop grid grid-cols-2 md:grid-cols-4 gap-8">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-secondary text-4xl">local_shipping</span>
+<div>
+<p class="font-label-caps text-[10px] text-on-surface-variant">FREE SHIPPING</p>
+<p class="font-bold text-sm">On Orders Above ₹1999</p>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-secondary text-4xl">verified</span>
+<div>
+<p class="font-label-caps text-[10px] text-on-surface-variant">GENUINE LEATHER</p>
+<p class="font-bold text-sm">100% Artisanal Quality</p>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-secondary text-4xl">support_agent</span>
+<div>
+<p class="font-label-caps text-[10px] text-on-surface-variant">CRAFT SUPPORT</p>
+<p class="font-bold text-sm">Direct Artisan Access</p>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-secondary text-4xl">payments</span>
+<div>
+<p class="font-label-caps text-[10px] text-on-surface-variant">SECURE CHECKOUT</p>
+<p class="font-bold text-sm">Safe &amp; Encrypted</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Types of Kolhapuri (Bento Grid) -->
+<section class="py-section-padding px-margin-desktop max-w-container-max mx-auto">
+<div class="text-center mb-16 space-y-4">
+<h2 class="font-headline-lg text-headline-lg text-primary">Types of Heritage</h2>
+<div class="w-24 h-1 bg-secondary mx-auto"></div>
+<p class="text-on-surface-variant max-w-2xl mx-auto">Explore our diverse styles, from the rugged classics to refined festive editions, each telling a unique story of Kolhapur.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-4 grid-rows-2 gap-gutter h-[800px]">
+<!-- Classic - Large Vertical -->
+<div class="md:col-span-1 md:row-span-2 group relative overflow-hidden bg-surface-container-low flex flex-col justify-end p-8 border border-outline-variant/20">
+<div class="absolute inset-0 z-0 transition-transform duration-700 group-hover:scale-110" data-alt="A vertical editorial photograph of a traditional 'Classic' Kolhapuri chappal in natural tan leather, resting on an old wooden workbench. The lighting is warm and cinematic, highlighting the rugged textures of the thick sole and the hand-carved patterns. The mood is authentic and historic." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDY_xsysiXHsceTOZNtyOXEWbChX64s5Ov40oiAubLE0CWAxf2iYz2zvzqQyI5zlcHhnE6qhzXRmn6t_R8Aj-Qosg5CJEJ9-YtEpS83gbN0uEqaO22kolC0zqC9RzpL78aFcy9RtLjDNUCujoZcWT5zQlfaQrNg7iSyANSVouNFIJCMiOd_Bx9j7fwwuO1vO-GIJ3BbthRyfFijWPO5RnO3jqQxVA6uYMdn1Dr_jqs0-QSvUU4YEciCIbbGKKY64BKVjUUZ47OSV4Rb')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/80 via-transparent to-transparent z-10"></div>
+<div class="relative z-20 text-white">
+<p class="font-label-caps text-label-caps mb-2 opacity-80">TIMELESS</p>
+<h3 class="font-headline-md text-headline-md mb-4">Classic Chappal</h3>
+<button class="bg-white text-primary px-6 py-2 font-label-caps text-[10px] rounded-[4px] hover:bg-secondary hover:text-white transition-colors">EXPLORE</button>
+</div>
+</div>
+<!-- T-Strap - Wide Horizontal -->
+<div class="md:col-span-2 md:row-span-1 group relative overflow-hidden bg-surface-container-low p-8 border border-outline-variant/20 flex items-center">
+<div class="relative z-20 w-1/2">
+<p class="font-label-caps text-label-caps mb-2 text-secondary">MODERN</p>
+<h3 class="font-headline-md text-headline-md text-primary mb-4 leading-tight">Sophisticated<br/>T-Strap</h3>
+<button class="border border-primary text-primary px-6 py-2 font-label-caps text-[10px] rounded-[4px] hover:bg-primary hover:text-white transition-all">VIEW COLLECTION</button>
+</div>
+<div class="absolute right-0 top-0 bottom-0 w-1/2 z-0 transition-transform duration-700 group-hover:translate-x-2" data-alt="A high-fashion product shot of a sleek T-Strap leather sandal in dark espresso brown. The sandal features a polished finish and minimal stitching. It is presented against a textured cream backdrop with sharp, elegant shadows that emphasize its modern silhouette." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDFOzU3Lde5ZCCo3n_F1OVyteAxCjOS8t-xG62F8goYAMlB81ydfgJ2SkgxcUYGuE0c0QLv6dmH_JLU7vuej8Nx1S8gwFlKQGAaQoOIfND_eO5aanQRd6vuQVfCXH0d-YlK0qXFNOYb8XH9WTaTCWhxukcGeK12LGiG5_KX48F0TqhFLkr0OyLjJYLM1Iuv1RVPC9uqrWJM1KHExge9NAp5JBHYm02BYYNhlXwTm6oYsCq5NK2HZiyL9SUu8FbRIjq2Sh5WCuXT8ehm')"></div>
+</div>
+<!-- Festive - Small Square -->
+<div class="md:col-span-1 md:row-span-1 group relative overflow-hidden bg-secondary-container p-6 text-white flex flex-col justify-between">
+<div class="relative z-20">
+<h3 class="font-headline-md text-headline-md mb-1 leading-tight">Festive<br/>Gold</h3>
+<p class="text-xs opacity-80 font-label-caps">LUXURY EDITIONS</p>
+</div>
+<div class="absolute -right-8 -bottom-8 w-40 h-40 opacity-40 z-0 transform -rotate-12 transition-transform duration-700 group-hover:rotate-0" data-alt="A macro detail shot of a gold-embellished leather chappal with silk thread embroidery. The colors are rich reds and shimmering golds. The lighting is sparkling and celebratory, focused on the intricate craftsmanship of the festive footwear." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBEPoaGcsrNMQ8jlFuv298-sthGvnT8hulUkxwwpWXgNVBuQDycbPxDYFdvB1o-M5WAiRVmowe9fW2S-4Zt0-PyYOA18LDOfjc6da863xJJxkpVtLfuuQ_WunuExOsYKHRG8sPvOBaUAOwz1PeuY4PiqwtXxzCECeQBvQ1Olqc9TTKppqDdNb56uopbx3jqNX23qpOkxpmGwVf8PprWnpZBunnzWhXwf9iWTLwvYz5ApSqpwwuletgk9wCaE3eQLyPMjEohWef4LNT3')"></div>
+<button class="relative z-20 self-start text-white border-b border-white pb-1 font-label-caps text-[10px] hover:opacity-70 transition-opacity">BROWSE</button>
+</div>
+<!-- Pointed - Small Square -->
+<div class="md:col-span-1 md:row-span-1 group relative overflow-hidden bg-surface-container-high p-6 flex flex-col justify-between border border-outline-variant/20">
+<div class="relative z-20">
+<h3 class="font-headline-md text-headline-md text-primary mb-1">Pointed</h3>
+<p class="text-xs text-on-surface-variant font-label-caps">THE NOBLE CUT</p>
+</div>
+<div class="absolute inset-0 z-0 transition-opacity duration-500 opacity-20 group-hover:opacity-40" data-alt="Close up of a pointed-toe traditional Kolhapuri leather chappal on a white marble surface. The lighting is cool and clean, emphasizing the sharp lines and elegant shape of the noble-style footwear." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBhZqipZmYD8V8Lc2vQXVfAwMxGE4Cao8WMAxSwrPmtaXG5sTWoRuP0zaQkhrlEKOXMjzTNYLwnyk3WiGBOtA9b2coOReAzxJYD4_O206xUnS2PD570MuhPpplYjSPn4TEilqygnz5e-_txU8khFwzmGfioBe9iCExWCw0sbwAx5KPVA6GbGIE0iVm4BXAKzUR5A1YTLYmasd0K8cwesWDNlQaI278sFlkdxZ_PbpirUqkf5nNOPuKGSX_yO0UfMlX9lqitSd0xuCiX')"></div>
+<button class="relative z-20 self-start text-primary border-b border-primary pb-1 font-label-caps text-[10px] hover:text-secondary hover:border-secondary transition-all">VIEW</button>
+</div>
+<!-- Curated Men/Women - Large Bottom -->
+<div class="md:col-span-2 md:row-span-1 bg-primary text-white p-8 relative flex items-center justify-between overflow-hidden group">
+<div class="relative z-10 space-y-4 max-w-[50%]">
+<p class="font-label-caps text-label-caps text-tertiary-fixed">THE ARTISAN CURATION</p>
+<h3 class="font-headline-lg text-headline-lg leading-tight">Men's Royal<br/>Selection</h3>
+<p class="text-sm opacity-80">Robust designs for the modern man who values heritage and strength.</p>
+<button class="bg-white text-primary px-8 py-3 font-label-caps text-label-caps rounded-[4px] hover:bg-tertiary-fixed transition-colors">SHOP MEN</button>
+</div>
+<div class="absolute right-0 bottom-0 top-0 w-1/2 z-0 opacity-80 transition-transform duration-1000 group-hover:scale-105" data-alt="An editorial shot of a pair of heavy-soled men's Kolhapuri chappals in deep burgundy leather. The sandals are placed on an antique leather luggage trunk, surrounded by old maps and compasses. The lighting is moody and adventurous, with a rich masculine aesthetic." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCRFlhTuOfPH6mn_AV9fYtjQeDLAz8oteHVWztDA6iVFQjqE5tCNUf2SS2tmAQXPMOMrVpUnoMYv9QnAEP9jK4VeqVZWySU04I5DzN3cFjRMW40IM954lPfGKwIJSASbNjabBPgF9zLt0zZPPaNzHqiN_NPHONhgCJ4i98DQbarA_TMH9t4F8EmVFgNt4B5ezz7LQKZ-7_FKioZJDGFqOyMx56LU1F3HLKSQyBSt3Vy3IfeqAVP2tnWUxBSHwmnCYTjNFbszhF3bdKg')"></div>
+</div>
+</div>
+</section>
+<!-- Our Story / Heritage Section -->
+<section class="py-section-padding bg-surface-container-low overflow-hidden">
+<div class="max-w-container-max mx-auto px-margin-desktop grid grid-cols-1 md:grid-cols-2 gap-24 items-center">
+<div class="relative">
+<div class="absolute -top-10 -left-10 w-40 h-40 border-l-4 border-t-4 border-secondary/20"></div>
+<div class="aspect-[4/5] bg-surface-container relative z-10 overflow-hidden shadow-2xl">
+<img class="w-full h-full object-cover" data-alt="A black and white cinematic photograph of an elderly Indian artisan's hands carefully stitching leather with a large needle. The skin is weathered and full of character. The lighting is dramatic side-lighting, creating high contrast and emphasizing the fine dust particles and the texture of the raw leather. The scene captures the soul of traditional craftsmanship." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDrjgLH7n247D9aAE1ZRfDNauWFBsYrqfj_xOS8_LH0IYwDg6l2iPWkUI1oxU-ld4sVekoLAy8hPHNYdTgRTYMzZV_6TQtnnx3VH-_HZhDtR4h5wO5gexb-mW2XAtxb-XgpSUi5xXA1qc0oPt7xlUFX7QtPgtcT22-a-nfWmBmmJlcrQ0GWGaSo4lHqm59A-ed6PfocKjHgZJplJ0uLUnbdQjtJf7nwM7F7Xg1lx6IaQThl0Nqo5movm9uNWI4uK8N7eJ9moAjQegc6"/>
+</div>
+<div class="absolute -bottom-12 -right-12 w-64 h-64 bg-white p-6 shadow-xl z-20 hidden md:block">
+<div class="border border-primary/20 w-full h-full flex flex-col items-center justify-center text-center p-4">
+<p class="font-display-hero text-4xl text-primary mb-1">100+</p>
+<p class="font-label-caps text-[10px] text-on-surface-variant leading-tight">GENERATIONS OF CRAFTSMEN</p>
+</div>
+</div>
+</div>
+<div class="space-y-8">
+<div class="space-y-2">
+<p class="font-label-caps text-label-caps text-secondary">ESTD. 1924</p>
+<h2 class="font-headline-lg text-headline-lg text-primary">The Soul of the Leather</h2>
+</div>
+<p class="text-body-lg text-on-surface-variant leading-relaxed">
+                        Every PS Kolhapuri chappal is more than just footwear; it's a piece of living history. Our master artisans in the heart of Kolhapur spend up to 45 hours on a single pair, using only vegetable-tanned leather and age-old techniques passed down through ten generations.
+                    </p>
+<p class="text-body-md text-on-surface-variant/80 italic">
+                        "We don't just make shoes; we preserve the rhythm of the hammer and the song of the needle."
+                    </p>
+<div class="pt-4">
+<button class="border-b-2 border-primary pb-2 font-label-caps text-label-caps text-primary hover:text-secondary hover:border-secondary transition-all flex items-center gap-2 group">
+                            READ THE ARTISAN'S MANIFESTO
+                            <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">menu_book</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Recently Viewed -->
+<section class="py-section-padding px-margin-desktop max-w-container-max mx-auto">
+<div class="flex justify-between items-end mb-12">
+<div>
+<h2 class="font-headline-md text-headline-md text-primary">Picked for You</h2>
+<p class="text-on-surface-variant text-sm">Based on your recent admiration of heritage crafts.</p>
+</div>
+<button class="font-label-caps text-label-caps text-primary hover:underline">VIEW ALL</button>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter">
+<!-- Product Card 1 -->
+<div class="group cursor-pointer">
+<div class="aspect-[4/5] bg-[#F9F9F9] relative overflow-hidden p-8 flex items-center justify-center transition-all duration-500 group-hover:shadow-lg">
+<div class="absolute top-4 left-4 bg-tertiary-fixed text-[10px] font-bold px-2 py-1 rounded-sm">BESTSELLER</div>
+<button class="absolute top-4 right-4 text-on-surface-variant hover:text-secondary transition-colors">
+<span class="material-symbols-outlined">favorite</span>
+</button>
+<img class="w-full h-full object-contain transition-transform duration-700 group-hover:scale-110" data-alt="A clean product shot of the 'Maharaja Gold' Kolhapuri chappal, featuring vibrant yellow-gold leather and traditional red wool pom-poms. The leather is soft and hand-tooled. The lighting is bright and even, casting a soft shadow on the white background. High-end e-commerce style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAoNJ7TQ2TEP8TQhTd25B52dCYR8EhDh9Y7wuGj5r6yboJNorR3ZPJqPyPDORVKqP5cefNan_x3NPKu1aXKm46ebGd-Q-MaffegVt-qksesNJn15N_MjmSNUdXzolZgoDCC7VWwL7Fs-I4svIhS1GIws7928H6KSedOXmGEDoeIOo5rKXjHafPAAEpC0ybXgF_WNMX1Bf0r2K8LNTgWPrcxOvdnE7y0Pbfm593UmzbbTm6zHv14pnMlk8PNzMqzYvUP_rZV6CeFCf9g"/>
+<div class="absolute bottom-0 left-0 right-0 p-4 translate-y-full group-hover:translate-y-0 transition-transform bg-primary text-white text-center font-label-caps text-[10px] py-3">
+                            QUICK ADD TO CART
+                        </div>
+</div>
+<div class="mt-4 space-y-1">
+<h4 class="font-headline-md text-lg text-primary">The Maharaja Gold</h4>
+<div class="flex justify-between items-center">
+<p class="text-on-surface-variant text-sm">Festive Collection</p>
+<p class="font-bold text-primary">₹3,499</p>
+</div>
+</div>
+</div>
+<!-- Product Card 2 -->
+<div class="group cursor-pointer">
+<div class="aspect-[4/5] bg-[#F9F9F9] relative overflow-hidden p-8 flex items-center justify-center transition-all duration-500 group-hover:shadow-lg">
+<img class="w-full h-full object-contain transition-transform duration-700 group-hover:scale-110" data-alt="A high-quality product shot of a dark chocolate brown T-strap Kolhapuri sandal with minimalist stitching and a double-layered sole. The leather has a beautiful matte finish. The image is bright and professional, set against a neutral grey-white background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBrLbwUwXVbyXPUj1WZ5g8KYhGmW9AgwYS0ApPoQ9jHd98d5mdN0-lqGgO7vNTZuBs4OZnbrxmg7kf6eI7hNIDNuk25s1wnpVTd0ccyA9F_bFGF3Fhhs6allHPiNZHYDNys4HAdLc6Ovp5W6STrLu3No19nL6XELNoG6GixoH1GUodNNUKkuKC_l76TZGA6sjaw_d884ZxWm9lMHruJLTnrBrYsm_nhmYhjx9DXwJAe9E3R-_IBBw5FA6wBZX8v238TBv00AxY998n7"/>
+<div class="absolute bottom-0 left-0 right-0 p-4 translate-y-full group-hover:translate-y-0 transition-transform bg-primary text-white text-center font-label-caps text-[10px] py-3">
+                            QUICK ADD TO CART
+                        </div>
+</div>
+<div class="mt-4 space-y-1">
+<h4 class="font-headline-md text-lg text-primary">Dark Roast Artisan</h4>
+<div class="flex justify-between items-center">
+<p class="text-on-surface-variant text-sm">Classic T-Strap</p>
+<p class="font-bold text-primary">₹2,850</p>
+</div>
+</div>
+</div>
+<!-- Product Card 3 -->
+<div class="group cursor-pointer">
+<div class="aspect-[4/5] bg-[#F9F9F9] relative overflow-hidden p-8 flex items-center justify-center transition-all duration-500 group-hover:shadow-lg">
+<div class="absolute top-4 left-4 bg-secondary text-white text-[10px] font-bold px-2 py-1 rounded-sm">-20% OFF</div>
+<img class="w-full h-full object-contain transition-transform duration-700 group-hover:scale-110" data-alt="A detailed studio photograph of a tan leather Kolhapuri chappal with intricate hand-woven braiding along the straps. The sole shows a natural cork-infused comfort layer. The lighting is warm and invites a sense of touch and quality. Neutral background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA_UyEUR-lvhThKVfcMaDRUQYpX_MMsIjeJO93MzKTr0Wtc-skkfTmMVw9nQxf2cfMoxVWmx9jTXm0VaLvW1j2hLFb58OkSEouR3M_MLknCmeW08eRtvucLehjuI8W1lMrYM2VRVMTfO6cXUJumtTfzH3lmGv_dfgl0hMXITlLgtBqANNcbf4meM9ZShTFhRCsd63djKQoQ9y361szCj6WN2h0SC8Crnc7ANImcuMFUEF1o41BeHtpPg8FT0-yW5WAiQQf5NZowO8Sh"/>
+<div class="absolute bottom-0 left-0 right-0 p-4 translate-y-full group-hover:translate-y-0 transition-transform bg-primary text-white text-center font-label-caps text-[10px] py-3">
+                            QUICK ADD TO CART
+                        </div>
+</div>
+<div class="mt-4 space-y-1">
+<h4 class="font-headline-md text-lg text-primary">Sun-Tanned Weave</h4>
+<div class="flex justify-between items-center">
+<p class="text-on-surface-variant text-sm">Everyday Comfort</p>
+<div class="flex items-center gap-2">
+<span class="text-xs line-through text-on-surface-variant opacity-50">₹2,400</span>
+<p class="font-bold text-primary">₹1,920</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Product Card 4 -->
+<div class="group cursor-pointer">
+<div class="aspect-[4/5] bg-[#F9F9F9] relative overflow-hidden p-8 flex items-center justify-center transition-all duration-500 group-hover:shadow-lg">
+<img class="w-full h-full object-contain transition-transform duration-700 group-hover:scale-110" data-alt="A premium photograph of a jet-black polished leather Kolhapuri chappal with silver-colored metallic details and traditional embroidery. The image is sophisticated and moody, with the product being the hero under a focused spotlight. Minimalist white-light-grey backdrop." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBQSFABSzwiFCQMDFmaLnnAmubuu58PcPZIood5TIRAC4DeGEvbpRRKVN3MSp92UaInJOtOyPtqtTxjLCjyKVSroKDD-3UfQymVhvx7A9tD3QcPLUrm56tKCP7TEWgOZEMMumxzadT60h0iQtNIN2ohL7JLdf2HK9QJ4dZuzvuAX7lZBSjUxVTlqSpNWVqOZ3UNUV7lI6D0ZRjsDZpTofutc1A4xP0t4-cNZI9GfE80ZhflWn5TyWjA5w-Ao_JgwPJsAMLMsoury0S_"/>
+<div class="absolute bottom-0 left-0 right-0 p-4 translate-y-full group-hover:translate-y-0 transition-transform bg-primary text-white text-center font-label-caps text-[10px] py-3">
+                            QUICK ADD TO CART
+                        </div>
+</div>
+<div class="mt-4 space-y-1">
+<h4 class="font-headline-md text-lg text-primary">The Midnight Noir</h4>
+<div class="flex justify-between items-center">
+<p class="text-on-surface-variant text-sm">Limited Edition</p>
+<p class="font-bold text-primary">₹4,200</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Newsletter / Footer CTA -->
+<section class="py-section-padding bg-primary-container text-white relative overflow-hidden">
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-10 pointer-events-none">
+<span class="text-[230px] font-black leading-none select-none whitespace-nowrap">PS Kolhapuri</span>
+</div>
+<div class="max-w-container-max mx-auto px-margin-desktop text-center space-y-8 relative z-10">
+<div class="max-w-xl mx-auto space-y-4">
+<h2 class="font-headline-lg text-headline-lg">Join the Craft Circle</h2>
+<p class="font-body-lg text-white/80">Be the first to receive artisanal stories, early access to new collections, and exclusive heritage insights.</p>
+</div>
+<form class="max-w-md mx-auto flex gap-4">
+<input class="flex-1 bg-white/10 border-b-2 border-white focus:ring-0 focus:border-tertiary-fixed text-white placeholder-white/60 font-body-md py-3 px-0 border-t-0 border-x-0 outline-none" placeholder="Your artisan email" type="email"/>
+<button class="bg-white text-primary px-8 py-3 font-label-caps text-label-caps hover:bg-tertiary-fixed transition-colors">SUBSCRIBE</button>
+</form>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-highest dark:bg-inverse-surface">
+<div class="w-full px-margin-desktop py-section-padding grid grid-cols-1 md:grid-cols-4 gap-gutter max-w-container-max mx-auto">
+<div class="col-span-1">
+<span class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed-dim mb-4 block">PS Kolhapuri</span>
+<p class="text-on-surface-variant dark:text-surface-variant text-sm pr-8">Artisanal heritage footwear handcrafted with passion and precision since 1924. Preserving Indian craftsmanship for the world.</p>
+<div class="flex gap-4 mt-6">
+<a class="w-10 h-10 rounded-full border border-outline/30 flex items-center justify-center hover:bg-primary hover:text-white transition-all" href="#"><span class="material-symbols-outlined text-sm">public</span></a>
+<a class="w-10 h-10 rounded-full border border-outline/30 flex items-center justify-center hover:bg-primary hover:text-white transition-all" href="#"><span class="material-symbols-outlined text-sm">alternate_email</span></a>
+</div>
+</div>
+<div>
+<h5 class="font-label-caps text-label-caps text-primary mb-6">EXPLORE</h5>
+<ul class="space-y-4">
+<li><a class="text-on-surface-variant dark:text-surface-variant hover:text-secondary transition-colors duration-200 font-body-md text-body-md" href="#">About Us</a></li>
+<li><a class="text-on-surface-variant dark:text-surface-variant hover:text-secondary transition-colors duration-200 font-body-md text-body-md" href="#">Craftsmanship</a></li>
+<li><a class="text-on-surface-variant dark:text-surface-variant hover:text-secondary transition-colors duration-200 font-body-md text-body-md" href="#">Our Artisans</a></li>
+<li><a class="text-on-surface-variant dark:text-surface-variant hover:text-secondary transition-colors duration-200 font-body-md text-body-md" href="#">Journal</a></li>
+</ul>
+</div>
+<div>
+<h5 class="font-label-caps text-label-caps text-primary mb-6">SERVICE</h5>
+<ul class="space-y-4">
+<li><a class="text-on-surface-variant dark:text-surface-variant hover:text-secondary transition-colors duration-200 font-body-md text-body-md" href="#">Shipping Policy</a></li>
+<li><a class="text-on-surface-variant dark:text-surface-variant hover:text-secondary transition-colors duration-200 font-body-md text-body-md" href="#">Returns</a></li>
+<li><a class="text-on-surface-variant dark:text-surface-variant hover:text-secondary transition-colors duration-200 font-body-md text-body-md" href="#">Size Guide</a></li>
+<li><a class="text-on-surface-variant dark:text-surface-variant hover:text-secondary transition-colors duration-200 font-body-md text-body-md" href="#">Contact</a></li>
+</ul>
+</div>
+<div>
+<h5 class="font-label-caps text-label-caps text-primary mb-6">VISIT US</h5>
+<p class="text-on-surface-variant dark:text-surface-variant text-sm mb-4">Artisan Village, Sector 4<br/>Kolhapur, Maharashtra 416012</p>
+<p class="text-on-surface-variant dark:text-surface-variant text-sm mb-1">Mon-Sat: 10:00 - 19:00</p>
+<p class="text-on-surface-variant dark:text-surface-variant text-sm">+91 231 234 5678</p>
+</div>
+</div>
+<div class="border-t border-outline-variant/10 py-8 px-margin-desktop text-center">
+<p class="font-label-caps text-[10px] text-on-surface-variant">© 2024 PS Kolhapuri. Artisanal Heritage Footwear. All Rights Reserved.</p>
+</div>
+</footer>
+<script>
+        // Simple scroll interaction for Header
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.classList.add('shadow-md');
+            } else {
+                header.classList.remove('shadow-md');
+            }
+        });
+    </script>
+</body></html>
