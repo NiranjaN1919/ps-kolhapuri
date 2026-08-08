@@ -1,34 +1,685 @@
-{% extends "base.html" %}
+<!DOCTYPE html>
 
-{% block title %}Festive Collection - PS Kolhapuri{% endblock %}
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Festive Collection | PS Kolhapuri</title>
+<meta content="Explore the PS Kolhapuri Festive Collection. Artisanal heritage footwear designed for grand celebrations and elegant traditions." name="description"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&amp;family=Manrope:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-fixed": "#261900",
+                        "on-primary-fixed-variant": "#753401",
+                        "outline-variant": "#dac2b6",
+                        "on-primary-container": "#ffc29f",
+                        "surface-container-low": "#f6f3f2",
+                        "surface-container-highest": "#e5e2e1",
+                        "secondary-fixed-dim": "#ffb3ac",
+                        "on-background": "#1c1b1b",
+                        "surface-bright": "#fcf9f8",
+                        "surface-variant": "#e5e2e1",
+                        "on-secondary-container": "#fffbff",
+                        "tertiary-fixed-dim": "#e9c176",
+                        "on-secondary-fixed": "#410003",
+                        "on-primary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "tertiary-fixed": "#ffdea5",
+                        "surface": "#fcf9f8",
+                        "secondary-container": "#da3433",
+                        "secondary-fixed": "#ffdad6",
+                        "inverse-surface": "#313030",
+                        "on-surface": "#1c1b1b",
+                        "primary-fixed": "#ffdbc9",
+                        "inverse-on-surface": "#f3f0ef",
+                        "surface-container-high": "#eae7e7",
+                        "inverse-primary": "#ffb68c",
+                        "tertiary-container": "#705313",
+                        "surface-container": "#f0eded",
+                        "on-surface-variant": "#54433a",
+                        "secondary": "#b6171e",
+                        "primary-container": "#8b4513",
+                        "tertiary": "#563c00",
+                        "primary-fixed-dim": "#ffb68c",
+                        "background": "#fcf9f8",
+                        "surface-dim": "#dcd9d9",
+                        "on-secondary": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "error": "#ba1a1a",
+                        "on-tertiary-container": "#f2c97e",
+                        "error-container": "#ffdad6",
+                        "surface-tint": "#934b19",
+                        "primary": "#6c2f00",
+                        "outline": "#877369",
+                        "on-error": "#ffffff",
+                        "on-tertiary-fixed-variant": "#5d4201",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-fixed-variant": "#930010",
+                        "on-primary-fixed": "#321200"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "unit": "8px",
+                        "margin-desktop": "64px",
+                        "section-padding": "120px",
+                        "margin-mobile": "20px",
+                        "gutter": "24px",
+                        "container-max": "1280px"
+                    },
+                    "fontFamily": {
+                        "label-caps": ["Manrope"],
+                        "headline-lg": ["Playfair Display"],
+                        "body-md": ["Manrope"],
+                        "headline-md": ["Playfair Display"],
+                        "headline-lg-mobile": ["Playfair Display"],
+                        "display-hero": ["Playfair Display"],
+                        "body-lg": ["Manrope"]
+                    },
+                    "fontSize": {
+                        "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "700"}],
+                        "headline-lg": ["48px", {"lineHeight": "56px", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                        "display-hero": ["84px", {"lineHeight": "90px", "letterSpacing": "-0.02em", "fontWeight": "900"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .active-filter {
+            background-color: #8b4513;
+            color: white;
+        }
+        .text-stroke {
+            -webkit-text-stroke: 1px #8b4513;
+            color: transparent;
+        }
+        .glass-nav {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
 
-{% block content %}
-<section class="px-4 md:px-margin-desktop py-12 max-w-container-max mx-auto">
-    <div class="mb-10">
-        <p class="font-label-caps text-label-caps text-primary uppercase tracking-[0.2em]">Celebrate in style</p>
-        <h1 class="font-display-hero text-headline-lg text-primary">Festive Collection</h1>
-        <p class="text-on-surface-variant mt-3">Statement pieces for weddings, poojas, and grand family occasions.</p>
-    </div>
+        /* ===== Filter bar ===== */
+        .filter-trigger { position: relative; }
+        .filter-trigger .stitch {
+            content: "";
+            position: absolute;
+            left: 14px; right: 14px; bottom: 2px;
+            border-bottom: 2px dashed #877369;
+            opacity: 0;
+            transition: opacity .15s ease;
+        }
+        .filter-trigger.has-value .stitch { opacity: .85; }
+        .filter-trigger .chev { transition: transform .18s ease; }
+        .filter-trigger[aria-expanded="true"] .chev { transform: rotate(180deg); }
+        .filter-panel { display: none; }
+        .filter-group.open .filter-panel { display: block; }
 
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-        {% for product in products %}
-            <article class="bg-surface-container-lowest rounded-xl border border-outline-variant/20 overflow-hidden shadow-sm">
-                <img class="w-full h-56 object-cover" src="{{ product.image_url }}" alt="{{ product.name }}">
-                <div class="p-5 flex flex-col gap-4">
-                    <div>
-                        <p class="font-label-caps text-label-caps text-primary uppercase tracking-[0.2em]">{{ product.category }}</p>
-                        <h3 class="font-headline-md text-headline-md text-primary mt-2">{{ product.name }}</h3>
-                        <p class="text-on-surface-variant mt-2">Premium handcrafted leather with heritage detailing.</p>
-                    </div>
-                    <div class="flex items-center justify-between">
-                        <span class="font-headline-md text-headline-md text-primary">₹{{ product.price }}</span>
-                        <button class="bg-primary text-white px-4 py-2 rounded-lg font-label-caps text-label-caps uppercase tracking-widest" onclick="addToCart('{{ product.id }}')">Add to Cart</button>
-                    </div>
-                </div>
-            </article>
-        {% else %}
-            <p class="text-on-surface-variant">No products available right now.</p>
-        {% endfor %}
-    </div>
+        .swatch { position: relative; }
+        .swatch.selected { box-shadow: 0 0 0 2px #6c2f00; }
+
+        @media (prefers-reduced-motion: reduce) {
+            * { transition: none !important; }
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md overflow-x-clip">
+<!-- TopNavBar -->
+<header class="bg-surface/80 dark:bg-surface-dim/80 backdrop-blur-xl docked full-width top-0 sticky z-50 border-b border-outline-variant/30 dark:border-outline/20">
+<div class="flex justify-between items-center w-full px-margin-desktop py-4 max-w-container-max mx-auto">
+
+<!-- Brand Logo -->
+<a class="flex items-center gap-3">
+        <img src="{{ url_for('static', filename='logo.svg') }}" alt="Prasad Shoes Logo" class="h-10 w-10 object-contain"/>
+        <span class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed-dim">PS Kolhapuri</span>
+</a>
+<nav class="hidden md:flex items-center gap-8">
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-primary transition-colors duration-200 font-label-caps text-label-caps" href="{{url_for('home')}}">Home</a>
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-primary transition-colors duration-200 font-label-caps text-label-caps" href="{{url_for('categories')}}">Categories</a>
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-primary transition-colors duration-200 font-label-caps text-label-caps" href="{{ url_for('mens_section')}}">Men</a>
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-primary transition-colors duration-200 font-label-caps text-label-caps" href="{{ url_for('womens_section')}}">Women</a>
+<a class="text-secondary dark:text-secondary-fixed-dim border-b-2 border-secondary font-bold pb-1 font-label-caps text-label-caps" href="{{ url_for('festive_section')}}">Festive</a>
+
+</nav>
+<div class="flex items-center gap-6">
+<div class="hidden lg:flex items-center bg-surface-container-low px-4 py-2 rounded-full border border-outline-variant/20">
+<span class="material-symbols-outlined text-outline text-sm mr-2">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm w-48" placeholder="Search heritage..." type="text"/>
+</div>
+<div class="flex items-center gap-4">
+<a href="{{ url_for('profile') }}" class="hover:text-secondary transition-all duration-300 relative">
+<span class="material-symbols-outlined">person</span>
+<span class="absolute -top-1 -right-1 w-2 h-2 bg-secondary rounded-full"></span>
+</a>
+
+<!-- Cart link -->
+<a href="{{ url_for('cart') }}" class="hover:text-secondary transition-all duration-300">
+    <span class="material-symbols-outlined text-secondary">
+        shopping_cart
+    </span>
+</a>
+
+<button class="md:hidden">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</div>
+</div>
+</header>
+<main class="pt-20">
+<!-- Hero Section -->
+<section class="relative h-[819px] flex items-center overflow-hidden">
+<div class="absolute inset-0 z-0 mx-auto max-w-[1200px]">
+<div class="absolute inset-0 bg-gradient-to-r from-primary/40 to-transparent z-10"></div>
+<img class="w-full h-full object-cover" data-alt="A high-end, atmospheric editorial photograph of a traditional Indian leather artisan's workshop during the festive season. Warm, golden sunlight streams through a window, illuminating ornate gold threads, rich crimson velvet fabrics, and hand-carved wooden tools on a weathered workbench. The scene is filled with a sense of heritage and luxury, using a warm palette of tans, deep browns, and glowing gold accents to evoke festive elegance." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDaoh93vL_6YOzTMNP8EfieJ2LgXEOibVEPdOmxzttACwG6LDQfI89FCIRuF1JGhGdrD8q2XKsifmaFvbvgMqLJSRoitFN9enzsR7wlnp8RB4GyCgAblNNUfZtxRdKQvSOdNVjpOXijqA9eFXKIemBhUVLV8Mm1kdPb0iAJLBrjAttKtkewENRXhoNzAxPtUbUzsyZultLov0dwDtaq1jAkCNScgqg_FmBKowgenZjNgCxbkfaaDkD_M99rbLw-Vk95WcK0rb7DuL1I"/>
+</div>
+<div class="relative z-20 px-margin-desktop max-w-container-max mx-auto w-full">
+<div class="max-w-2xl">
+<span class="font-label-caps text-label-caps text-primary bg-primary-fixed px-3 py-1 mb-6 inline-block">Limited Edition Release</span>
+<h1 class="font-display-hero text-display-hero text-on-primary-fixed mb-6">Festive Elegance</h1>
+<p class="font-body-lg text-body-lg text-on-primary-fixed/80 mb-10 max-w-lg">Celebrate your traditions with footwear that echoes the grandeur of Indian festivals. Handcrafted with gold Zardosi and premium leather.</p>
+<div class="flex gap-4">
+<button class="bg-secondary text-on-secondary px-8 py-4 font-label-caps text-label-caps rounded-[4px] hover:bg-secondary/90 transition-all shadow-lg shadow-secondary/20">Explore the Collection</button>
+<button class="border border-primary text-primary px-8 py-4 font-label-caps text-label-caps rounded-[4px] hover:bg-primary hover:text-on-primary transition-all">Watch the Craft</button>
+</div>
+</div>
+</div>
+
 </section>
-{% endblock %}
+<!-- Collection Section -->
+<section class="px-margin-desktop py-section-padding max-w-container-max mx-auto">
+
+<!-- ============ Filter Bar (replaces sidebar) ============ -->
+<div class="top-[88px] z-30 mb-10">
+<div class="flex flex-wrap items-center gap-1 bg-[#C17F44] border border-outline-variant/40 rounded-lg shadow-sm px-3 py-2">
+
+<span class="font-headline-md text-headline-md text-white pr-4 mr-2 border-r border-white hidden md:inline">Filters</span>
+
+<div class="flex flex-wrap gap-1 flex-1" id="filterGroups">
+
+<!-- Style -->
+<div class="filter-group relative" data-group="style">
+<button class="filter-trigger flex items-center gap-1 font-label-caps text-label-caps uppercase tracking-widest text-white hover:text-primary hover:bg-white/60 rounded-sm px-4 py-2 transition-colors" aria-expanded="false" type="button">
+<span>Style</span>
+<span class="material-symbols-outlined chev text-base">expand_more</span>
+<span class="stitch"></span>
+</button>
+<div class="filter-panel absolute top-full left-0 mt-2 w-64 bg-surface-container-lowest border border-outline-variant/40 rounded-lg shadow-lg p-5 z-40">
+<h3 class="font-label-caps text-label-caps text-primary border-b border-outline-variant pb-4 mb-6">Style</h3>
+<ul class="space-y-4">
+<li><label class="flex items-center gap-3 cursor-pointer group"><input class="w-4 h-4 rounded border-outline text-primary focus:ring-primary" name="style" type="checkbox" value="Ornate"/><span class="font-body-md text-on-surface-variant group-hover:text-primary transition-colors">Ornate</span></label></li>
+<li><label class="flex items-center gap-3 cursor-pointer group"><input class="w-4 h-4 rounded border-outline text-primary focus:ring-primary" name="style" type="checkbox" value="Zardosi"/><span class="font-body-md text-on-surface-variant group-hover:text-primary transition-colors">Zardosi</span></label></li>
+<li><label class="flex items-center gap-3 cursor-pointer group"><input class="w-4 h-4 rounded border-outline text-primary focus:ring-primary" name="style" type="checkbox" value="Metallic"/><span class="font-body-md text-on-surface-variant group-hover:text-primary transition-colors">Metallic</span></label></li>
+<li><label class="flex items-center gap-3 cursor-pointer group"><input class="w-4 h-4 rounded border-outline text-primary focus:ring-primary" name="style" type="checkbox" value="Classic"/><span class="font-body-md text-on-surface-variant group-hover:text-primary transition-colors">Classic</span></label></li>
+</ul>
+<div class="flex justify-end gap-4 mt-6 pt-4 border-t border-outline-variant/30">
+<button class="group-clear text-sm text-secondary underline" type="button">Clear</button>
+<button class="group-apply text-sm font-bold text-on-primary bg-primary px-4 py-1.5 rounded-sm" type="button">Apply</button>
+</div>
+</div>
+</div>
+
+<!-- Color -->
+<div class="filter-group relative" data-group="color">
+<button class="filter-trigger has-value flex items-center gap-1 font-label-caps text-label-caps uppercase tracking-widest text-white hover:text-primary hover:bg-white/60 rounded-sm px-4 py-2 transition-colors" aria-expanded="false" type="button">
+<span>Color</span>
+<span class="bg-primary text-on-primary text-[10px] font-bold rounded-full px-1.5 py-0.5 leading-none count">1</span>
+<span class="material-symbols-outlined chev text-base">expand_more</span>
+<span class="stitch"></span>
+</button>
+<div class="filter-panel absolute top-full left-0 mt-2 w-64 bg-surface-container-lowest border border-outline-variant/40 rounded-lg shadow-lg p-5 z-40">
+<h3 class="font-label-caps text-label-caps text-primary border-b border-outline-variant pb-4 mb-6">Color</h3>
+<div class="grid grid-cols-4 gap-4">
+<button class="swatch w-8 h-8 rounded-full bg-[#D4AF37]" data-label="Gold" title="Gold" type="button"></button>
+<button class="swatch w-8 h-8 rounded-full bg-[#C0C0C0]" data-label="Silver" title="Silver" type="button"></button>
+<button class="swatch w-8 h-8 rounded-full bg-[#800000]" data-label="Maroon" title="Maroon" type="button"></button>
+<button class="swatch w-8 h-8 rounded-full bg-[#046307]" data-label="Emerald" title="Emerald" type="button"></button>
+</div>
+<div class="flex justify-end gap-4 mt-6 pt-4 border-t border-outline-variant/30">
+<button class="group-clear text-sm text-secondary underline" type="button">Clear</button>
+<button class="group-apply text-sm font-bold text-on-primary bg-primary px-4 py-1.5 rounded-sm" type="button">Apply</button>
+</div>
+</div>
+</div>
+
+<!-- Size -->
+<div class="filter-group relative" data-group="size">
+<button class="filter-trigger has-value flex items-center gap-1 font-label-caps text-label-caps uppercase tracking-widest text-white hover:text-primary hover:bg-white/60 rounded-sm px-4 py-2 transition-colors" aria-expanded="false" type="button">
+<span>Size</span>
+<span class="bg-primary text-on-primary text-[10px] font-bold rounded-full px-1.5 py-0.5 leading-none count">1</span>
+<span class="material-symbols-outlined chev text-base">expand_more</span>
+<span class="stitch"></span>
+</button>
+<div class="filter-panel absolute top-full left-0 mt-2 w-64 bg-surface-container-lowest border border-outline-variant/40 rounded-lg shadow-lg p-5 z-40">
+<h3 class="font-label-caps text-label-caps text-primary border-b border-outline-variant pb-4 mb-6">Size</h3>
+<div class="grid grid-cols-3 gap-2">
+<button class="size-btn border border-outline-variant py-2 font-label-caps text-[10px] hover:border-primary transition-all" data-size="36" type="button">EU 36</button>
+<button class="size-btn border border-outline-variant py-2 font-label-caps text-[10px] hover:border-primary transition-all" data-size="37" type="button">EU 37</button>
+<button class="size-btn border border-outline-variant py-2 font-label-caps text-[10px] hover:border-primary transition-all" data-size="38" type="button">EU 38</button>
+
+<button class="size-btn border border-outline-variant py-2 font-label-caps text-[10px] hover:border-primary transition-all" data-size="39" type="button">EU 39</button>
+<button class="size-btn border border-outline-variant py-2 font-label-caps text-[10px] hover:border-primary transition-all" data-size="40" type="button">EU 40</button>
+<button class="size-btn border border-outline-variant py-2 font-label-caps text-[10px] hover:border-primary transition-all" data-size="41" type="button">EU 41</button>
+</div>
+<div class="flex justify-end gap-4 mt-6 pt-4 border-t border-outline-variant/30">
+<button class="group-clear text-sm text-secondary underline" type="button">Clear</button>
+<button class="group-apply text-sm font-bold text-on-primary bg-primary px-4 py-1.5 rounded-sm" type="button">Apply</button>
+</div>
+</div>
+</div>
+
+<!-- Price -->
+<div class="filter-group relative" data-group="price">
+<button class="filter-trigger flex items-center gap-1 font-label-caps text-label-caps uppercase tracking-widest text-white hover:text-primary hover:bg-white/60 rounded-sm px-4 py-2 transition-colors" aria-expanded="false" type="button">
+<span>Price</span>
+<span class="material-symbols-outlined chev text-base">expand_more</span>
+<span class="stitch"></span>
+</button>
+<div class="filter-panel absolute top-full left-0 mt-2 w-64 bg-surface-container-lowest border border-outline-variant/40 rounded-lg shadow-lg p-5 z-40">
+<h3 class="font-label-caps text-label-caps text-primary border-b border-outline-variant pb-4 mb-6">Price (₹)</h3>
+<input class="w-full accent-primary" id="priceRange" max="8000" min="4000" type="range" value="8000"/>
+<div class="flex justify-between font-body-md text-sm text-primary font-bold mt-2">
+<span>₹4,000</span>
+<span id="priceVal">Any price</span>
+</div>
+<div class="flex justify-end gap-4 mt-6 pt-4 border-t border-outline-variant/30">
+<button class="group-clear text-sm text-secondary underline" type="button">Clear</button>
+<button class="group-apply text-sm font-bold text-on-primary bg-primary px-4 py-1.5 rounded-sm" type="button">Apply</button>
+</div>
+</div>
+</div>
+
+</div>
+
+<button class="text-sm text-white underline ml-2 shrink-0" id="clearAll" type="button">Clear All</button>
+</div>
+
+<!-- Active filter chips -->
+<div class="flex flex-wrap gap-2 mt-3" id="chips"></div>
+</div>
+<!-- ============ /Filter Bar ============ -->
+
+<!-- Product Grid -->
+<div>
+<div class="flex justify-between items-end mb-12">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-primary">The Collection</h2>
+<p class="text-on-surface-variant">Showing 12 exquisite pairs</p>
+</div>
+
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-gutter gap-y-16">
+<!-- Product Card 1 -->
+<div class="group cursor-pointer">
+<div class="relative aspect-[4/5] bg-surface-container mb-6 overflow-hidden">
+<span class="absolute top-4 left-4 z-10 bg-primary-container text-on-primary-container font-label-caps text-[10px] px-2 py-1">Limited Edition</span>
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Premium Royal Gold Zardosi Kolhapuri chappals displayed on a minimalist cream background. The footwear features elaborate golden thread embroidery across the T-strap, highlighting traditional patterns. The soft, premium leather base glows under warm studio lighting, reflecting a luxurious festive aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB8naBb1eDliguTJSWaV1YW9ycDqnQ7wzrjBREv39eUIJp7n4Uj7k8pswdsBTNmUDh08hxhMD1Ll9TTYV2b8QtgJUR2dHWWI263kHYdrqhsQ078fTdLoTIH_Nae21dSHEEe0Pw7f4berUToIvx4Jdehms9iZsDumuxciXPNwk_e2HASWx8CifFZK7Ev9TEjmCHwDF02sSMs8ixQfIGFWjl0qpS0QglWQRlk2L3jdFabVnfr322hZFwjnaPbwaz24hLfrosNRLDPaLK1"/>
+<button class="absolute bottom-0 left-0 w-full py-4 bg-primary text-on-primary font-label-caps text-label-caps translate-y-full group-hover:translate-y-0 transition-transform duration-300">Quick Shop</button>
+</div>
+<h4 class="font-headline-md text-headline-md mb-1">Royal Gold Zardosi</h4>
+<div class="flex justify-between items-center">
+<p class="font-body-md text-on-surface-variant">Intricate Hand Embroidery</p>
+<span class="font-bold text-primary">₹6,499</span>
+</div>
+</div>
+<!-- Product Card 2 -->
+<div class="group cursor-pointer">
+<div class="relative aspect-[4/5] bg-surface-container mb-6 overflow-hidden">
+<span class="absolute top-4 left-4 z-10 bg-secondary-container text-on-secondary-container font-label-caps text-[10px] px-2 py-1">Hand-Embellished</span>
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Sophisticated Midnight Velvet Kolhapuri footwear. The deep navy blue velvet strap is adorned with silver wire work and tiny pearls. The base is made of high-quality dark-toned leather. The lighting is moody and dramatic, focusing on the texture of the velvet and the shine of the silver embellishments." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDXy72d0NhJHEQ1Jbtxn9CwMuzbW97YaodfllNkDP8G2nFo_8Nu1e4kbvdzBkk6yxuS3DebEjPp8sam-YUV9u279lG3Hm7SwXzdQQ9jQkbvVqrsk2v2BhZ44nUYRh0njW96FzhT4_-krwzw9GXoevQXqG83fBV9cKBDQVpiknlkQDJg9CbzVp0TOcA_bQ5H9Vqcj2j4I5cZrwwxSiRHoaMBUFKpxzTTYj53AjBHkaGXC1VFdPsZzKrtMU0YprPXuLmUT3xT3I5GlUtX"/>
+<button class="absolute bottom-0 left-0 w-full py-4 bg-primary text-on-primary font-label-caps text-label-caps translate-y-full group-hover:translate-y-0 transition-transform duration-300">Quick Shop</button>
+</div>
+<h4 class="font-headline-md text-headline-md mb-1">Midnight Velvet</h4>
+<div class="flex justify-between items-center">
+<p class="font-body-md text-on-surface-variant">Navy Velvet &amp; Silver</p>
+<span class="font-bold text-primary">₹5,299</span>
+</div>
+</div>
+<!-- Editorial Card (moved from sidebar) -->
+<div class="relative aspect-[4/5] bg-surface-container-low mb-6 overflow-hidden group/edit">
+<img class="w-full h-full object-cover grayscale group-hover/edit:grayscale-0 transition-all duration-700" data-alt="A macro shot of detailed Zardosi embroidery on a rich burgundy leather base. The intricate golden threads and small beads sparkle under a warm focused light. The shot emphasizes the handmade artisanal quality of the festive Kolhapuri footwear, showcasing the precision and heritage craft." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAGRa0ICMhYs8ng-uCTn7YXjwDWCXGFeVRmpb-J55I_NiidbiHYVwda5_Q_mAd54Iud2vjJOgP0uRcz_xQkbTCRbPb6iHCcScW8cpZfA9Vb86YeVJuwoaT_Nm-lbQycwcLXNEtMSkUjp_nMds3V_7Hop7YVfLiXjZAMW11dfc0yB1hpNAKMdIdP0uLhiDL1eB0EECYN07Iwgp5vBdTgcIqNgDXmM4ETlDM4s7kEkf-TnWxyw6WSH7kiS8RL-1UTAVYMrTpLxBQ_KAir"/>
+<div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-5">
+<p class="font-label-caps text-label-caps text-white uppercase tracking-widest">Zardosi Detail</p>
+<p class="font-body-md text-white/80 text-sm mt-1">The hand-worked gold thread behind every festive pair.</p>
+</div>
+</div>
+<!-- Product Card 3 -->
+<div class="group cursor-pointer">
+<div class="relative aspect-[4/5] bg-surface-container mb-6 overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Celebration Crimson Kolhapuri chappals featuring a bold red leather strap with hand-stitched patterns. The overall design is clean yet vibrant, perfect for weddings and festive gatherings. The image uses a high-contrast style with warm highlights that emphasize the premium quality of the leather." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBySnU-pPNpVFiwxJXId0PV2tec_89mlIkvit53QVcSzYsg82MWbL_jhB9OiQrwbyvXn7AdZ6w4dRmqZhI0QJJSjXUyy-mlL0UNDESZlhNUpVN4gQqtLKMCJzSQHPkQSUfz-TQoRGAxm76qQDvELRc06Cy3lusKb9_dDKYiH6W5ZzKXh1dQLIn_qlmihuy86HKQLV61xRpYDuwMPWsxF5REEgavQQuFSZH11xUrYRENAbETFPRMQLXa2cGfH89HW05e0_xKsU7yYlVR"/>
+<button class="absolute bottom-0 left-0 w-full py-4 bg-primary text-on-primary font-label-caps text-label-caps translate-y-full group-hover:translate-y-0 transition-transform duration-300">Quick Shop</button>
+</div>
+<h4 class="font-headline-md text-headline-md mb-1">Celebration Crimson</h4>
+<div class="flex justify-between items-center">
+<p class="font-body-md text-on-surface-variant">Signature Red Leather</p>
+<span class="font-bold text-primary">₹4,899</span>
+</div>
+</div>
+<!-- Product Card 4 -->
+<div class="group cursor-pointer">
+<div class="relative aspect-[4/5] bg-surface-container mb-6 overflow-hidden">
+<span class="absolute top-4 left-4 z-10 bg-primary-container text-on-primary-container font-label-caps text-[10px] px-2 py-1">Limited Edition</span>
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Artisan Silver Kolhapuri footwear with metallic silver leather straps and delicate mirror-work detailing. The footwear is presented on a minimalist grey stone surface with soft ambient lighting, creating a modern yet traditional festive look." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBCu5OnfRw84Lx5eAwhzKeBdAMNbTuZC2oUPKrcf1sHMrP-dFX5aOb8-QGLh_48r-OAq3tSbXeos3ayss_W8qc2IxAMem_wxg4w5cnMMbFnTk76dpD4GZt0YpUZMxADlYZ9oe0BsIwYq401sHKDRl-wPVo4MQwBTSZaordsHF7H4IcS0t89KnLRkgNB0ORwrT6osW0phLi0wvKwhvGvf-lz_rmB0Xw44Bpv0RHzoZxr_mA_UTr82T3WvVDxaUWPYia4-FX6Qijl5fUH"/>
+<button class="absolute bottom-0 left-0 w-full py-4 bg-primary text-on-primary font-label-caps text-label-caps translate-y-full group-hover:translate-y-0 transition-transform duration-300">Quick Shop</button>
+</div>
+<h4 class="font-headline-md text-headline-md mb-1">Artisan Silver</h4>
+<div class="flex justify-between items-center">
+<p class="font-body-md text-on-surface-variant">Metallic Leaf &amp; Mirrors</p>
+<span class="font-bold text-primary">₹5,899</span>
+</div>
+</div>
+<!-- Product Card 5 -->
+<div class="group cursor-pointer">
+<div class="relative aspect-[4/5] bg-surface-container mb-6 overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Deep Emerald Green Kolhapuri chappals with intricate weave patterns. The dark green leather has a subtle sheen, and the craftsmanship is highlighted through close-up photography. The mood is rich and earthy, typical of the PS Kolhapuri premium aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA5zqWvqM4ECYIKelaHvzW_j-Sd8wFxMW8Ti91b-MjE6k3r8g6a6WcraWU67Y1f4yoB5bm9rcc29i38V4sr2DXrijEsgaU5m4eJ_-1xCThR0yT4QU8DGsF85h0o8SGp1T2R1_pFTUtfMEx3FDyZsQp302amIQpcK5JMOm9qe6Vp9R05bE6CsYzFB7u_s7yn87eyB_u9UBaPpRasJWosCwu1gOXAmx-L6o-PAA0zNpShSBOQo9MKOq2oe0nVEqZuBDN5xe1FchAEfgkD"/>
+<button class="absolute bottom-0 left-0 w-full py-4 bg-primary text-on-primary font-label-caps text-label-caps translate-y-full group-hover:translate-y-0 transition-transform duration-300">Quick Shop</button>
+</div>
+<h4 class="font-headline-md text-headline-md mb-1">Emerald Weave</h4>
+<div class="flex justify-between items-center">
+<p class="font-body-md text-on-surface-variant">Forest Green Tones</p>
+<span class="font-bold text-primary">₹4,499</span>
+</div>
+</div>
+<!-- Product Card 6 -->
+<div class="group cursor-pointer">
+<div class="relative aspect-[4/5] bg-surface-container mb-6 overflow-hidden">
+<span class="absolute top-4 left-4 z-10 bg-secondary-container text-on-secondary-container font-label-caps text-[10px] px-2 py-1">Hand-Embellished</span>
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Antique Copper and Gold Kolhapuri footwear featuring traditional metal-work and heavy stitching. The leather is aged to a beautiful tan, creating a vintage heritage feel. The image is styled as a museum-quality piece of art." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD_qf8TZjIqGcbA6hazWeflE5PRa_Edg4ChAUd8J1aKg3u5nBIIwR1FSfz80D2RZKT2eX9n8f7KTnVjT_CF4Hqb3FUd8fUsqsYj_zwShcCKjEIvtT23na0dj6sC3AO_Kq8pYRQOT-USUjMT8vC-PVTCcsvwKlouyMW6j6S-2X7yHKGAv4APsBkCmYmDVUTVfDX-kqBR3YHstppFbu4czi7jUTpJ9VKr7T6-7nc1-KthuKrrqS5rtQYrTVqn7snvno-Bbdyx5_tr66DQ"/>
+<button class="absolute bottom-0 left-0 w-full py-4 bg-primary text-on-primary font-label-caps text-label-caps translate-y-full group-hover:translate-y-0 transition-transform duration-300">Quick Shop</button>
+</div>
+<h4 class="font-headline-md text-headline-md mb-1">Heritage Copper</h4>
+<div class="flex justify-between items-center">
+<p class="font-body-md text-on-surface-variant">Hand-Pressed Metalwork</p>
+<span class="font-bold text-primary">₹7,299</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Storytelling Section -->
+<section class="bg-surface-container-low py-section-padding overflow-hidden">
+<div class="px-margin-desktop max-w-container-max mx-auto">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-24 items-center">
+<div class="order-2 md:order-1">
+<div class="grid grid-cols-2 gap-6 relative">
+<img class="w-full aspect-[4/5] object-cover mt-12 rounded-lg" data-alt="A black and white close-up of an elderly artisan's weathered hands carefully stitching a Kolhapuri chappal. The focus is on the precision and the raw materials used, like thick leather cords and sharp needles. The photo conveys decades of experience and commitment to the craft." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBkaX6uJn2GothKt2pQBI-l2w24DcpALl47fVYilaGCfpXXdMA3CB6q0buQzlZKf4gwgnIyRleNAVzN-bFrE8mZOo1xooSs9IEwU6cSoDXvQMsKzH03DmvIJ-Nri4bj3_shJhOSXjq4czqqAy3RRELHqgywN8tsq6u5zGaHEqNr9be6tgfNsJlojzpD0G4dxDKh-2xOveH1oxSnuREddxvOxaBwfYZ3D1HxQNQhqa5kNGQo0pLmDfHF8WqRh_llY2xT1WYIpbKXBZ1f"/>
+<img class="w-full aspect-[4/5] object-cover -mt-12 rounded-lg" data-alt="An ornate arrangement of marigold flowers and brass lamps surrounding a pair of golden festive Kolhapuri footwear. The scene captures the spirit of Diwali and Indian celebrations, emphasizing the cultural significance of the brand's products during important moments." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDFXqu7Nlt3Chh-3viQ3jS3lVU6AbKRuwssyrJ8HRxg90lYz6oSQz-J7chM-cp-thJU41edrhaeEzlNAOgQJ_5oJHsry2Fe8hHqwhXZhOAkpPCCB0e0hpgK_SVrzdTq3kDt6jQMNYgmAKzRWrNqOJPjkk_STERlqp-2tPR7JLBU9R5OVZTsiSIzMN1Au1PCRmU8spQ8b4z8rbmpJZCX3KswsmgraDEAYloaXr0y-sUw1i5SBD_4Qimo9Kl31i9h06DhPLB-ea3uzeNX"/>
+<div class="absolute -z-10 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 border border-outline-variant/50 rounded-full animate-pulse"></div>
+</div>
+</div>
+<div class="order-1 md:order-2">
+<span class="font-label-caps text-label-caps text-secondary mb-4 block">The Festive Spirit</span>
+<h2 class="font-headline-lg text-headline-lg text-primary mb-8 leading-tight">Crafted for Your Grandest Celebrations</h2>
+<div class="space-y-6">
+<p class="font-body-lg text-body-lg text-on-surface-variant">Every festival is a tapestry of stories, light, and laughter. At PS Kolhapuri, we believe your footwear should be as celebratory as the occasion itself.</p>
+<p class="font-body-md text-on-surface-variant">Our Festive Collection is a tribute to the royal craftsmanship of Kolhapur. Each pair takes over 40 hours of manual labor, involving three generations of artisans who specialize in the rare art of Zardosi and hand-pressing leather. These aren't just shoes; they are heirlooms designed to carry you through your most cherished moments.</p>
+</div>
+<div class="mt-12 pt-8 border-t border-outline-variant inline-flex flex-col">
+<span class="font-headline-md text-headline-md text-primary italic">"A legacy in every step."</span>
+<span class="font-label-caps text-[10px] mt-2 opacity-60">— MASTER ARTISAN, PS KOLHAPURI</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- CTA / Newsletter Section -->
+<section class="py-section-padding px-margin-desktop text-center max-w-3xl mx-auto">
+<h3 class="font-headline-lg text-headline-lg text-primary mb-6">Stay Inspired</h3>
+<p class="font-body-md text-on-surface-variant mb-10">Join our inner circle for early access to limited collections and stories from the heart of the workshop.</p>
+<form class="flex flex-col md:flex-row gap-4">
+<input class="flex-grow bg-transparent border-0 border-b border-primary-container focus:ring-0 font-body-md py-4 transition-all" placeholder="Email Address" type="email"/>
+<button class="bg-primary text-on-primary px-12 py-4 font-label-caps text-label-caps hover:bg-secondary transition-colors uppercase tracking-widest">Subscribe</button>
+</form>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container dark:bg-surface-container-lowest border-t border-outline-variant">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter px-margin-desktop py-section-padding w-full max-w-container-max mx-auto">
+<div class="space-y-6">
+<h2 class="font-headline-md text-headline-md text-primary">PS Kolhapuri</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Artisanal Heritage, Modern Soul. Preservation of the craft since 1974.</p>
+<div class="flex gap-4">
+<a class="w-8 h-8 rounded-full border border-outline-variant flex items-center justify-center hover:bg-primary hover:text-on-primary transition-all" href="#"><span class="material-symbols-outlined text-sm">share</span></a>
+<a class="w-8 h-8 rounded-full border border-outline-variant flex items-center justify-center hover:bg-primary hover:text-on-primary transition-all" href="#"><span class="material-symbols-outlined text-sm">public</span></a>
+</div>
+</div>
+<div>
+<h4 class="font-label-caps text-label-caps text-primary mb-8">Explore</h4>
+<ul class="space-y-4">
+<li><a class="font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors" href="#">Our Story</a></li>
+<li><a class="font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors" href="#">Craftsmanship</a></li>
+<li><a class="font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors" href="#">Heritage Blog</a></li>
+<li><a class="font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors" href="#">Artisan Spotlight</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-label-caps text-label-caps text-primary mb-8">Support</h4>
+<ul class="space-y-4">
+<li><a class="font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors" href="#">Shipping &amp; Returns</a></li>
+<li><a class="font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors" href="#">Contact Us</a></li>
+<li><a class="font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors" href="#">Privacy Policy</a></li>
+<li><a class="font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors" href="#">Terms of Service</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-label-caps text-label-caps text-primary mb-8">Newsletter</h4>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">Receive updates on our latest heritage releases.</p>
+<div class="relative">
+<input class="w-full bg-surface py-3 pl-4 pr-12 border border-outline-variant/30 rounded-lg" placeholder="Your Email" type="text"/>
+<button class="absolute right-2 top-1/2 -translate-y-1/2 material-symbols-outlined text-primary">arrow_forward</button>
+</div>
+</div>
+</div>
+<div class="border-t border-outline-variant/30 py-8 px-margin-desktop max-w-container-max mx-auto flex justify-between items-center text-on-surface-variant opacity-60">
+<p class="font-body-md text-body-md">© 2024 PS Kolhapuri. Artisanal Heritage, Modern Soul.</p>
+<div class="flex gap-6">
+<span class="material-symbols-outlined">payments</span>
+<span class="material-symbols-outlined">shield</span>
+</div>
+</div>
+</footer>
+<script>
+        // Simple Interaction logic
+        document.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
+            checkbox.addEventListener('change', (e) => {
+                const label = e.target.closest('label').querySelector('span');
+                if (e.target.checked) {
+                    label.classList.add('text-primary', 'font-bold');
+                } else {
+                    label.classList.remove('text-primary', 'font-bold');
+                }
+            });
+        });
+
+        // Sticky nav scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.classList.add('shadow-lg');
+            } else {
+                header.classList.remove('shadow-lg');
+            }
+        });
+    </script>
+
+<!-- Filter bar behavior -->
+<script>
+(function () {
+  var groups = document.querySelectorAll('.filter-group');
+  var chipsEl = document.getElementById('chips');
+
+  function closeAll(except) {
+    groups.forEach(function (g) {
+      if (g !== except) {
+        g.classList.remove('open');
+        g.querySelector('.filter-trigger').setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+
+  groups.forEach(function (g) {
+    var trigger = g.querySelector('.filter-trigger');
+    trigger.addEventListener('click', function () {
+      var isOpen = g.classList.contains('open');
+      closeAll(g);
+      g.classList.toggle('open', !isOpen);
+      trigger.setAttribute('aria-expanded', String(!isOpen));
+    });
+  });
+
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest('.filter-group')) closeAll(null);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') closeAll(null);
+  });
+
+  document.querySelectorAll('.swatch').forEach(function (s) {
+    s.addEventListener('click', function () {
+      s.classList.toggle('selected');
+      renderChips();
+    });
+  });
+
+  document.querySelectorAll('.size-btn').forEach(function (b) {
+    b.addEventListener('click', function () {
+      b.classList.toggle('selected');
+      b.classList.toggle('active-filter');
+      b.classList.toggle('border-primary');
+      renderChips();
+    });
+  });
+
+  document.querySelectorAll('input[name="style"]').forEach(function (c) {
+    c.addEventListener('change', renderChips);
+  });
+
+  var priceRange = document.getElementById('priceRange');
+  var priceVal = document.getElementById('priceVal');
+  priceRange.addEventListener('input', function () {
+    priceVal.textContent = priceRange.value == priceRange.max
+      ? 'Any price'
+      : ('Up to \u20B9' + Number(priceRange.value).toLocaleString('en-IN'));
+    renderChips();
+  });
+
+  function setTriggerState(group, hasValue, count) {
+    var trigger = group.querySelector('.filter-trigger');
+    trigger.classList.toggle('has-value', hasValue);
+    var countEl = trigger.querySelector('.count');
+    if (hasValue) {
+      if (!countEl) {
+        countEl = document.createElement('span');
+        countEl.className = 'bg-primary text-on-primary text-[10px] font-bold rounded-full px-1.5 py-0.5 leading-none count';
+        trigger.insertBefore(countEl, trigger.querySelector('.chev'));
+      }
+      countEl.textContent = count;
+    } else if (countEl) {
+      countEl.remove();
+    }
+  }
+
+  function addChip(label, onRemove, dotColor) {
+    var chip = document.createElement('span');
+    chip.className = 'inline-flex items-center gap-2 bg-surface-container-lowest border border-outline-variant/50 text-on-surface-variant text-sm rounded-full pl-3 pr-1.5 py-1';
+    if (dotColor) {
+      var dot = document.createElement('span');
+      dot.className = 'w-2.5 h-2.5 rounded-full border border-black/10';
+      dot.style.background = dotColor;
+      chip.appendChild(dot);
+    }
+    var text = document.createElement('span');
+    text.textContent = label;
+    chip.appendChild(text);
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.innerHTML = '&times;';
+    btn.setAttribute('aria-label', 'Remove ' + label);
+    btn.className = 'w-5 h-5 rounded-full bg-surface-container-low hover:bg-primary hover:text-on-primary text-on-surface-variant flex items-center justify-center';
+    btn.addEventListener('click', onRemove);
+    chip.appendChild(btn);
+    chipsEl.appendChild(chip);
+  }
+
+  function renderChips() {
+    chipsEl.innerHTML = '';
+
+    var styleGroup = document.querySelector('[data-group="style"]');
+    var styles = Array.prototype.slice.call(document.querySelectorAll('input[name="style"]:checked'));
+    styles.forEach(function (s) {
+      addChip(s.value, function () { s.checked = false; s.dispatchEvent(new Event('change')); renderChips(); });
+    });
+    setTriggerState(styleGroup, styles.length > 0, styles.length);
+
+    var colorGroup = document.querySelector('[data-group="color"]');
+    var colors = Array.prototype.slice.call(document.querySelectorAll('.swatch.selected'));
+    colors.forEach(function (c) {
+      addChip(c.dataset.label, function () { c.classList.remove('selected'); renderChips(); }, getComputedStyle(c).backgroundColor);
+    });
+    setTriggerState(colorGroup, colors.length > 0, colors.length);
+
+    var sizeGroup = document.querySelector('[data-group="size"]');
+    var sizes = Array.prototype.slice.call(document.querySelectorAll('.size-btn.selected'));
+    sizes.forEach(function (s) {
+      addChip(s.textContent.trim(), function () {
+        s.classList.remove('selected', 'active-filter', 'border-primary');
+        renderChips();
+      });
+    });
+    setTriggerState(sizeGroup, sizes.length > 0, sizes.length);
+
+    var priceGroup = document.querySelector('[data-group="price"]');
+    var priceIsDefault = priceRange.value == priceRange.max;
+    setTriggerState(priceGroup, !priceIsDefault, 1);
+  }
+
+  document.querySelectorAll('.group-clear').forEach(function (btn) {
+    btn.addEventListener('click', function (e) {
+      var group = e.target.closest('.filter-group');
+      var type = group.dataset.group;
+      if (type === 'style') document.querySelectorAll('input[name="style"]').forEach(function (c) { c.checked = false; c.dispatchEvent(new Event('change')); });
+      if (type === 'color') document.querySelectorAll('.swatch').forEach(function (s) { s.classList.remove('selected'); });
+      if (type === 'size') document.querySelectorAll('.size-btn').forEach(function (s) {
+        s.classList.remove('selected', 'active-filter', 'border-primary');
+      });
+      if (type === 'price') { priceRange.value = priceRange.max; priceVal.textContent = 'Any price'; }
+      renderChips();
+    });
+  });
+
+  document.querySelectorAll('.group-apply').forEach(function (btn) {
+    btn.addEventListener('click', function () { closeAll(null); });
+  });
+
+  document.getElementById('clearAll').addEventListener('click', function () {
+    document.querySelectorAll('input[name="style"]').forEach(function (c) { c.checked = false; c.dispatchEvent(new Event('change')); });
+    document.querySelectorAll('.swatch').forEach(function (s) { s.classList.remove('selected'); });
+    document.querySelectorAll('.size-btn').forEach(function (s) {
+      s.classList.remove('selected', 'active-filter', 'border-primary');
+    });
+    priceRange.value = priceRange.max;
+    priceVal.textContent = 'Any price';
+    renderChips();
+  });
+
+  renderChips();
+})();
+</script>
+</body></html>

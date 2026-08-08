@@ -1,34 +1,693 @@
-{% extends "base.html" %}
+<!DOCTYPE html>
 
-{% block title %}Women's Heritage Collection - PS Kolhapuri{% endblock %}
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Women's Collection | PS Kolhapuri</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&amp;family=Manrope:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-surface": "#1c1b1b",
+                    "on-secondary": "#ffffff",
+                    "surface-container": "#f0eded",
+                    "surface": "#fcf9f8",
+                    "on-error": "#ffffff",
+                    "on-primary": "#ffffff",
+                    "inverse-on-surface": "#f3f0ef",
+                    "tertiary-container": "#705313",
+                    "primary-container": "#8b4513",
+                    "error-container": "#ffdad6",
+                    "on-primary-fixed-variant": "#753401",
+                    "error": "#ba1a1a",
+                    "secondary-container": "#da3433",
+                    "secondary-fixed": "#ffdad6",
+                    "primary-fixed": "#ffdbc9",
+                    "surface-variant": "#e5e2e1",
+                    "surface-bright": "#fcf9f8",
+                    "surface-container-highest": "#e5e2e1",
+                    "on-background": "#1c1b1b",
+                    "surface-container-low": "#f6f3f2",
+                    "on-primary-fixed": "#321200",
+                    "outline-variant": "#dac2b6",
+                    "secondary": "#b6171e",
+                    "on-secondary-container": "#fffbff",
+                    "tertiary": "#563c00",
+                    "surface-container-high": "#eae7e7",
+                    "on-tertiary-fixed-variant": "#5d4201",
+                    "background": "#fcf9f8",
+                    "on-error-container": "#93000a",
+                    "surface-tint": "#934b19",
+                    "secondary-fixed-dim": "#ffb3ac",
+                    "tertiary-fixed-dim": "#e9c176",
+                    "on-surface-variant": "#54433a",
+                    "surface-container-lowest": "#ffffff",
+                    "on-tertiary-container": "#f2c97e",
+                    "tertiary-fixed": "#ffdea5",
+                    "on-tertiary": "#ffffff",
+                    "primary-fixed-dim": "#ffb68c",
+                    "outline": "#877369",
+                    "on-primary-container": "#ffc29f",
+                    "primary": "#6c2f00",
+                    "on-secondary-fixed": "#410003",
+                    "on-tertiary-fixed": "#261900",
+                    "inverse-primary": "#ffb68c",
+                    "surface-dim": "#dcd9d9",
+                    "on-secondary-fixed-variant": "#930010",
+                    "inverse-surface": "#313030"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "margin-mobile": "20px",
+                    "container-max": "1280px",
+                    "unit": "8px",
+                    "section-padding": "120px",
+                    "margin-desktop": "64px",
+                    "gutter": "24px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Playfair Display"],
+                    "label-caps": ["Manrope"],
+                    "headline-lg-mobile": ["Playfair Display"],
+                    "body-lg": ["Manrope"],
+                    "body-md": ["Manrope"],
+                    "display-hero": ["Playfair Display"],
+                    "headline-lg": ["Playfair Display"]
+            },
+            "fontSize": {
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "700"}],
+                    "headline-lg-mobile": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "display-hero": ["84px", {"lineHeight": "90px", "letterSpacing": "-0.02em", "fontWeight": "900"}],
+                    "headline-lg": ["48px", {"lineHeight": "56px", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #fcf9f8;
+            color: #1c1b1b;
+        }
+        .hero-gradient {
+            background: linear-gradient(to bottom, rgba(0,0,0,0.4) 0%, rgba(0,0,0,0.1) 50%, rgba(0,0,0,0.6) 100%);
+        }
 
-{% block content %}
-<section class="px-4 md:px-margin-desktop py-12 max-w-container-max mx-auto">
-    <div class="mb-10">
-        <p class="font-label-caps text-label-caps text-primary uppercase tracking-[0.2em]">Grace in every detail</p>
-        <h1 class="font-display-hero text-headline-lg text-primary">Women's Heritage Collection</h1>
-        <p class="text-on-surface-variant mt-3">Elegant lines and artisanal craftsmanship for celebrations and everyday wear.</p>
-    </div>
+        /* ===== Filter bar ===== */
+        .filter-trigger { position: relative; }
+        .filter-trigger .stitch {
+            content: "";
+            position: absolute;
+            left: 14px; right: 14px; bottom: 2px;
+            border-bottom: 2px dashed #877369;
+            opacity: 0;
+            transition: opacity .15s ease;
+        }
+        .filter-trigger.has-value .stitch { opacity: .85; }
+        .filter-trigger .chev { transition: transform .18s ease; }
+        .filter-trigger[aria-expanded="true"] .chev { transform: rotate(180deg); }
+        .filter-panel { display: none; }
+        .filter-group.open .filter-panel { display: block; }
 
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-        {% for product in products %}
-            <article class="bg-surface-container-lowest rounded-xl border border-outline-variant/20 overflow-hidden shadow-sm">
-                <img class="w-full h-56 object-cover" src="{{ product.image_url }}" alt="{{ product.name }}">
-                <div class="p-5 flex flex-col gap-4">
-                    <div>
-                        <p class="font-label-caps text-label-caps text-primary uppercase tracking-[0.2em]">{{ product.category }}</p>
-                        <h3 class="font-headline-md text-headline-md text-primary mt-2">{{ product.name }}</h3>
-                        <p class="text-on-surface-variant mt-2">Premium handcrafted leather with heritage detailing.</p>
-                    </div>
-                    <div class="flex items-center justify-between">
-                        <span class="font-headline-md text-headline-md text-primary">₹{{ product.price }}</span>
-                        <button class="bg-primary text-white px-4 py-2 rounded-lg font-label-caps text-label-caps uppercase tracking-widest" onclick="addToCart('{{ product.id }}')">Add to Cart</button>
-                    </div>
-                </div>
-            </article>
-        {% else %}
-            <p class="text-on-surface-variant">No products available right now.</p>
-        {% endfor %}
-    </div>
+        .swatch { position: relative; }
+        .swatch.selected { box-shadow: 0 0 0 2px #6c2f00; }
+
+        @media (prefers-reduced-motion: reduce) {
+            * { transition: none !important; }
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md overflow-x-hidden">
+<!-- TopNavBar -->
+<header class="bg-surface/80 dark:bg-surface-dim/80 backdrop-blur-xl docked full-width top-0 sticky z-50 border-b border-outline-variant/30 dark:border-outline/20">
+<div class="flex justify-between items-center w-full px-margin-desktop py-4 max-w-container-max mx-auto">
+
+<!-- Brand Logo -->
+<a class="flex items-center gap-3">
+        <img src="{{ url_for('static', filename='logo.svg') }}" alt="Prasad Shoes Logo" class="h-10 w-10 object-contain"/>
+        <span class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed-dim">PS Kolhapuri</span>
+</a>
+<nav class="hidden md:flex items-center gap-8">
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-primary transition-colors duration-200 font-label-caps text-label-caps" href="{{url_for('home')}}">Home</a>
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-primary transition-colors duration-200 font-label-caps text-label-caps" href="{{ url_for('categories')}}">Categories</a>
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-primary transition-colors duration-200 font-label-caps text-label-caps" href="{{ url_for('mens_section')}}">Men</a>
+<a class="text-secondary dark:text-secondary-fixed-dim border-b-2 border-secondary font-bold pb-1 font-label-caps text-label-caps" href="{{ url_for('womens_section')}}">Women</a>
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-primary transition-colors duration-200 font-label-caps text-label-caps" href="{{ url_for('festive_section')}}">Festive</a>
+</nav>
+<div class="flex items-center gap-6">
+<div class="hidden lg:flex items-center bg-surface-container-low px-4 py-2 rounded-full border border-outline-variant/20">
+<span class="material-symbols-outlined text-outline text-sm mr-2">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm w-48" placeholder="Search heritage..." type="text"/>
+</div>
+<div class="flex items-center gap-4">
+<a href="{{ url_for('profile') }}" class="hover:text-secondary transition-all duration-300 relative">
+<span class="material-symbols-outlined">person</span>
+<span class="absolute -top-1 -right-1 w-2 h-2 bg-secondary rounded-full"></span>
+</a>
+
+<!-- Cart link -->
+<a href="{{ url_for('cart') }}" class="hover:text-secondary transition-all duration-300">
+    <span class="material-symbols-outlined text-secondary">
+        shopping_cart
+    </span>
+</a>
+
+<button class="md:hidden">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</div>
+</div>
+</header>
+
+<main class="pt-24 md:pt-32 pb-section-padding">
+<!-- Hero Section -->
+<header class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto mb-20 md:mb-32">
+<div class="relative w-full h-[614px] md:h-[716px] rounded-xl overflow-hidden flex items-end p-8 md:p-16 subtle-shadow group">
+<div class="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors duration-700 z-10"></div>
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-1000 group-hover:scale-1 z-0" data-alt="A high-end, atmospheric editorial photograph of artisan women's Kolhapuri chappals resting on a weathered wooden workbench. Soft sunlight filters through a window, illuminating the intricate hand-stitching and rich grain of the leather. The environment is a dusty, authentic workshop in Kolhapur, filled with traditional tools and rolls of raw tan leather. The mood is sophisticated and historical, with a warm color palette of deep browns and soft gold light." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDZxvSAzBAN8EssyQsySTgLEOihCZG-iR9xyd8jyY1BWWE65IvF4Gs0g4QEd0zB8V6V6eFOBuyEo9tu0a51yyT1wdBy8hxAGzw7J-wO5RKdnHvshM5ZmqgIElGnTsZjKE5-jVSMND7bsbLJfSkFnD9lbdHe3nnUswBffjxSoDJOw3t2tyq7cz1tRK0eK_gOLZzTmVdSejjCt3a9esUgwssTcZsXBX3CXK3u9By3Dr58cwvowlJCX5onepAw4jp0bDuvmQrnjonSn75p')"></div>
+<div class="relative z-20 max-w-2xl bg-surface/80 backdrop-blur-md p-6 md:p-10 rounded-lg">
+<span class="font-display-hero text-headline-lg-mobile md:text-display-hero text-primary mb-4">The Women's Heritage Collection</span>
+<h1 class="font-display-hero text-headline-lg-mobile md:text-3xl text-primary mb-4">Timeless Grace in Every Step</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">
+                        Discover the perfect blend of artisanal heritage and feminine elegance. Each pair is handcrafted by master craftsmen using age-old techniques and the finest genuine leather.</p>
+</div>
+</div>
+</header>
+<!-- Main Content Area -->
+<div class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<!-- ============ Filter Bar (replaces sidebar) ============ -->
+<div class="-mt-8 mb-10">
+<div class="flex flex-wrap items-center gap-1 bg-[#C17F44] border border-outline-variant rounded-lg shadow-sm px-3 py-2">
+
+<span class="font-headline-md text-[18px] text-white pr-4 mr-2 border-r border-white hidden md:inline">Filters</span>
+
+<div class="flex flex-wrap gap-1 flex-1" id="filterGroups">
+
+<!-- Style -->
+<div class="filter-group relative" data-group="style">
+<button class="filter-trigger flex items-center gap-1 font-label-caps text-label-caps uppercase tracking-widest text-white hover:text-primary hover:bg-white/60 rounded-sm px-4 py-2 transition-colors" aria-expanded="false" type="button">
+<span>Style</span>
+<span class="material-symbols-outlined chev text-base">expand_more</span>
+<span class="stitch"></span>
+</button>
+<div class="filter-panel absolute top-full left-0 mt-2 w-64 bg-surface-container-lowest border border-outline-variant/40 rounded-lg shadow-lg p-5 z-40">
+<h3 class="font-headline-md text-[16px] mb-4 text-primary">Style</h3>
+<div class="space-y-4">
+<label class="flex items-center gap-3 cursor-pointer group">
+<input class="w-4 h-4 border-outline text-primary focus:ring-primary rounded-sm" name="style" type="checkbox" value="Classic"/>
+<span class="font-body-md text-on-surface-variant group-hover:text-primary transition-colors">Classic</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input class="w-4 h-4 border-outline text-primary focus:ring-primary rounded-sm" name="style" type="checkbox" value="T-Strap"/>
+<span class="font-body-md text-on-surface-variant group-hover:text-primary transition-colors">T-Strap</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input class="w-4 h-4 border-outline text-primary focus:ring-primary rounded-sm" name="style" type="checkbox" value="Heeled"/>
+<span class="font-body-md text-on-surface-variant group-hover:text-primary transition-colors">Heeled</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input class="w-4 h-4 border-outline text-primary focus:ring-primary rounded-sm" name="style" type="checkbox" value="Cushioned"/>
+<span class="font-body-md text-on-surface-variant group-hover:text-primary transition-colors">Cushioned</span>
+</label>
+</div>
+<div class="flex justify-end gap-4 mt-5 pt-4 border-t border-outline-variant/30">
+<button class="group-clear text-sm text-secondary underline" type="button">Clear</button>
+<button class="group-apply text-sm font-bold text-on-primary bg-primary px-4 py-1.5 rounded-sm" type="button">Apply</button>
+</div>
+</div>
+</div>
+
+<!-- Color -->
+<div class="filter-group relative" data-group="color">
+<button class="filter-trigger has-value flex items-center gap-1 font-label-caps text-label-caps uppercase tracking-widest text-white hover:text-primary hover:bg-white/60 rounded-sm px-4 py-2 transition-colors" aria-expanded="false" type="button">
+<span>Color</span>
+<span class="bg-primary text-on-primary text-[10px] font-bold rounded-full px-1.5 py-0.5 leading-none count">1</span>
+<span class="material-symbols-outlined chev text-base">expand_more</span>
+<span class="stitch"></span>
+</button>
+<div class="filter-panel absolute top-full left-0 mt-2 w-64 bg-surface-container-lowest border border-outline-variant/40 rounded-lg shadow-lg p-5 z-40">
+<h3 class="font-headline-md text-[16px] mb-4 text-primary">Color</h3>
+<div class="grid grid-cols-4 gap-3">
+    <button class="swatch w-8 h-8 rounded-full bg-[#8B4513] border-2 border-white hover:ring-1 hover:ring-outline ring-offset-2 transition-all" data-label="Brown" title="Brown" type="button"></button>
+    <button class="swatch w-8 h-8 rounded-full bg-[#D2B48C] border-2 border-white hover:ring-1 hover:ring-outline ring-offset-2 transition-all" data-label="Tan" title="Tan" type="button"></button>
+<button class="swatch w-8 h-8 rounded-full bg-[#D4AF37] border-2 border-white hover:ring-1 hover:ring-outline ring-offset-2 transition-all" data-label="Gold" title="Gold" type="button"></button>
+<button class="swatch w-8 h-8 rounded-full bg-[#1c1b1b] border-2 border-white hover:ring-1 hover:ring-outline ring-offset-2 transition-all" data-label="Black" title="Black" type="button"></button>
+</div>
+<div class="flex justify-end gap-4 mt-5 pt-4 border-t border-outline-variant/30">
+<button class="group-clear text-sm text-secondary underline" type="button">Clear</button>
+<button class="group-apply text-sm font-bold text-on-primary bg-primary px-4 py-1.5 rounded-sm" type="button">Apply</button>
+</div>
+</div>
+</div>
+
+<!-- Size -->
+<div class="filter-group relative" data-group="size">
+<button class="filter-trigger flex items-center gap-1 font-label-caps text-label-caps uppercase tracking-widest text-white hover:text-primary hover:bg-white/60 rounded-sm px-4 py-2 transition-colors" aria-expanded="false" type="button">
+<span>Size (EU)</span>
+<span class="material-symbols-outlined chev text-base">expand_more</span>
+<span class="stitch"></span>
+</button>
+<div class="filter-panel absolute top-full left-0 mt-2 w-64 bg-surface-container-lowest border border-outline-variant/40 rounded-lg shadow-lg p-5 z-40">
+<h3 class="font-headline-md text-[16px] mb-4 text-primary">Size (EU)</h3>
+<div class="grid grid-cols-3 gap-2">
+<button class="size-btn py-2 border border-outline-variant text-body-md hover:bg-primary-container hover:text-on-primary-container transition-colors" data-size="36" type="button">36</button>
+<button class="size-btn py-2 border border-outline-variant text-body-md hover:bg-primary-container hover:text-on-primary-container transition-colors" data-size="37" type="button">37</button>
+<button class="size-btn py-2 border border-outline-variant text-body-md hover:bg-primary-container hover:text-on-primary-container transition-colors" data-size="38" type="button">38</button>
+<button class="size-btn py-2 border border-outline-variant text-body-md hover:bg-primary-container hover:text-on-primary-container transition-colors" data-size="39" type="button">39</button>
+<button class="size-btn py-2 border border-outline-variant text-body-md hover:bg-primary-container hover:text-on-primary-container transition-colors" data-size="40" type="button">40</button>
+<button class="size-btn py-2 border border-outline-variant text-body-md hover:bg-primary-container hover:text-on-primary-container transition-colors" data-size="41" type="button">41</button>
+</div>
+<div class="flex justify-end gap-4 mt-5 pt-4 border-t border-outline-variant/30">
+<button class="group-clear text-sm text-secondary underline" type="button">Clear</button>
+<button class="group-apply text-sm font-bold text-on-primary bg-primary px-4 py-1.5 rounded-sm" type="button">Apply</button>
+</div>
+</div>
+</div>
+
+<!-- Price -->
+<div class="filter-group relative" data-group="price">
+<button class="filter-trigger flex items-center gap-1 font-label-caps text-label-caps uppercase tracking-widest text-white hover:text-primary hover:bg-white/60 rounded-sm px-4 py-2 transition-colors" aria-expanded="false" type="button">
+<span>Price</span>
+<span class="material-symbols-outlined chev text-base">expand_more</span>
+<span class="stitch"></span>
+</button>
+<div class="filter-panel absolute top-full left-0 mt-2 w-64 bg-surface-container-lowest border border-outline-variant/40 rounded-lg shadow-lg p-5 z-40">
+<h3 class="font-headline-md text-[16px] mb-4 text-primary">Price (₹)</h3>
+<input class="w-full accent-primary" id="priceRange" max="6000" min="2000" type="range" value="6000"/>
+<div class="flex justify-between font-body-md text-sm text-primary font-bold mt-2">
+<span>₹2,000</span>
+<span id="priceVal">Any price</span>
+</div>
+<div class="flex justify-end gap-4 mt-5 pt-4 border-t border-outline-variant/30">
+<button class="group-clear text-sm text-secondary underline" type="button">Clear</button>
+<button class="group-apply text-sm font-bold text-on-primary bg-primary px-4 py-1.5 rounded-sm" type="button">Apply</button>
+</div>
+</div>
+</div>
+
+</div>
+
+<button class="text-sm text-white underline ml-2 shrink-0" id="clearAll" type="button">Clear All</button>
+</div>
+
+<!-- Active filter chips -->
+<div class="flex flex-wrap gap-2 mt-3" id="chips"></div>
+</div>
+<!-- ============ /Filter Bar ============ -->
+
+<!-- Product Grid -->
+
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-gutter gap-y-16">
+<!-- Product Card 1 -->
+<div class="group">
+<div class="relative aspect-[4/5] bg-surface-container-low mb-6 overflow-hidden">
+<div class="absolute top-4 left-4 z-10">
+<span class="bg-[#F5F0E6] text-primary px-3 py-1 font-label-caps text-[10px] rounded-[2px] uppercase">Bestseller</span>
+</div>
+<div class="w-full h-full bg-cover bg-center group-hover:scale-110 transition-transform duration-700" data-alt="Close-up studio shot of 'Golden Glimmer' Kolhapuri chappals for women. The design features elegant gold metallic braiding and delicate floral cutouts in the leather. The footwear is placed on a pristine white marble surface with soft, high-key lighting that emphasizes the luxurious gold accents. Clean, minimalist aesthetic with a soft drop shadow." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBqkpyAYKXeT2gS5qMNk8UCRlRzW6oQk9UgCxzyTlPCFHKifHdC1nPmjPkBJom1laVfdvH7453Dy0NhUKGG8ROcmOEUTwpGGekRmJ27gUSDceLZc34TlCzbJp6dCCRJ93Qg00eBSbajKADkDOuYlVfaxzNtDqWPMdmn-bw67K-bg9fzyLBO5JUKVR9FsLder_pOECCYuyMhm5h6aTg3mHGM3VF1y1n7YeDJEXzvsCA82X-u3n6W5J4WkA3VvbQsnItHl3y6m5Hy4VkA')">
+</div>
+<div class="absolute inset-0 bg-primary/10 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+<button class="bg-white text-primary px-6 py-3 font-label-caps text-label-caps shadow-xl hover:bg-primary hover:text-white transition-all translate-y-4 group-hover:translate-y-0 duration-300">Quick View</button>
+</div>
+</div>
+<h4 class="font-headline-md text-[20px] mb-1 group-hover:text-primary transition-colors">Golden Glimmer</h4>
+<p class="font-body-md text-on-surface-variant mb-3">T-Strap Braided Classic</p>
+<p class="font-body-md font-bold text-primary">₹3,450</p>
+</div>
+<!-- Product Card 2 -->
+<div class="group">
+<div class="relative aspect-[4/5] bg-surface-container-low mb-6 overflow-hidden">
+<div class="absolute top-4 left-4 z-10">
+<span class="bg-[#F5F0E6] text-primary px-3 py-1 font-label-caps text-[10px] rounded-[2px] uppercase">Hand-Stitched</span>
+</div>
+<div class="w-full h-full bg-cover bg-center group-hover:scale-110 transition-transform duration-700" data-alt="Artisanal 'Rosewood Classic' Kolhapuri chappals for women, showcased in a soft, warm lighting setup. The leather is a deep mahogany red-brown with traditional hand-punched detailing. The shoes are styled with a few loose petals of a red rose on a rustic wooden plank, creating a romantic and high-end heritage vibe. Focus is sharp on the texture of the leather stitching." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAzcMhBLrrX6ngQy1OSLPQqF8JGLcXaP0FeJbhF2ha_tMVCtjEeDMfrOLp2femR4WJAuonacY73t_3qhmJwK5nf_jq3o-xq_m8l0-qsjxAWYgqS1z8KfhPhDSa09WexJ8tSvYNUfjXk4l-zrvMj0jnU-5WgOyJfJWvBtOzcoEhqi0qr-TdeWVUydz-Ev6KKVU6M5pvCKZ0m-UFPIXhoBnms-UbI9NvPjxpzImQFCekztWEEeNV1koyalfX_g25ZYAnamwl--8KWWUpO')">
+</div>
+<div class="absolute inset-0 bg-primary/10 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+<button class="bg-white text-primary px-6 py-3 font-label-caps text-label-caps shadow-xl hover:bg-primary hover:text-white transition-all translate-y-4 group-hover:translate-y-0 duration-300">Quick View</button>
+</div>
+</div>
+<h4 class="font-headline-md text-[20px] mb-1 group-hover:text-primary transition-colors">Rosewood Classic</h4>
+<p class="font-body-md text-on-surface-variant mb-3">Genuine Leather Mahogany</p>
+<p class="font-body-md font-bold text-primary">₹2,890</p>
+</div>
+<!-- Brand Story Block (Integrated into Grid) -->
+<div class="lg:col-span-1 bg-primary-container p-10 flex flex-col justify-center text-on-primary-container relative overflow-hidden group">
+<div class="relative z-10">
+<h3 class="font-headline-md text-headline-md mb-6 leading-tight">The Strength of the Grace</h3>
+<p class="font-body-md mb-8 opacity-90">Every stitch is a testament to the resilient spirit of our women artisans. We blend the rugged durability of the traditional Kolhapuri with a refined elegance that complements the modern woman's stride.</p>
+<a class="font-label-caps text-label-caps border-b border-on-primary-container pb-1 hover:opacity-70 transition-opacity" href="#">Our Heritage Story</a>
+</div>
+<div class="absolute bottom-[-20px] right-[-20px] opacity-10 group-hover:scale-110 transition-transform duration-700">
+<span class="material-symbols-outlined text-[120px]" style="font-variation-settings: 'FILL' 1;">eco</span>
+</div>
+</div>
+<!-- Product Card 3 -->
+<div class="group">
+<div class="relative aspect-[4/5] bg-surface-container-low mb-6 overflow-hidden">
+<div class="w-full h-full bg-cover bg-center group-hover:scale-110 transition-transform duration-700" data-alt="A pair of 'The Velvet Sole' Kolhapuri sandals for women, featuring a luxurious cushioned footbed lined with plush maroon velvet. The straps are made of soft, natural tan leather with intricate weaving. The footwear is captured in an elegant top-down shot on an antique oriental rug, highlighting the comfort and premium materials. Warm, moody lighting with deep shadows." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCGvZp6PIcJo_wTH6wHaKr1tygQzCNGJrhaaP4dmvquu9jyRPfloABdwyIaFXH1O2lB-7rQvItr34UZ_S4RH6llKZYFiekJkWSNQsf4okiP5gXzBHfafWn4LqaE8eJt6DQd8bxH7vgv3z7kf-jF7ziTUTKfQO6Tja5wEOAVbpQm6I18owGOamrWH8f0P4GQn24oTYL5IzYgm-DXSHM2D8p2qs-vdHxrj4ghkQlCdF-FzueHMVBoeqpcJTENh4PgF5Vpuk1hvHRWbXG6')">
+</div>
+<div class="absolute inset-0 bg-primary/10 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+<button class="bg-white text-primary px-6 py-3 font-label-caps text-label-caps shadow-xl hover:bg-primary hover:text-white transition-all translate-y-4 group-hover:translate-y-0 duration-300">Quick View</button>
+</div>
+</div>
+<h4 class="font-headline-md text-[20px] mb-1 group-hover:text-primary transition-colors">The Velvet Sole</h4>
+<p class="font-body-md text-on-surface-variant mb-3">Cushioned Premium Comfort</p>
+<p class="font-body-md font-bold text-primary">₹3,900</p>
+</div>
+<!-- Product Card 4 -->
+<div class="group">
+<div class="relative aspect-[4/5] bg-surface-container-low mb-6 overflow-hidden">
+<div class="w-full h-full bg-cover bg-center group-hover:scale-110 transition-transform duration-700" data-alt="Elegant 'Midnight Weaver' women's Kolhapuri chappals in charcoal black. The design is modern and minimalist with a wide single strap featuring silver thread embroidery. The footwear is placed on a piece of dark, polished slate with cool blue accent lighting creating a sharp, contemporary luxury feel. High contrast and sleek textures." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCndJTCO0eFwqR9UV7z_IJ8lBoWCD8FZAxHo5Hk9Zhpcyy4hMYdKHOwHET2hNaWWKyVV_EKWS6u9hvfhmIl3NCXj94hBS5Bw7ftuBllyGuSA3kQNdKJGfZrSW0Rmh03qS6Oe3h8h3YATAOjG2BX9e5guJIzOjtz9-pDhTVAFFspZDtCeertgoE6JV9NdziR732WGTjtPMYr4FUYJRDautlyriAEoe3i5azdKR5CEMJ0JxTiH9TQYjAVZNYiu-g4kIlLCF2In-2YekX-')">
+</div>
+<div class="absolute inset-0 bg-primary/10 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+<button class="bg-white text-primary px-6 py-3 font-label-caps text-label-caps shadow-xl hover:bg-primary hover:text-white transition-all translate-y-4 group-hover:translate-y-0 duration-300">Quick View</button>
+</div>
+</div>
+<h4 class="font-headline-md text-[20px] mb-1 group-hover:text-primary transition-colors">Midnight Weaver</h4>
+<p class="font-body-md text-on-surface-variant mb-3">Modern Minimalist Black</p>
+<p class="font-body-md font-bold text-primary">₹2,650</p>
+</div>
+<!-- Product Card 5 -->
+<div class="group">
+<div class="relative aspect-[4/5] bg-surface-container-low mb-6 overflow-hidden">
+<div class="w-full h-full bg-cover bg-center group-hover:scale-110 transition-transform duration-700" data-alt="Exquisite 'Royal Ivory' Kolhapuri sandals for women. These feature a delicate wedge heel and creamy ivory-colored leather with intricate gold beadwork along the straps. The image is a lifestyle shot in a sun-drenched courtyard with hints of terracotta and bougainvillea in the background. Bright, joyful, and luxury resort-style aesthetic." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDV5X6Aq8Lr95u0Xum-KB1Jx0hdqJ0JXHdU38s5pMxw51ELIYZ92Hd0wphWFVf8kk-oNxoAkV-yBcTo-0JmiW4aiKmX-q9JEaxAtF5onVcLs4_G1Sds5q761Eem4nwf3DPRLl1Rk3dOI5-v8m1nA2AU-dTolkXuJ5OjIMGHCnUZmgpHvWYqMPdvfUo26FSi-bTlOvVfiZjqai030ybZ16WUbvcotFeK7idnBH5cIT7aDJP9QZdXES77C8-QmiNkG6MFehHY5Z--csA1')">
+</div>
+<div class="absolute inset-0 bg-primary/10 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+<button class="bg-white text-primary px-6 py-3 font-label-caps text-label-caps shadow-xl hover:bg-primary hover:text-white transition-all translate-y-4 group-hover:translate-y-0 duration-300">Quick View</button>
+</div>
+</div>
+<h4 class="font-headline-md text-[20px] mb-1 group-hover:text-primary transition-colors">Royal Ivory</h4>
+<p class="font-body-md text-on-surface-variant mb-3">Heeled Bridal Collection</p>
+<p class="font-body-md font-bold text-primary">₹5,200</p>
+</div>
+</div>
+<!-- Pagination -->
+<div class="mt-20 flex justify-center items-center gap-4">
+<button class="w-12 h-12 border border-outline-variant flex items-center justify-center hover:bg-primary hover:text-white transition-colors">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<span class="font-body-md text-primary font-bold">1</span>
+<span class="font-body-md text-on-surface-variant">2</span>
+<span class="font-body-md text-on-surface-variant">3</span>
+<button class="w-12 h-12 border border-outline-variant flex items-center justify-center hover:bg-primary hover:text-white transition-colors">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
 </section>
-{% endblock %}
+<!-- Artisanal Craft Banner -->
+<section class="bg-surface-container py-section-padding">
+<div class="px-margin-desktop max-w-container-max mx-auto grid grid-cols-1 md:grid-cols-2 gap-20 items-center">
+<div class="relative aspect-[3/2] overflow-hidden">
+<div class="w-full h-full bg-cover bg-center" data-alt="A detailed macro shot showing an artisan woman's hands carefully stitching the sole of a Kolhapuri chappal with golden thread. The lighting is focused and warm, highlighting the texture of the tanned leather and the precision of the traditional tools used. The background is softly blurred, showcasing the authentic workshop environment. Premium heritage craft photography." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCtj5_jy1ITt2JSHnNglrwqnIxT695iVS3EW-FnWYmrpRUgcBycgSW-6UDQeogBFW4gacvNPxY4dNTbAGhCX4nd04WQx33asfvAg1oHZhPz1X6XrV0WD-y33fM1AmqV7xVuraxcCoKcMR8EnT942ALYd3ob73cQ4_T6O6cY_iWuxnMosqyEvNGZv2HdW1HikmnmO4a3Hl-fKEUYGhR6cqVXQxbKewK1HkWv8_tEA169jCJ8ht-iqxeK-2_iIp5f06CywxUg7fiyON5M')">
+</div>
+</div>
+<div>
+<h2 class="font-headline-lg text-headline-lg mb-8 leading-tight">Handcrafted by Heritage, Worn with Pride</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-10">Our Kolhapuri chappals are more than just footwear; they are a legacy passed down through generations. Every pair supports local artisan communities and keeps the soul of Kolhapur alive.</p>
+<ul class="space-y-6">
+<li class="flex items-start gap-4">
+<span class="material-symbols-outlined text-primary mt-1">verified</span>
+<div>
+<h4 class="font-headline-md text-[18px] mb-1">Authentic Materials</h4>
+<p class="font-body-md text-on-surface-variant">Sustainably sourced, vegetable-tanned genuine leather.</p>
+</div>
+</li>
+<li class="flex items-start gap-4">
+<span class="material-symbols-outlined text-primary mt-1">brush</span>
+<div>
+<h4 class="font-headline-md text-[18px] mb-1">Traditional Techniques</h4>
+<p class="font-body-md text-on-surface-variant">Zero-machine assembly using heritage hand-stitching.</p>
+</div>
+</li>
+</ul>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-highest w-full py-section-padding">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter px-margin-desktop max-w-container-max mx-auto">
+<div class="md:col-span-1">
+<a class="font-headline-md text-headline-md text-primary mb-6 block" href="#">PS KOLHAPURI</a>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-8">Preserving the timeless art of Kolhapuri footwear through artisanal excellence and contemporary luxury.</p>
+<div class="flex gap-4">
+<a class="text-on-surface-variant hover:text-primary" href="#"><span class="material-symbols-outlined">share</span></a>
+<a class="text-on-surface-variant hover:text-primary" href="#"><span class="material-symbols-outlined">camera_enhance</span></a>
+<a class="text-on-surface-variant hover:text-primary" href="#"><span class="material-symbols-outlined">public</span></a>
+</div>
+</div>
+<div>
+<h4 class="font-headline-md text-[16px] mb-6 text-primary">Collections</h4>
+<ul class="space-y-4">
+<li><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Men's Classic</a></li>
+<li><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Women's Heritage</a></li>
+<li><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Artisan Exclusives</a></li>
+<li><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">New Arrivals</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-headline-md text-[16px] mb-6 text-primary">Information</h4>
+<ul class="space-y-4">
+<li><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Sustainability</a></li>
+<li><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Shipping &amp; Returns</a></li>
+<li><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Store Locator</a></li>
+<li><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy Policy</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-headline-md text-[16px] mb-6 text-primary">Newsletter</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-6">Join our journal for exclusive updates and heritage stories.</p>
+<form class="flex flex-col gap-4">
+<input class="bg-transparent border-b border-outline text-body-sm py-2 focus:border-primary focus:ring-0 transition-colors" placeholder="Email Address" type="email"/>
+<button class="bg-primary text-on-primary px-6 py-3 font-label-caps text-label-caps hover:bg-opacity-90 transition-all uppercase w-max" type="submit">Subscribe</button>
+</form>
+</div>
+</div>
+<div class="px-margin-desktop max-w-container-max mx-auto mt-20 pt-8 border-t border-outline-variant/30 flex flex-col md:flex-row justify-between items-center gap-4">
+<p class="font-body-sm text-body-sm text-on-surface-variant">© 2024 PS Kolhapuri. Handcrafted with Heritage.</p>
+<div class="flex gap-8">
+<span class="font-body-sm text-body-sm text-on-surface-variant">India</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">USD $</span>
+</div>
+</div>
+</footer>
+<script>
+        // Micro-interactions and Lightweight Atmospheric Effects
+        document.addEventListener('DOMContentLoaded', () => {
+            // Scroll reveal for product cards
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('opacity-100', 'translate-y-0');
+                        entry.target.classList.remove('opacity-0', 'translate-y-10');
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.group').forEach(card => {
+                card.classList.add('transition-all', 'duration-700', 'opacity-0', 'translate-y-10');
+                observer.observe(card);
+            });
+
+            // Smooth parallax effect for hero
+            window.addEventListener('scroll', () => {
+                const scrolled = window.pageYOffset;
+                const heroImage = document.querySelector('[style*="background-image"]');
+                if (heroImage) {
+                    heroImage.style.transform = `translateY(${scrolled * 0.15}px)`;
+                }
+            });
+        });
+    </script>
+
+<!-- Filter bar behavior -->
+<script>
+(function () {
+  var groups = document.querySelectorAll('.filter-group');
+  var chipsEl = document.getElementById('chips');
+
+  function closeAll(except) {
+    groups.forEach(function (g) {
+      if (g !== except) {
+        g.classList.remove('open');
+        g.querySelector('.filter-trigger').setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+
+  groups.forEach(function (g) {
+    var trigger = g.querySelector('.filter-trigger');
+    trigger.addEventListener('click', function () {
+      var isOpen = g.classList.contains('open');
+      closeAll(g);
+      g.classList.toggle('open', !isOpen);
+      trigger.setAttribute('aria-expanded', String(!isOpen));
+    });
+  });
+
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest('.filter-group')) closeAll(null);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') closeAll(null);
+  });
+
+  document.querySelectorAll('.swatch').forEach(function (s) {
+    s.addEventListener('click', function () {
+      s.classList.toggle('selected');
+      renderChips();
+    });
+  });
+
+  document.querySelectorAll('.size-btn').forEach(function (b) {
+    b.addEventListener('click', function () {
+      b.classList.toggle('selected');
+      b.classList.toggle('bg-primary-container');
+      b.classList.toggle('text-on-primary-container');
+      b.classList.toggle('border-primary');
+      renderChips();
+    });
+  });
+
+  document.querySelectorAll('input[name="style"]').forEach(function (c) {
+    c.addEventListener('change', renderChips);
+  });
+
+  var priceRange = document.getElementById('priceRange');
+  var priceVal = document.getElementById('priceVal');
+  priceRange.addEventListener('input', function () {
+    priceVal.textContent = priceRange.value == priceRange.max
+      ? 'Any price'
+      : ('Up to \u20B9' + Number(priceRange.value).toLocaleString('en-IN'));
+    renderChips();
+  });
+
+  function setTriggerState(group, hasValue, count) {
+    var trigger = group.querySelector('.filter-trigger');
+    trigger.classList.toggle('has-value', hasValue);
+    var countEl = trigger.querySelector('.count');
+    if (hasValue) {
+      if (!countEl) {
+        countEl = document.createElement('span');
+        countEl.className = 'bg-primary text-on-primary text-[10px] font-bold rounded-full px-1.5 py-0.5 leading-none count';
+        trigger.insertBefore(countEl, trigger.querySelector('.chev'));
+      }
+      countEl.textContent = count;
+    } else if (countEl) {
+      countEl.remove();
+    }
+  }
+
+  function addChip(label, onRemove, dotColor) {
+    var chip = document.createElement('span');
+    chip.className = 'inline-flex items-center gap-2 bg-surface-container-lowest border border-outline-variant/50 text-on-surface-variant text-sm rounded-full pl-3 pr-1.5 py-1';
+    if (dotColor) {
+      var dot = document.createElement('span');
+      dot.className = 'w-2.5 h-2.5 rounded-full border border-black/10';
+      dot.style.background = dotColor;
+      chip.appendChild(dot);
+    }
+    var text = document.createElement('span');
+    text.textContent = label;
+    chip.appendChild(text);
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.innerHTML = '&times;';
+    btn.setAttribute('aria-label', 'Remove ' + label);
+    btn.className = 'w-5 h-5 rounded-full bg-surface-container-low hover:bg-primary hover:text-on-primary text-on-surface-variant flex items-center justify-center';
+    btn.addEventListener('click', onRemove);
+    chip.appendChild(btn);
+    chipsEl.appendChild(chip);
+  }
+
+  function renderChips() {
+    chipsEl.innerHTML = '';
+
+    var styleGroup = document.querySelector('[data-group="style"]');
+    var styles = Array.prototype.slice.call(document.querySelectorAll('input[name="style"]:checked'));
+    styles.forEach(function (s) {
+      addChip(s.value, function () { s.checked = false; renderChips(); });
+    });
+    setTriggerState(styleGroup, styles.length > 0, styles.length);
+
+    var colorGroup = document.querySelector('[data-group="color"]');
+    var colors = Array.prototype.slice.call(document.querySelectorAll('.swatch.selected'));
+    colors.forEach(function (c) {
+      addChip(c.dataset.label, function () { c.classList.remove('selected'); renderChips(); }, getComputedStyle(c).backgroundColor);
+    });
+    setTriggerState(colorGroup, colors.length > 0, colors.length);
+
+    var sizeGroup = document.querySelector('[data-group="size"]');
+    var sizes = Array.prototype.slice.call(document.querySelectorAll('.size-btn.selected'));
+    sizes.forEach(function (s) {
+      addChip('EU ' + s.dataset.size, function () {
+        s.classList.remove('selected', 'bg-primary-container', 'text-on-primary-container', 'border-primary');
+        renderChips();
+      });
+    });
+    setTriggerState(sizeGroup, sizes.length > 0, sizes.length);
+
+    var priceGroup = document.querySelector('[data-group="price"]');
+    var priceIsDefault = priceRange.value == priceRange.max;
+    setTriggerState(priceGroup, !priceIsDefault, 1);
+  }
+
+  document.querySelectorAll('.group-clear').forEach(function (btn) {
+    btn.addEventListener('click', function (e) {
+      var group = e.target.closest('.filter-group');
+      var type = group.dataset.group;
+      if (type === 'style') document.querySelectorAll('input[name="style"]').forEach(function (c) { c.checked = false; });
+      if (type === 'color') document.querySelectorAll('.swatch').forEach(function (s) { s.classList.remove('selected'); });
+      if (type === 'size') document.querySelectorAll('.size-btn').forEach(function (s) {
+        s.classList.remove('selected', 'bg-primary-container', 'text-on-primary-container', 'border-primary');
+      });
+      if (type === 'price') { priceRange.value = priceRange.max; priceVal.textContent = 'Any price'; }
+      renderChips();
+    });
+  });
+
+  document.querySelectorAll('.group-apply').forEach(function (btn) {
+    btn.addEventListener('click', function () { closeAll(null); });
+  });
+
+  document.getElementById('clearAll').addEventListener('click', function () {
+    document.querySelectorAll('input[name="style"]').forEach(function (c) { c.checked = false; });
+    document.querySelectorAll('.swatch').forEach(function (s) { s.classList.remove('selected'); });
+    document.querySelectorAll('.size-btn').forEach(function (s) {
+      s.classList.remove('selected', 'bg-primary-container', 'text-on-primary-container', 'border-primary');
+    });
+    priceRange.value = priceRange.max;
+    priceVal.textContent = 'Any price';
+    renderChips();
+  });
+
+  renderChips();
+})();
+</script>
+</body></html>
