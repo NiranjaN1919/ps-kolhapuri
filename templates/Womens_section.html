@@ -317,104 +317,266 @@
 
 <!-- Product Grid -->
 
-<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-gutter gap-y-16">
-<!-- Product Card 1 -->
-<div class="group">
-<div class="relative aspect-[4/5] bg-surface-container-low mb-6 overflow-hidden">
-<div class="absolute top-4 left-4 z-10">
-<span class="bg-[#F5F0E6] text-primary px-3 py-1 font-label-caps text-[10px] rounded-[2px] uppercase">Bestseller</span>
+<div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-gutter gap-y-12">
+  <!-- Product Card 1 -->
+  <article class="group relative flex flex-col bg-surface-bright rounded-lg overflow-hidden subtle-shadow transition-transform duration-300 hover:-translate-y-1 border border-transparent hover:border-outline-variant/30">
+    <div class="relative aspect-[4/5] bg-surface-container-low overflow-hidden">
+      <div class="absolute top-4 left-4 z-10 font-label-caps text-label-caps bg-[#F5F0E6] text-primary-container px-3 py-1 rounded-sm uppercase tracking-wider flex items-center gap-1">
+        <span class="material-symbols-outlined text-[14px]" data-icon="cut">cut</span>
+        Hand-Stitched
+      </div>
+      <img alt="The Midnight Noir Kolhapuri Chappal" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="https://encrypted-tbn0.gstatic.com/licensed-image?q=tbn:ANd9GcTplMLR1SZDp7QiZvu6QgoAdRy02rys12RO6l0wBJdyVAFAVwJDUhtTM31AH3G70Xp4t7pLHL1hrcrmDnY"/>
+      <button class="absolute bottom-4 right-4 bg-surface text-primary w-10 h-10 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 translate-y-4 group-hover:translate-y-0 transition-all duration-300 shadow-md hover:bg-secondary hover:text-on-secondary">
+        <span class="material-symbols-outlined" data-icon="add_shopping_cart">add_shopping_cart</span>
+      </button>
+    </div>
+    <div class="p-4 flex flex-col flex-1">
+      <div class="flex justify-between items-start mb-2">
+        <h3 class="font-headline-md text-headline-md text-primary-container leading-tight">Handcrafted Metallic Braided Kolhapuri</h3>
+      </div>
+      <p class="font-body-md text-body-md text-on-surface-variant text-sm mb-4">Elegant handcrafted leather with metallic stitch detail and classic toe-ring design for festive wear</p>
+      <div class="mt-auto flex justify-between items-center">
+        <span class="font-body-md text-body-md font-bold text-on-background">₹999</span>
+      </div>
+    </div>
+  </article>
+
+  <!-- Product Card 2 -->
+  <article class="group relative flex flex-col bg-surface-bright rounded-lg overflow-hidden subtle-shadow transition-transform duration-300 hover:-translate-y-1 border border-transparent hover:border-outline-variant/30">
+    <div class="relative aspect-[4/5] bg-surface-container-low overflow-hidden">
+      <div class="absolute top-4 left-4 z-10 font-label-caps text-label-caps bg-[#F5F0E6] text-primary-container px-3 py-1 rounded-sm uppercase tracking-wider flex items-center gap-1">
+        <span class="material-symbols-outlined text-[14px]" data-icon="cut">cut</span>
+        woven upper strap
+      </div>
+      <img alt="Classic Mahogany Kolhapuri Chappal" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="https://encrypted-tbn0.gstatic.com/licensed-image?q=tbn:ANd9GcSkRnlF2f2KqpggdUhx2N9u9g00BqAfxg0g54fUGf8SUqZVOOJB6zsOcnok0gTwh0j5NM0uo9Ru2peSaks"/>
+      <button class="absolute bottom-4 right-4 bg-surface text-primary w-10 h-10 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 translate-y-4 group-hover:translate-y-0 transition-all duration-300 shadow-md hover:bg-secondary hover:text-on-secondary">
+        <span class="material-symbols-outlined" data-icon="add_shopping_cart">add_shopping_cart</span>
+      </button>
+    </div>
+    <div class="p-4 flex flex-col flex-1">
+      <h3 class="font-headline-md text-headline-md text-primary-container leading-tight mb-2">Traditional Tan Flat Leather Kolhapuri</h3>
+      <p class="font-body-md text-body-md text-on-surface-variant text-sm mb-4">Perfect for daily ethnic styling</p>
+      <div class="mt-auto flex justify-between items-center">
+        <span class="font-body-md text-body-md font-bold text-on-background">₹899</span>
+      </div>
+    </div>
+  </article>
+
+  <!-- Product Card 3 -->
+  <article class="group relative flex flex-col bg-surface-bright rounded-lg overflow-hidden subtle-shadow transition-transform duration-300 hover:-translate-y-1 border border-transparent hover:border-outline-variant/30">
+    <div class="relative aspect-[4/5] bg-surface-container-low overflow-hidden">
+      <div class="absolute top-4 left-4 z-10 font-label-caps text-label-caps bg-[#F5F0E6] text-primary-container px-3 py-1 rounded-sm uppercase tracking-wider flex items-center gap-1">
+        <span class="material-symbols-outlined text-[14px]" data-icon="local_fire_department">local_fire_department</span>
+        Bestseller
+      </div>
+      <img alt="Saddle Brown Artisan Kolhapuri Chappal" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="https://encrypted-tbn3.gstatic.com/licensed-image?q=tbn:ANd9GcRGHBTuXsrrs1c0aZkZGJ7IvVsYsI0rhUqjKyx8i3cn-EAp-JdlWqbr6niT-ZjpdtZzmWOzNLJezvhiMrU"/>
+      <button class="absolute bottom-4 right-4 bg-surface text-primary w-10 h-10 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 translate-y-4 group-hover:translate-y-0 transition-all duration-300 shadow-md hover:bg-secondary hover:text-on-secondary">
+        <span class="material-symbols-outlined" data-icon="add_shopping_cart">add_shopping_cart</span>
+      </button>
+    </div>
+    <div class="p-4 flex flex-col flex-1">
+      <h3 class="font-headline-md text-headline-md text-primary-container leading-tight mb-2">Embroidered & Beaded Flat</h3>
+      <p class="font-body-md text-body-md text-on-surface-variant text-sm mb-4">Vibrant beaded upper strap</p>
+      <div class="mt-auto flex justify-between items-center">
+        <span class="font-body-md text-body-md font-bold text-on-background">₹1,899</span>
+      </div>
+    </div>
+  </article>
+
+  <!-- Product Card 4 -->
+  <article class="group relative flex flex-col bg-surface-bright rounded-lg overflow-hidden subtle-shadow transition-transform duration-300 hover:-translate-y-1 border border-transparent hover:border-outline-variant/30">
+    <div class="relative aspect-[4/5] bg-surface-container-low overflow-hidden">
+      <img alt="Tanned Walnut Kolhapuri Chappal" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="https://encrypted-tbn1.gstatic.com/licensed-image?q=tbn:ANd9GcRfzPc6k6yycFSyrBJBdMHsx7r_JtQ00dhVwCWyIcDECF7n0es4HlaItMVitaP_M6auQJehkG0K1kvZwXU"/>
+      <button class="absolute bottom-4 right-4 bg-surface text-primary w-10 h-10 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 translate-y-4 group-hover:translate-y-0 transition-all duration-300 shadow-md hover:bg-secondary hover:text-on-secondary">
+        <span class="material-symbols-outlined" data-icon="add_shopping_cart">add_shopping_cart</span>
+      </button>
+    </div>
+    <div class="p-4 flex flex-col flex-1">
+      <h3 class="font-headline-md text-headline-md text-primary-container leading-tight mb-2">Crimson Red Bridal Pom-Pom Kolhapuri</h3>
+      <p class="font-body-md text-body-md text-on-surface-variant text-sm mb-4">Hand-dyed crimson leather,designed for festive and bridal wear</p>
+      <div class="mt-auto flex justify-between items-center">
+        <span class="font-body-md text-body-md font-bold text-on-background">₹3,499</span>
+      </div>
+    </div>
+  </article>
+
+  <!-- Product Card 5 -->
+  <article class="group relative flex flex-col bg-surface-bright rounded-lg overflow-hidden subtle-shadow transition-transform duration-300 hover:-translate-y-1 border border-transparent hover:border-outline-variant/30">
+    <div class="relative aspect-[4/5] bg-surface-container-low overflow-hidden">
+      <div class="absolute top-4 left-4 z-10 font-label-caps text-label-caps bg-[#F5F0E6] text-primary-container px-3 py-1 rounded-sm uppercase tracking-wider flex items-center gap-1">
+        
+        Limited Edition
+      </div>
+      <img alt="Saddle Brown Artisan Kolhapuri Chappal" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="https://encrypted-tbn0.gstatic.com/licensed-image?q=tbn:ANd9GcRazfJCUtuDmQFLqz3DWc6cMTUnrgQvmn3OGlv3zpqgnhwBB1q6EKaJhpa_QYJ-jI9f99GX6GWw_9SeE2I"/>
+      <button class="absolute bottom-4 right-4 bg-surface text-primary w-10 h-10 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 translate-y-4 group-hover:translate-y-0 transition-all duration-300 shadow-md hover:bg-secondary hover:text-on-secondary">
+        <span class="material-symbols-outlined" data-icon="add_shopping_cart">add_shopping_cart</span>
+      </button>
+    </div>
+    <div class="p-4 flex flex-col flex-1">
+      <h3 class="font-headline-md text-headline-md text-primary-container leading-tight mb-2">Kolhapuri Wedge Sandal Edition</h3>
+      <p class="font-body-md text-body-md text-on-surface-variant text-sm mb-4">Comfortable patterned wedge heel platform</p>
+      <div class="mt-auto flex justify-between items-center">
+        <span class="font-body-md text-body-md font-bold text-on-background">₹12,499</span>
+      </div>
+    </div>
+  </article>
+
+  <!-- Product Card 6 -->
+  <article class="group relative flex flex-col bg-surface-bright rounded-lg overflow-hidden subtle-shadow transition-transform duration-300 hover:-translate-y-1 border border-transparent hover:border-outline-variant/30">
+    <div class="relative aspect-[4/5] bg-surface-container-low overflow-hidden">
+      <div class="absolute top-4 left-4 z-10 font-label-caps text-label-caps bg-[#F5F0E6] text-primary-container px-3 py-1 rounded-sm uppercase tracking-wider flex items-center gap-1">
+        <span class="material-symbols-outlined text-[14px]" data-icon="local_fire_department">local_fire_department</span>
+        Bestseller
+      </div>
+      <img alt="Saddle Brown Artisan Kolhapuri Chappal" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="https://encrypted-tbn2.gstatic.com/licensed-image?q=tbn:ANd9GcREwPGxMXIn4fNj0y1THyt33sMZnqyNPP7BAQTq5mYtctlC6emMLqxJ1iAU6kmSvtAvNfvZvMGjEBmwL_c"/>
+      <button class="absolute bottom-4 right-4 bg-surface text-primary w-10 h-10 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 translate-y-4 group-hover:translate-y-0 transition-all duration-300 shadow-md hover:bg-secondary hover:text-on-secondary">
+        <span class="material-symbols-outlined" data-icon="add_shopping_cart">add_shopping_cart</span>
+      </button>
+    </div>
+    <div class="p-4 flex flex-col flex-1">
+      <h3 class="font-headline-md text-headline-md text-primary-container leading-tight mb-2">Metallic & Gold Accent Flat Kolhapuri</h3>
+      <p class="font-body-md text-body-md text-on-surface-variant text-sm mb-4">Ideal for wedding functions and ethnic festivities</p>
+      <div class="mt-auto flex justify-between items-center">
+        <span class="font-body-md text-body-md font-bold text-on-background">₹2,299</span>
+      </div>
+    </div>
+  </article>
+
+  <!-- Product Card 7 -->
+  <article class="group relative flex flex-col bg-surface-bright rounded-lg overflow-hidden subtle-shadow transition-transform duration-300 hover:-translate-y-1 border border-transparent hover:border-outline-variant/30">
+    <div class="relative aspect-[4/5] bg-surface-container-low overflow-hidden">
+    
+      <img alt="Saddle Brown Artisan Kolhapuri Chappal" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="https://niira.co/cdn/shop/files/RSP00830_1.jpg?v=1762500054&width=1946"/>
+      <button class="absolute bottom-4 right-4 bg-surface text-primary w-10 h-10 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 translate-y-4 group-hover:translate-y-0 transition-all duration-300 shadow-md hover:bg-secondary hover:text-on-secondary">
+        <span class="material-symbols-outlined" data-icon="add_shopping_cart">add_shopping_cart</span>
+      </button>
+    </div>
+    <div class="p-4 flex flex-col flex-1">
+      <h3 class="font-headline-md text-headline-md text-primary-container leading-tight mb-2">Women's Heritage Kolhapuri</h3>
+      <p class="font-body-md text-body-md text-on-surface-variant text-sm mb-4">Timeless handcrafted style for every occasion</p>
+      <div class="mt-auto flex justify-between items-center">
+        <span class="font-body-md text-body-md font-bold text-on-background">₹3,599</span>
+      </div>
+    </div>
+  </article>
+
+  <!-- Product Card 8 -->
+  <article class="group relative flex flex-col bg-surface-bright rounded-lg overflow-hidden subtle-shadow transition-transform duration-300 hover:-translate-y-1 border border-transparent hover:border-outline-variant/30">
+    <div class="relative aspect-[4/5] bg-surface-container-low overflow-hidden">
+      <div class="absolute top-4 left-4 z-10 font-label-caps text-label-caps bg-[#F5F0E6] text-primary-container px-3 py-1 rounded-sm uppercase tracking-wider flex items-center gap-1">
+        <span class="material-symbols-outlined text-[14px]" data-icon="local_fire_department">local_fire_department</span>
+        Bestseller
+      </div>
+      <img alt="Saddle Brown Artisan Kolhapuri Chappal" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="https://kalapuri.com/cdn/shop/files/WKC1386-Legno_4_f310ec5d-6a1a-408a-9d03-0a111cda4d08_600x.jpg?v=1747142073"/>
+      <button class="absolute bottom-4 right-4 bg-surface text-primary w-10 h-10 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 translate-y-4 group-hover:translate-y-0 transition-all duration-300 shadow-md hover:bg-secondary hover:text-on-secondary">
+        <span class="material-symbols-outlined" data-icon="add_shopping_cart">add_shopping_cart</span>
+      </button>
+    </div>
+    <div class="p-4 flex flex-col flex-1">
+      <h3 class="font-headline-md text-headline-md text-primary-container leading-tight mb-2">Women's Heritage Kolhapuri</h3>
+      <p class="font-body-md text-body-md text-on-surface-variant text-sm mb-4">Traditional craftsmanship with a graceful modern touch.</p>
+      <div class="mt-auto flex justify-between items-center">
+        <span class="font-body-md text-body-md font-bold text-on-background">₹2,899</span>
+      </div>
+    </div>
+  </article>
+
+    <!-- Product Card 9 -->
+  <article class="hidden group relative flex flex-col bg-surface-bright rounded-lg overflow-hidden subtle-shadow transition-transform duration-300 hover:-translate-y-1 border border-transparent hover:border-outline-variant/30">
+    <div class="relative aspect-[4/5] bg-surface-container-low overflow-hidden">
+      <div class="absolute top-4 left-4 z-10 font-label-caps text-label-caps bg-[#F5F0E6] text-primary-container px-3 py-1 rounded-sm uppercase tracking-wider flex items-center gap-1">
+        <span class="material-symbols-outlined text-[14px]" data-icon="local_fire_department">local_fire_department</span>
+        Bestseller
+      </div>
+      <img alt="Saddle Brown Artisan Kolhapuri Chappal" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="https://kalapuri.com/cdn/shop/files/WKC1408_6-women-kolhapuri-phool-pankharu.jpg?v=1782296504"/>
+      <button class="absolute bottom-4 right-4 bg-surface text-primary w-10 h-10 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 translate-y-4 group-hover:translate-y-0 transition-all duration-300 shadow-md hover:bg-secondary hover:text-on-secondary">
+        <span class="material-symbols-outlined" data-icon="add_shopping_cart">add_shopping_cart</span>
+      </button>
+    </div>
+    <div class="p-4 flex flex-col flex-1">
+      <h3 class="font-headline-md text-headline-md text-primary-container leading-tight mb-2">Phool Pankharu</h3>
+      <p class="font-body-md text-body-md text-on-surface-variant text-sm mb-4">Traditional craftsmanship with a graceful modern touch.</p>
+      <div class="mt-auto flex justify-between items-center">
+        <span class="font-body-md text-body-md font-bold text-on-background">₹4,599</span>
+      </div>
+    </div>
+  </article>
+
+  <!-- Product Card 10 -->
+  <article class="hidden group relative flex flex-col bg-surface-bright rounded-lg overflow-hidden subtle-shadow transition-transform duration-300 hover:-translate-y-1 border border-transparent hover:border-outline-variant/30">
+    <div class="relative aspect-[4/5] bg-surface-container-low overflow-hidden">
+      <div class="absolute top-4 left-4 z-10 font-label-caps text-label-caps bg-[#F5F0E6] text-primary-container px-3 py-1 rounded-sm uppercase tracking-wider flex items-center gap-1">
+        <span class="material-symbols-outlined text-[14px]" data-icon="local_fire_department">local_fire_department</span>
+        Hot
+      </div>
+      <img alt="Saddle Brown Artisan Kolhapuri Chappal" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="https://kalapuri.com/cdn/shop/files/WKC1417-1-womens-peshwai-kolhapuri-chappal.jpg?v=1755754757"/>
+      <button class="absolute bottom-4 right-4 bg-surface text-primary w-10 h-10 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 translate-y-4 group-hover:translate-y-0 transition-all duration-300 shadow-md hover:bg-secondary hover:text-on-secondary">
+        <span class="material-symbols-outlined" data-icon="add_shopping_cart">add_shopping_cart</span>
+      </button>
+    </div>
+    <div class="p-4 flex flex-col flex-1">
+      <h3 class="font-headline-md text-headline-md text-primary-container leading-tight mb-2">Peshwai</h3>
+      <p class="font-body-md text-body-md text-on-surface-variant text-sm mb-4">Royal detailing inspired by timeless Kolhapuri heritage</p>
+      <div class="mt-auto flex justify-between items-center">
+        <span class="font-body-md text-body-md font-bold text-on-background">₹8,899</span>
+      </div>
+    </div>
+  </article>
+
+
+  <!-- Product Card 11 -->
+  <article class="hidden group relative flex flex-col bg-surface-bright rounded-lg overflow-hidden subtle-shadow transition-transform duration-300 hover:-translate-y-1 border border-transparent hover:border-outline-variant/30">
+    <div class="relative aspect-[4/5] bg-surface-container-low overflow-hidden">
+  
+      <div class="absolute top-4 left-4 z-10 font-label-caps text-label-caps bg-[#F5F0E6] text-primary-container px-3 py-1 rounded-sm uppercase tracking-wider flex items-center gap-1">
+        
+        Trending
+      </div>
+      <img alt="Saddle Brown Artisan Kolhapuri Chappal" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="https://shopkop.in/cdn/shop/files/women-authentic-kolhapuri-chappal-traditional-unique-design-top-view.png?v=1773141137"/>
+      <button class="absolute bottom-4 right-4 bg-surface text-primary w-10 h-10 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 translate-y-4 group-hover:translate-y-0 transition-all duration-300 shadow-md hover:bg-secondary hover:text-on-secondary">
+        <span class="material-symbols-outlined" data-icon="add_shopping_cart">add_shopping_cart</span>
+      </button>
+    </div>
+    <div class="p-4 flex flex-col flex-1">
+      <h3 class="font-headline-md text-headline-md text-primary-container leading-tight mb-2">Padmini</h3>
+      <p class="font-body-md text-body-md text-on-surface-variant text-sm mb-4">Classic braided elegance crafted for everyday comfort</p>
+      <div class="mt-auto flex justify-between items-center">
+        <span class="font-body-md text-body-md font-bold text-on-background">₹3,899</span>
+      </div>
+    </div>
+  </article>
+
+  <!-- Product Card 12 -->
+  <article class="hidden group relative flex flex-col bg-surface-bright rounded-lg overflow-hidden subtle-shadow transition-transform duration-300 hover:-translate-y-1 border border-transparent hover:border-outline-variant/30">
+    <div class="relative aspect-[4/5] bg-surface-container-low overflow-hidden">
+  
+      
+      <img alt="Saddle Brown Artisan Kolhapuri Chappal" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="https://rajgangapaytan.in/cdn/shop/files/3_1abdfd82-41c7-4749-b222-51deb075efb6.png?v=1768216699&width=1445"/>
+      <button class="absolute bottom-4 right-4 bg-surface text-primary w-10 h-10 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 translate-y-4 group-hover:translate-y-0 transition-all duration-300 shadow-md hover:bg-secondary hover:text-on-secondary">
+        <span class="material-symbols-outlined" data-icon="add_shopping_cart">add_shopping_cart</span>
+      </button>
+    </div>
+    <div class="p-4 flex flex-col flex-1">
+      <h3 class="font-headline-md text-headline-md text-primary-container leading-tight mb-2">Sankeshwari Kapshi</h3>
+      <p class="font-body-md text-body-md text-on-surface-variant text-sm mb-4">Bold traditional</p>
+      <div class="mt-auto flex justify-between items-center">
+        <span class="font-body-md text-body-md font-bold text-on-background">₹1,299</span>
+      </div>
+    </div>
+  </article>
+
+
 </div>
-<div class="w-full h-full bg-cover bg-center group-hover:scale-110 transition-transform duration-700" data-alt="Close-up studio shot of 'Golden Glimmer' Kolhapuri chappals for women. The design features elegant gold metallic braiding and delicate floral cutouts in the leather. The footwear is placed on a pristine white marble surface with soft, high-key lighting that emphasizes the luxurious gold accents. Clean, minimalist aesthetic with a soft drop shadow." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBqkpyAYKXeT2gS5qMNk8UCRlRzW6oQk9UgCxzyTlPCFHKifHdC1nPmjPkBJom1laVfdvH7453Dy0NhUKGG8ROcmOEUTwpGGekRmJ27gUSDceLZc34TlCzbJp6dCCRJ93Qg00eBSbajKADkDOuYlVfaxzNtDqWPMdmn-bw67K-bg9fzyLBO5JUKVR9FsLder_pOECCYuyMhm5h6aTg3mHGM3VF1y1n7YeDJEXzvsCA82X-u3n6W5J4WkA3VvbQsnItHl3y6m5Hy4VkA')">
+
+
+<!-- Load More Button -->
+<div class="mt-16 text-center">
+  <button id="load-more-btn" class="px-8 py-3 bg-transparent border border-primary-container text-primary-container font-body-md text-body-md rounded hover:bg-primary-container hover:text-on-primary transition-colors duration-300">
+    Load More Artisanal Styles
+  </button>
 </div>
-<div class="absolute inset-0 bg-primary/10 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-<button class="bg-white text-primary px-6 py-3 font-label-caps text-label-caps shadow-xl hover:bg-primary hover:text-white transition-all translate-y-4 group-hover:translate-y-0 duration-300">Quick View</button>
-</div>
-</div>
-<h4 class="font-headline-md text-[20px] mb-1 group-hover:text-primary transition-colors">Golden Glimmer</h4>
-<p class="font-body-md text-on-surface-variant mb-3">T-Strap Braided Classic</p>
-<p class="font-body-md font-bold text-primary">₹3,450</p>
-</div>
-<!-- Product Card 2 -->
-<div class="group">
-<div class="relative aspect-[4/5] bg-surface-container-low mb-6 overflow-hidden">
-<div class="absolute top-4 left-4 z-10">
-<span class="bg-[#F5F0E6] text-primary px-3 py-1 font-label-caps text-[10px] rounded-[2px] uppercase">Hand-Stitched</span>
-</div>
-<div class="w-full h-full bg-cover bg-center group-hover:scale-110 transition-transform duration-700" data-alt="Artisanal 'Rosewood Classic' Kolhapuri chappals for women, showcased in a soft, warm lighting setup. The leather is a deep mahogany red-brown with traditional hand-punched detailing. The shoes are styled with a few loose petals of a red rose on a rustic wooden plank, creating a romantic and high-end heritage vibe. Focus is sharp on the texture of the leather stitching." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAzcMhBLrrX6ngQy1OSLPQqF8JGLcXaP0FeJbhF2ha_tMVCtjEeDMfrOLp2femR4WJAuonacY73t_3qhmJwK5nf_jq3o-xq_m8l0-qsjxAWYgqS1z8KfhPhDSa09WexJ8tSvYNUfjXk4l-zrvMj0jnU-5WgOyJfJWvBtOzcoEhqi0qr-TdeWVUydz-Ev6KKVU6M5pvCKZ0m-UFPIXhoBnms-UbI9NvPjxpzImQFCekztWEEeNV1koyalfX_g25ZYAnamwl--8KWWUpO')">
-</div>
-<div class="absolute inset-0 bg-primary/10 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-<button class="bg-white text-primary px-6 py-3 font-label-caps text-label-caps shadow-xl hover:bg-primary hover:text-white transition-all translate-y-4 group-hover:translate-y-0 duration-300">Quick View</button>
-</div>
-</div>
-<h4 class="font-headline-md text-[20px] mb-1 group-hover:text-primary transition-colors">Rosewood Classic</h4>
-<p class="font-body-md text-on-surface-variant mb-3">Genuine Leather Mahogany</p>
-<p class="font-body-md font-bold text-primary">₹2,890</p>
-</div>
-<!-- Brand Story Block (Integrated into Grid) -->
-<div class="lg:col-span-1 bg-primary-container p-10 flex flex-col justify-center text-on-primary-container relative overflow-hidden group">
-<div class="relative z-10">
-<h3 class="font-headline-md text-headline-md mb-6 leading-tight">The Strength of the Grace</h3>
-<p class="font-body-md mb-8 opacity-90">Every stitch is a testament to the resilient spirit of our women artisans. We blend the rugged durability of the traditional Kolhapuri with a refined elegance that complements the modern woman's stride.</p>
-<a class="font-label-caps text-label-caps border-b border-on-primary-container pb-1 hover:opacity-70 transition-opacity" href="#">Our Heritage Story</a>
-</div>
-<div class="absolute bottom-[-20px] right-[-20px] opacity-10 group-hover:scale-110 transition-transform duration-700">
-<span class="material-symbols-outlined text-[120px]" style="font-variation-settings: 'FILL' 1;">eco</span>
-</div>
-</div>
-<!-- Product Card 3 -->
-<div class="group">
-<div class="relative aspect-[4/5] bg-surface-container-low mb-6 overflow-hidden">
-<div class="w-full h-full bg-cover bg-center group-hover:scale-110 transition-transform duration-700" data-alt="A pair of 'The Velvet Sole' Kolhapuri sandals for women, featuring a luxurious cushioned footbed lined with plush maroon velvet. The straps are made of soft, natural tan leather with intricate weaving. The footwear is captured in an elegant top-down shot on an antique oriental rug, highlighting the comfort and premium materials. Warm, moody lighting with deep shadows." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCGvZp6PIcJo_wTH6wHaKr1tygQzCNGJrhaaP4dmvquu9jyRPfloABdwyIaFXH1O2lB-7rQvItr34UZ_S4RH6llKZYFiekJkWSNQsf4okiP5gXzBHfafWn4LqaE8eJt6DQd8bxH7vgv3z7kf-jF7ziTUTKfQO6Tja5wEOAVbpQm6I18owGOamrWH8f0P4GQn24oTYL5IzYgm-DXSHM2D8p2qs-vdHxrj4ghkQlCdF-FzueHMVBoeqpcJTENh4PgF5Vpuk1hvHRWbXG6')">
-</div>
-<div class="absolute inset-0 bg-primary/10 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-<button class="bg-white text-primary px-6 py-3 font-label-caps text-label-caps shadow-xl hover:bg-primary hover:text-white transition-all translate-y-4 group-hover:translate-y-0 duration-300">Quick View</button>
-</div>
-</div>
-<h4 class="font-headline-md text-[20px] mb-1 group-hover:text-primary transition-colors">The Velvet Sole</h4>
-<p class="font-body-md text-on-surface-variant mb-3">Cushioned Premium Comfort</p>
-<p class="font-body-md font-bold text-primary">₹3,900</p>
-</div>
-<!-- Product Card 4 -->
-<div class="group">
-<div class="relative aspect-[4/5] bg-surface-container-low mb-6 overflow-hidden">
-<div class="w-full h-full bg-cover bg-center group-hover:scale-110 transition-transform duration-700" data-alt="Elegant 'Midnight Weaver' women's Kolhapuri chappals in charcoal black. The design is modern and minimalist with a wide single strap featuring silver thread embroidery. The footwear is placed on a piece of dark, polished slate with cool blue accent lighting creating a sharp, contemporary luxury feel. High contrast and sleek textures." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCndJTCO0eFwqR9UV7z_IJ8lBoWCD8FZAxHo5Hk9Zhpcyy4hMYdKHOwHET2hNaWWKyVV_EKWS6u9hvfhmIl3NCXj94hBS5Bw7ftuBllyGuSA3kQNdKJGfZrSW0Rmh03qS6Oe3h8h3YATAOjG2BX9e5guJIzOjtz9-pDhTVAFFspZDtCeertgoE6JV9NdziR732WGTjtPMYr4FUYJRDautlyriAEoe3i5azdKR5CEMJ0JxTiH9TQYjAVZNYiu-g4kIlLCF2In-2YekX-')">
-</div>
-<div class="absolute inset-0 bg-primary/10 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-<button class="bg-white text-primary px-6 py-3 font-label-caps text-label-caps shadow-xl hover:bg-primary hover:text-white transition-all translate-y-4 group-hover:translate-y-0 duration-300">Quick View</button>
-</div>
-</div>
-<h4 class="font-headline-md text-[20px] mb-1 group-hover:text-primary transition-colors">Midnight Weaver</h4>
-<p class="font-body-md text-on-surface-variant mb-3">Modern Minimalist Black</p>
-<p class="font-body-md font-bold text-primary">₹2,650</p>
-</div>
-<!-- Product Card 5 -->
-<div class="group">
-<div class="relative aspect-[4/5] bg-surface-container-low mb-6 overflow-hidden">
-<div class="w-full h-full bg-cover bg-center group-hover:scale-110 transition-transform duration-700" data-alt="Exquisite 'Royal Ivory' Kolhapuri sandals for women. These feature a delicate wedge heel and creamy ivory-colored leather with intricate gold beadwork along the straps. The image is a lifestyle shot in a sun-drenched courtyard with hints of terracotta and bougainvillea in the background. Bright, joyful, and luxury resort-style aesthetic." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDV5X6Aq8Lr95u0Xum-KB1Jx0hdqJ0JXHdU38s5pMxw51ELIYZ92Hd0wphWFVf8kk-oNxoAkV-yBcTo-0JmiW4aiKmX-q9JEaxAtF5onVcLs4_G1Sds5q761Eem4nwf3DPRLl1Rk3dOI5-v8m1nA2AU-dTolkXuJ5OjIMGHCnUZmgpHvWYqMPdvfUo26FSi-bTlOvVfiZjqai030ybZ16WUbvcotFeK7idnBH5cIT7aDJP9QZdXES77C8-QmiNkG6MFehHY5Z--csA1')">
-</div>
-<div class="absolute inset-0 bg-primary/10 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-<button class="bg-white text-primary px-6 py-3 font-label-caps text-label-caps shadow-xl hover:bg-primary hover:text-white transition-all translate-y-4 group-hover:translate-y-0 duration-300">Quick View</button>
-</div>
-</div>
-<h4 class="font-headline-md text-[20px] mb-1 group-hover:text-primary transition-colors">Royal Ivory</h4>
-<p class="font-body-md text-on-surface-variant mb-3">Heeled Bridal Collection</p>
-<p class="font-body-md font-bold text-primary">₹5,200</p>
-</div>
-</div>
-<!-- Pagination -->
-<div class="mt-20 flex justify-center items-center gap-4">
-<button class="w-12 h-12 border border-outline-variant flex items-center justify-center hover:bg-primary hover:text-white transition-colors">
-<span class="material-symbols-outlined">chevron_left</span>
-</button>
-<span class="font-body-md text-primary font-bold">1</span>
-<span class="font-body-md text-on-surface-variant">2</span>
-<span class="font-body-md text-on-surface-variant">3</span>
-<button class="w-12 h-12 border border-outline-variant flex items-center justify-center hover:bg-primary hover:text-white transition-colors">
-<span class="material-symbols-outlined">chevron_right</span>
-</button>
-</div>
-</div>
-</section>
+</main>
+
 <!-- Artisanal Craft Banner -->
 <section class="bg-surface-container py-section-padding">
 <div class="px-margin-desktop max-w-container-max mx-auto grid grid-cols-1 md:grid-cols-2 gap-20 items-center">
@@ -689,5 +851,25 @@
 
   renderChips();
 })();
+
+document.addEventListener('DOMContentLoaded', () => {
+    const loadMoreBtn = document.getElementById('load-more-btn');
+    const cardsPerBatch = 4; // Reveals 4 cards per click
+
+    loadMoreBtn.addEventListener('click', () => {
+      // Find remaining hidden cards
+      const hiddenCards = document.querySelectorAll('#product-grid article.hidden');
+
+      // Unhide the next batch
+      for (let i = 0; i < cardsPerBatch && i < hiddenCards.length; i++) {
+        hiddenCards[i].classList.remove('hidden');
+      }
+
+      // Hide the load more button when no hidden cards remain
+      if (document.querySelectorAll('#product-grid article.hidden').length === 0) {
+        loadMoreBtn.parentElement.classList.add('hidden');
+      }
+    });
+  });
 </script>
 </body></html>
