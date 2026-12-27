@@ -354,6 +354,22 @@
             });
         }
 
+        function toggleFavorite(productId, el) {
+            fetch('/toggle-favorite', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ product_id: productId })
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.success && el) {
+                    el.style.fontVariationSettings = data.favorited ? "'FILL' 1" : "'FILL' 0";
+                    el.classList.toggle('text-secondary', data.favorited);
+                    el.classList.toggle('text-outline', !data.favorited);
+                }
+            });
+        }
+
         function checkoutCart() {
             const btn = document.getElementById('checkout-btn');
             btn.disabled = true;

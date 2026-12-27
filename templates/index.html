@@ -210,7 +210,7 @@
                                 onclick="addToCart('{{ product.id }}')">
                             Add to Cart
                         </button>
-                        <span class="material-symbols-outlined text-outline hover:text-secondary cursor-pointer transition-colors" style="font-variation-settings: 'FILL' 0">favorite</span>
+                        <span onclick="toggleFavorite('{{ product.product_id or product.id }}', this)" class="material-symbols-outlined {% if (product.product_id or product.id) in (favorite_ids or []) %}text-secondary{% else %}text-outline{% endif %} hover:text-secondary cursor-pointer transition-colors" style="font-variation-settings: 'FILL' {% if (product.product_id or product.id) in (favorite_ids or []) %}1{% else %}0{% endif %}">favorite</span>
                     </div>
                 </div>
             {% endif %}

@@ -6,7 +6,6 @@
 <title>Profile | PS KOLHAPURI</title>
 <!-- Fonts -->
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400&amp;family=Manrope:wght@300;400;500;600;700;800&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@100..900&amp;family=Playfair+Display:wght@100..900&amp;display=swap" rel="stylesheet"/>
 <!-- Tailwind CSS -->
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
@@ -120,11 +119,18 @@
     </style>
 </head>
 <body class="bg-surface text-on-surface font-body-md overflow-x-hidden">
-<div class="px-6 py-4 bg-surface border-b border-outline-variant/20 hidden md:block">
-    <a href="{{ url_for('index') }}" class="flex items-center gap-3">
+<div class="px-6 py-4 bg-surface border-b border-outline-variant/20 hidden md:flex items-center justify-between md:ml-80">
+    <a href="{{ url_for('home') }}" class="flex items-center gap-3">
         <img src="{{ url_for('static', filename='logo.svg') }}" alt="Prasad Shoes Logo" class="h-10 w-10 object-contain"/>
         <span class="font-headline-md text-headline-md font-bold text-primary">PS Kolhapuri</span>
     </a>
+    <div class="flex items-center gap-6">
+        <a href="{{ url_for('home') }}" class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors">Home</a>
+        <a href="{{ url_for('categories') }}" class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors">Categories</a>
+        <a href="{{ url_for('mens_section') }}" class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors">Men</a>
+        <a href="{{ url_for('womens_section') }}" class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors">Women</a>
+        <a href="{{ url_for('festive_section') }}" class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors">Festive</a>
+    </div>
 </div>
 <!-- Desktop Side Navigation (Authority: JSON & Design System) -->
 <aside class="hidden md:flex flex-col h-full w-80 fixed left-0 top-0 border-r border-outline-variant/30 z-50 p-8 space-y-12" style="background-color: rgb(215, 186, 157);">
@@ -134,47 +140,69 @@
 <p class="font-body-md text-on-surface-variant italic">Crafting your heritage</p>
 </div>
 </div>
-<nav class="flex-grow space-y-2"><!-- Order History -->
-<a class="flex items-center space-x-4 px-4 py-3 text-on-surface-variant hover:bg-surface-container-highest transition-all rounded-lg group" href="#">
+<nav class="flex-grow space-y-2" id="profileSideNav">
+<!-- Order History -->
+<a data-tab="orders" onclick="switchProfileTab('orders'); return false;" class="profile-nav-item flex items-center space-x-4 px-4 py-3 text-on-surface-variant hover:bg-surface-container-highest transition-all rounded-lg group cursor-pointer relative overflow-hidden" href="#orders">
 <span class="material-symbols-outlined group-hover:scale-110 transition-transform">package_2</span>
-<span class="font-body-md">Order History</span>
+<span class="font-body-md flex-1">Order History</span>
+{% if orders %}<span class="text-xs font-bold px-2 py-0.5 rounded-full bg-primary/10 text-primary">{{ orders|length }}</span>{% endif %}
 </a>
-<!-- Account Settings (Active) -->
-<a class="flex items-center space-x-4 px-4 py-3 bg-primary-container text-on-primary-container font-bold rounded-lg relative overflow-hidden" href="#">
+<!-- Account Settings -->
+<a data-tab="settings" onclick="switchProfileTab('settings'); return false;" class="profile-nav-item flex items-center space-x-4 px-4 py-3 bg-primary-container text-on-primary-container font-bold rounded-lg relative overflow-hidden cursor-pointer" href="#settings">
 <span class="material-symbols-outlined">settings</span>
-<span class="font-body-md">Account Settings</span>
-<div class="absolute right-0 top-0 h-full w-1 bg-secondary"></div>
+<span class="font-body-md flex-1">Account Settings</span>
+<div class="active-bar absolute right-0 top-0 h-full w-1 bg-secondary"></div>
 </a>
 <!-- Help Center -->
-<a class="flex items-center space-x-4 px-4 py-3 text-on-surface-variant hover:bg-surface-container-highest transition-all rounded-lg group" href="#">
+<a data-tab="help" onclick="switchProfileTab('help'); return false;" class="profile-nav-item flex items-center space-x-4 px-4 py-3 text-on-surface-variant hover:bg-surface-container-highest transition-all rounded-lg group cursor-pointer relative overflow-hidden" href="#help">
 <span class="material-symbols-outlined group-hover:scale-110 transition-transform">support</span>
-<span class="font-body-md">Help Center</span>
+<span class="font-body-md flex-1">Help Center</span>
 </a>
 <!-- My Cart -->
-<a class="flex items-center space-x-4 px-4 py-3 text-on-surface-variant hover:bg-surface-container-highest transition-all rounded-lg group" href="#">
+<a data-tab="cart" onclick="switchProfileTab('cart'); return false;" class="profile-nav-item flex items-center space-x-4 px-4 py-3 text-on-surface-variant hover:bg-surface-container-highest transition-all rounded-lg group cursor-pointer relative overflow-hidden" href="#cart">
 <span class="material-symbols-outlined group-hover:scale-110 transition-transform">shopping_cart</span>
-<span class="font-body-md">My Cart</span>
+<span class="font-body-md flex-1">My Cart</span>
+{% if cart_count and cart_count > 0 %}<span class="text-xs font-bold px-2 py-0.5 rounded-full bg-secondary text-white">{{ cart_count }}</span>{% endif %}
 </a>
 <!-- Favorites -->
-<a class="flex items-center space-x-4 px-4 py-3 text-on-surface-variant hover:bg-surface-container-highest transition-all rounded-lg group" href="#">
+<a data-tab="favorites" onclick="switchProfileTab('favorites'); return false;" class="profile-nav-item flex items-center space-x-4 px-4 py-3 text-on-surface-variant hover:bg-surface-container-highest transition-all rounded-lg group cursor-pointer relative overflow-hidden" href="#favorites">
 <span class="material-symbols-outlined group-hover:scale-110 transition-transform">favorite</span>
-<span class="font-body-md">Favorites</span>
-</a></nav>
+<span class="font-body-md flex-1">Favorites</span>
+{% if favorites %}<span class="text-xs font-bold px-2 py-0.5 rounded-full bg-primary/10 text-primary">{{ favorites|length }}</span>{% endif %}
+</a>
+</nav>
 <a href="{{ url_for('logout') }}" class="mt-auto flex items-center justify-center space-x-2 w-full py-3 border border-primary text-primary hover:bg-primary hover:text-white transition-all font-label-caps uppercase tracking-widest text-label-caps rounded-lg">
 <span class="">Log Out</span>
 </a>
 </aside>
+
 <!-- Top Bar for Mobile -->
-<header class="md:hidden fixed top-0 w-full z-50 bg-surface/90 backdrop-blur-md px-6 py-4 flex justify-between items-center">
-<span class="font-headline-md text-headline-md tracking-widest text-primary">KOLHAPURI</span>
+<header class="md:hidden fixed top-0 w-full z-50 bg-surface/90 backdrop-blur-md px-6 py-4 flex justify-between items-center border-b border-outline-variant/20">
+<a href="{{ url_for('home') }}" class="font-headline-md text-headline-md tracking-widest text-primary">KOLHAPURI</a>
 <div class="flex items-center space-x-4">
-<span class="material-symbols-outlined text-primary">shopping_cart</span>
-<span class="material-symbols-outlined text-primary">person</span>
+<button type="button" onclick="switchProfileTab('cart')" class="text-primary"><span class="material-symbols-outlined">shopping_cart</span></button>
+<button type="button" onclick="switchProfileTab('settings')" class="text-primary"><span class="material-symbols-outlined">person</span></button>
 </div>
 </header>
+
 <!-- Main Content Area -->
 <main class="md:ml-80 min-h-screen pt-20 md:pt-0 pb-32">
 <div class="max-w-6xl mx-auto px-6 md:px-16 py-12 md:py-24">
+
+<!-- Flash Messages -->
+{% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+        <div class="mb-8 space-y-3">
+            {% for category, message in messages %}
+                <div class="p-4 rounded-lg {% if category == 'error' %}bg-error-container text-on-error-container{% else %}bg-primary-fixed text-on-primary-fixed-variant{% endif %} flex justify-between items-center shadow-sm">
+                    <span class="font-body-md">{{ message }}</span>
+                    <button type="button" onclick="this.parentElement.remove()" class="material-symbols-outlined hover:opacity-70">close</button>
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+{% endwith %}
+
 <!-- User Header -->
 <section class="flex flex-col md:flex-row md:items-end justify-between border-b border-outline-variant pb-12 mb-16 gap-8 transition-all duration-700 ease-out opacity-100 translate-y-0">
 <div class="space-y-4">
@@ -185,15 +213,16 @@
                             Member since 1942
                         </span>
 </div>
-<h1 class="font-display-hero text-headline-lg-mobile md:text-display-hero leading-tight text-primary">Artisan Rohan</h1>
+<h1 class="font-display-hero text-headline-lg-mobile md:text-display-hero leading-tight text-primary">{{ user_name }}</h1>
 <p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl">Curating a legacy of authentic Kolhapuri craftsmanship, one step at a time.</p>
 </div>
 <div class="hidden lg:block relative">
 <span class="absolute -top-16 -right-8 text-[120px] font-black text-stroke opacity-10 select-none">1942</span>
 </div>
 </section>
-<!-- Grid Layout for Main Content -->
-<section class="bg-white rounded-xl shadow-sm border border-outline-variant/20 overflow-hidden transition-all duration-700 ease-out opacity-100 translate-y-0">
+
+<!-- ==================== TAB 1: ACCOUNT SETTINGS ==================== -->
+<section id="tab-settings" class="profile-tab bg-white rounded-xl shadow-sm border border-outline-variant/20 overflow-hidden transition-all duration-500 ease-out opacity-100 translate-y-0">
 <div class="p-8 border-b border-outline-variant/10 bg-surface-container-low">
 <h3 class="font-headline-md text-headline-md text-primary">Account Settings</h3>
 <p class="font-body-md text-on-surface-variant">Manage your personal information and artisan profile</p>
@@ -214,7 +243,7 @@
 </div>
 <div class="space-y-1">
 <p class="font-label-caps text-label-caps text-secondary uppercase tracking-widest">Primary Address</p>
-<textarea name="address" rows="3" class="w-full bg-surface-container-low border border-outline-variant/30 rounded-lg px-4 py-3 font-body-lg text-on-surface" placeholder="123 Heritage Street, Kolhapur">{{ address or '12/B, Weaver\'s Lane, Old Kolhapur, Maharashtra - 416012' }}</textarea>
+<textarea name="address" rows="3" class="w-full bg-surface-container-low border border-outline-variant/30 rounded-lg px-4 py-3 font-body-lg text-on-surface" placeholder="123 Heritage Street, Kolhapur">{{ address or "12/B, Weaver's Lane, Old Kolhapur, Maharashtra - 416012" }}</textarea>
 </div>
 <div class="md:col-span-2 pt-8 border-t border-outline-variant/10 flex justify-end">
 <button type="submit" class="flex items-center space-x-2 px-6 py-3 bg-primary text-white hover:bg-secondary transition-all font-label-caps uppercase tracking-widest text-label-caps rounded-lg shadow-sm">
@@ -225,65 +254,334 @@
 </form>
 </div>
 </section>
+
+<!-- ==================== TAB 2: ORDER HISTORY ==================== -->
+<section id="tab-orders" class="profile-tab hidden bg-white rounded-xl shadow-sm border border-outline-variant/20 overflow-hidden transition-all duration-500 ease-out opacity-100 translate-y-0">
+<div class="p-8 border-b border-outline-variant/10 bg-surface-container-low flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<div>
+<h3 class="font-headline-md text-headline-md text-primary">Order History</h3>
+<p class="font-body-md text-on-surface-variant">Track your handcrafted Kolhapuri orders and craftsmanship status</p>
+</div>
+<a href="{{ url_for('mens_section') }}" class="px-5 py-2.5 bg-primary text-white rounded-lg font-label-caps text-label-caps uppercase tracking-wider hover:bg-secondary transition-colors w-fit">Shop Collection</a>
+</div>
+<div class="p-8 space-y-6">
+{% if orders %}
+    {% for order in orders %}
+    <div class="border border-outline-variant/30 rounded-xl p-6 bg-surface-container-low/40 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-outline-variant/20">
+            <div>
+                <p class="font-label-caps text-label-caps text-secondary uppercase tracking-widest">{{ order.order_id }}</p>
+                <p class="text-xs text-on-surface-variant mt-1">Placed on {{ (order.created_at or '')[:10] }}</p>
+            </div>
+            <div class="flex items-center gap-4">
+                <span class="px-3 py-1 rounded-full text-xs font-bold bg-tertiary-fixed text-on-tertiary-fixed">{{ order.status or 'Pending' }}</span>
+                <span class="font-headline-md text-lg text-primary font-bold">₹{{ "{:,}".format(order.total|int) }}</span>
+            </div>
+        </div>
+        <div class="space-y-2">
+            {% for item in order.get('items', []) %}
+            <div class="flex justify-between text-sm text-on-surface">
+                <span>{{ item.name }} <span class="text-on-surface-variant">× {{ item.qty }}</span></span>
+                <span class="font-semibold text-primary">₹{{ "{:,}".format(item.subtotal|int) }}</span>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endfor %}
+{% else %}
+    <div class="text-center py-12 space-y-4">
+        <span class="material-symbols-outlined text-5xl text-outline">package_2</span>
+        <p class="font-headline-md text-headline-md text-primary">No orders placed yet</p>
+        <p class="text-on-surface-variant max-w-md mx-auto">Explore our Men's, Women's, and Festive collections to order your first handcrafted pair.</p>
+        <a href="{{ url_for('home') }}" class="inline-block px-6 py-3 bg-primary text-white rounded-lg font-label-caps text-label-caps uppercase tracking-widest hover:bg-secondary transition-colors">Explore Storefront</a>
+    </div>
+{% endif %}
+</div>
+</section>
+
+<!-- ==================== TAB 3: HELP CENTER ==================== -->
+<section id="tab-help" class="profile-tab hidden bg-white rounded-xl shadow-sm border border-outline-variant/20 overflow-hidden transition-all duration-500 ease-out opacity-100 translate-y-0">
+<div class="p-8 border-b border-outline-variant/10 bg-surface-container-low">
+<h3 class="font-headline-md text-headline-md text-primary">Help Center</h3>
+<p class="font-body-md text-on-surface-variant">Care instructions, sizing guidance, and direct workshop support</p>
+</div>
+<div class="p-8 space-y-8">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+    <div class="p-5 rounded-xl bg-surface-container-low border border-outline-variant/30 space-y-2">
+        <span class="material-symbols-outlined text-primary">straighten</span>
+        <h4 class="font-headline-md text-lg text-primary">Sizing &amp; Fit</h4>
+        <p class="text-sm text-on-surface-variant">Pure vegetable-tanned leather molds naturally to your foot within 2–3 wears. Choose your standard UK (Men) or EU (Women) size.</p>
+    </div>
+    <div class="p-5 rounded-xl bg-surface-container-low border border-outline-variant/30 space-y-2">
+        <span class="material-symbols-outlined text-primary">spa</span>
+        <h4 class="font-headline-md text-lg text-primary">Leather Care</h4>
+        <p class="text-sm text-on-surface-variant">Keep away from heavy rain. Condition straps occasionally with a drop of coconut or mustard oil to preserve supple shine.</p>
+    </div>
+    <div class="p-5 rounded-xl bg-surface-container-low border border-outline-variant/30 space-y-2">
+        <span class="material-symbols-outlined text-primary">local_shipping</span>
+        <h4 class="font-headline-md text-lg text-primary">Shipping &amp; Returns</h4>
+        <p class="text-sm text-on-surface-variant">Free shipping across India on orders above ₹{{ store_settings.free_shipping_threshold or 1999 }}. Easy 7-day size exchange on unworn pairs.</p>
+    </div>
+</div>
+
+<div class="border-t border-outline-variant/20 pt-8">
+    <h4 class="font-headline-md text-headline-md text-primary mb-2">Contact Kolhapur Workshop</h4>
+    <p class="text-sm text-on-surface-variant mb-6">Email: <strong>{{ store_settings.support_email or 'artisan@pskolhapuri.com' }}</strong> • {{ store_settings.workshop_address or 'Artisan Lane, Kolhapur, Maharashtra 416012' }}</p>
+    <form id="supportInquiryForm" class="space-y-4">
+        <div>
+            <label class="block font-label-caps text-label-caps text-secondary uppercase tracking-widest mb-1">Subject</label>
+            <input id="inqSubject" type="text" required placeholder="e.g. Size exchange or custom order inquiry" class="w-full bg-surface-container-low border border-outline-variant/30 rounded-lg px-4 py-3 text-on-surface"/>
+        </div>
+        <div>
+            <label class="block font-label-caps text-label-caps text-secondary uppercase tracking-widest mb-1">Message</label>
+            <textarea id="inqMessage" rows="3" required placeholder="Tell our master craftsmen how we can help..." class="w-full bg-surface-container-low border border-outline-variant/30 rounded-lg px-4 py-3 text-on-surface"></textarea>
+        </div>
+        <div class="flex items-center justify-between gap-4">
+            <span id="inqFeedback" class="text-sm font-medium text-primary hidden"></span>
+            <button type="submit" class="ml-auto px-6 py-3 bg-primary text-white hover:bg-secondary transition-all font-label-caps uppercase tracking-widest text-label-caps rounded-lg">Send Message</button>
+        </div>
+    </form>
+</div>
+</div>
+</section>
+
+<!-- ==================== TAB 4: MY CART ==================== -->
+<section id="tab-cart" class="profile-tab hidden bg-white rounded-xl shadow-sm border border-outline-variant/20 overflow-hidden transition-all duration-500 ease-out opacity-100 translate-y-0">
+<div class="p-8 border-b border-outline-variant/10 bg-surface-container-low flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<div>
+<h3 class="font-headline-md text-headline-md text-primary">My Cart</h3>
+<p class="font-body-md text-on-surface-variant">Review the Kolhapuris waiting in your shopping bag</p>
+</div>
+<a href="{{ url_for('cart') }}" class="px-5 py-2.5 border border-primary text-primary rounded-lg font-label-caps text-label-caps uppercase tracking-wider hover:bg-primary hover:text-white transition-colors w-fit">Open Full Cart Page</a>
+</div>
+<div class="p-8 space-y-6">
+{% if cart_items %}
+    <div class="space-y-4">
+    {% for item in cart_items %}
+        <div class="flex flex-col sm:flex-row items-center gap-6 p-4 rounded-xl border border-outline-variant/20 bg-surface-container-low/40">
+            <img src="{{ item.image_url }}" alt="{{ item.name }}" class="w-24 h-24 object-cover rounded-lg flex-shrink-0"/>
+            <div class="flex-1 min-w-0 w-full">
+                <h4 class="font-headline-md text-lg text-primary truncate">{{ item.name }}</h4>
+                <p class="text-sm text-on-surface-variant">₹{{ item.price }} each</p>
+                <div class="flex items-center gap-3 mt-3">
+                    <button type="button" onclick="profileModifyCart('{{ item.id }}', 'remove')" class="w-8 h-8 border border-outline-variant rounded flex items-center justify-center hover:bg-surface-container">-</button>
+                    <span class="font-bold text-sm px-2">{{ item.qty }}</span>
+                    <button type="button" onclick="profileModifyCart('{{ item.id }}', 'add')" class="w-8 h-8 border border-outline-variant rounded flex items-center justify-center hover:bg-surface-container">+</button>
+                </div>
+            </div>
+            <div class="flex sm:flex-col items-center sm:items-end justify-between w-full sm:w-auto gap-2">
+                <span class="font-bold text-primary text-lg">₹{{ "{:,}".format(item.subtotal|int) }}</span>
+                <button type="button" onclick="profileModifyCart('{{ item.id }}', 'delete')" class="text-xs text-error hover:underline">Remove</button>
+            </div>
+        </div>
+    {% endfor %}
+    </div>
+    <div class="pt-6 border-t border-outline-variant/20 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div>
+            <p class="text-xs font-label-caps text-on-surface-variant uppercase">Total Amount</p>
+            <p class="font-headline-md text-headline-md text-primary">₹{{ "{:,}".format(cart_total|int) }}</p>
+        </div>
+        <button type="button" onclick="profileCheckout()" class="px-8 py-3.5 bg-secondary text-white font-label-caps text-label-caps uppercase tracking-widest rounded-lg hover:bg-secondary-container transition-all">Secure Checkout</button>
+    </div>
+{% else %}
+    <div class="text-center py-12 space-y-4">
+        <span class="material-symbols-outlined text-5xl text-outline">shopping_cart</span>
+        <p class="font-headline-md text-headline-md text-primary">Your cart is empty</p>
+        <p class="text-on-surface-variant">Add handcrafted chappals from Men's, Women's, or Festive sections to see them here.</p>
+        <a href="{{ url_for('mens_section') }}" class="inline-block px-6 py-3 bg-primary text-white rounded-lg font-label-caps text-label-caps uppercase tracking-widest hover:bg-secondary transition-colors">Browse Chappals</a>
+    </div>
+{% endif %}
+</div>
+</section>
+
+<!-- ==================== TAB 5: FAVORITES ==================== -->
+<section id="tab-favorites" class="profile-tab hidden bg-white rounded-xl shadow-sm border border-outline-variant/20 overflow-hidden transition-all duration-500 ease-out opacity-100 translate-y-0">
+<div class="p-8 border-b border-outline-variant/10 bg-surface-container-low flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<div>
+<h3 class="font-headline-md text-headline-md text-primary">Favorites</h3>
+<p class="font-body-md text-on-surface-variant">Your saved Kolhapuri styles for quick access</p>
+</div>
+<a href="{{ url_for('womens_section') }}" class="px-5 py-2.5 border border-primary text-primary rounded-lg font-label-caps text-label-caps uppercase tracking-wider hover:bg-primary hover:text-white transition-colors w-fit">Discover More</a>
+</div>
+<div class="p-8">
+{% if favorites %}
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+    {% for fav in favorites %}
+        <div class="rounded-xl border border-outline-variant/30 bg-surface-container-low/40 overflow-hidden flex flex-col">
+            <div class="aspect-[4/5] bg-surface-container overflow-hidden">
+                <img src="{{ fav.image_url }}" alt="{{ fav.name }}" class="w-full h-full object-cover"/>
+            </div>
+            <div class="p-4 flex-1 flex flex-col justify-between space-y-3">
+                <div>
+                    <h4 class="font-headline-md text-lg text-primary leading-tight">{{ fav.name }}</h4>
+                    <p class="font-bold text-on-surface mt-1">₹{{ "{:,}".format(fav.price|int) }}</p>
+                </div>
+                <div class="flex gap-2 pt-2">
+                    <button type="button" onclick="profileAddToCart('{{ fav.product_id or fav.id }}')" class="flex-1 py-2 bg-primary text-white rounded text-xs font-label-caps uppercase tracking-wider hover:bg-secondary transition-colors">Add to Cart</button>
+                    <button type="button" onclick="profileRemoveFavorite('{{ fav.product_id or fav.id }}')" class="px-3 py-2 border border-outline-variant rounded text-xs text-secondary hover:bg-secondary-fixed/40 transition-colors" title="Remove from Favorites">
+                        <span class="material-symbols-outlined text-base">delete</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    {% endfor %}
+    </div>
+{% else %}
+    <div class="text-center py-12 space-y-4">
+        <span class="material-symbols-outlined text-5xl text-outline">favorite</span>
+        <p class="font-headline-md text-headline-md text-primary">No favorites saved yet</p>
+        <p class="text-on-surface-variant">Tap the heart icon on any Kolhapuri chappal while browsing to save it here.</p>
+        <a href="{{ url_for('home') }}" class="inline-block px-6 py-3 bg-primary text-white rounded-lg font-label-caps text-label-caps uppercase tracking-widest hover:bg-secondary transition-colors">Explore Collection</a>
+    </div>
+{% endif %}
+</div>
+</section>
+
 </div>
 </main>
+
 <!-- Mobile Navigation (Authority: JSON & Design System) -->
 <nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-3 pb-safe bg-surface border-t border-outline-variant/30">
-<a class="flex flex-col items-center justify-center text-on-surface-variant hover:opacity-80 transition-opacity" href="#">
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:opacity-80 transition-opacity" href="{{ url_for('home') }}">
 <span class="material-symbols-outlined">history_edu</span>
-<span class="font-label-caps text-[10px] uppercase">Heritage</span>
+<span class="font-label-caps text-[10px] uppercase">Home</span>
 </a>
-<a class="flex flex-col items-center justify-center text-on-surface-variant hover:opacity-80 transition-opacity" href="#">
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:opacity-80 transition-opacity" href="{{ url_for('categories') }}">
 <span class="material-symbols-outlined">storefront</span>
 <span class="font-label-caps text-[10px] uppercase">Shop</span>
 </a>
-<a class="flex flex-col items-center justify-center text-on-surface-variant hover:opacity-80 transition-opacity" href="#">
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:opacity-80 transition-opacity" href="#favorites" onclick="switchProfileTab('favorites'); return false;">
 <span class="material-symbols-outlined">favorite</span>
 <span class="font-label-caps text-[10px] uppercase">Favorites</span>
 </a>
-<!-- Mapping Profile to current page -->
-<a class="flex flex-col items-center justify-center text-secondary font-bold hover:opacity-80 transition-opacity" href="#">
+<a class="flex flex-col items-center justify-center text-secondary font-bold hover:opacity-80 transition-opacity" href="#settings" onclick="switchProfileTab('settings'); return false;">
 <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">person</span>
 <span class="font-label-caps text-[10px] uppercase">Profile</span>
 </a>
 </nav>
+
 <script>
-        // Smooth reveal animations
-        document.addEventListener('DOMContentLoaded', () => {
-            const sections = document.querySelectorAll('section, .grid > div');
-            const observerOptions = {
-                threshold: 0.1,
-                rootMargin: '0px 0px -50px 0px'
-            };
+    function switchProfileTab(tabName) {
+        const tabs = ['orders', 'settings', 'help', 'cart', 'favorites'];
+        if (!tabs.includes(tabName)) tabName = 'settings';
 
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('opacity-100', 'translate-y-0');
-                        entry.target.classList.remove('opacity-0', 'translate-y-10');
-                        observer.unobserve(entry.target);
-                    }
-                });
-            }, observerOptions);
+        document.querySelectorAll('.profile-tab').forEach(el => {
+            el.classList.add('hidden');
+        });
+        const target = document.getElementById('tab-' + tabName);
+        if (target) {
+            target.classList.remove('hidden', 'opacity-0', 'translate-y-10');
+            target.classList.add('opacity-100', 'translate-y-0');
+        }
 
-            sections.forEach(section => {
-                section.classList.add('transition-all', 'duration-700', 'ease-out', 'opacity-0', 'translate-y-10');
-                observer.observe(section);
-            });
+        document.querySelectorAll('.profile-nav-item').forEach(item => {
+            const isActive = item.dataset.tab === tabName;
+            const bar = item.querySelector('.active-bar');
+            if (bar) bar.remove();
+
+            if (isActive) {
+                item.classList.remove('text-on-surface-variant', 'hover:bg-surface-container-highest');
+                item.classList.add('bg-primary-container', 'text-on-primary-container', 'font-bold');
+                const indicator = document.createElement('div');
+                indicator.className = 'active-bar absolute right-0 top-0 h-full w-1 bg-secondary';
+                item.appendChild(indicator);
+            } else {
+                item.classList.add('text-on-surface-variant', 'hover:bg-surface-container-highest');
+                item.classList.remove('bg-primary-container', 'text-on-primary-container', 'font-bold');
+            }
         });
 
-        // Micro-interactions for navigation
+        const url = new URL(window.location);
+        url.searchParams.set('tab', tabName);
+        window.history.replaceState({}, '', url);
+    }
+
+    function profileModifyCart(productId, action) {
+        const endpoint = action === 'add' ? '/add-to-cart' : '/remove-from-cart';
+        const body = action === 'delete'
+            ? { product_id: productId, remove_all: true }
+            : { product_id: productId };
+        fetch(endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(body)
+        })
+        .then(res => res.json())
+        .then(data => {
+            if (data.success) {
+                window.location.href = '/profile?tab=cart';
+            }
+        });
+    }
+
+    function profileCheckout() {
+        fetch('/checkout', { method: 'POST' })
+            .then(res => res.json())
+            .then(data => {
+                if (data.success) {
+                    window.location.href = '/profile?tab=orders';
+                }
+            });
+    }
+
+    function profileAddToCart(productId) {
+        fetch('/add-to-cart', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ product_id: productId })
+        })
+        .then(res => res.json())
+        .then(data => {
+            if (data.success) {
+                window.location.href = '/profile?tab=cart';
+            }
+        });
+    }
+
+    function profileRemoveFavorite(productId) {
+        fetch('/toggle-favorite', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ product_id: productId })
+        })
+        .then(res => res.json())
+        .then(data => {
+            if (data.success) {
+                window.location.href = '/profile?tab=favorites';
+            }
+        });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        const initialTab = "{{ active_tab or 'settings' }}";
+        switchProfileTab(initialTab);
+
+        const inqForm = document.getElementById('supportInquiryForm');
+        if (inqForm) {
+            inqForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const feedback = document.getElementById('inqFeedback');
+                const res = await fetch('/support-inquiry', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        subject: document.getElementById('inqSubject').value,
+                        message: document.getElementById('inqMessage').value
+                    })
+                });
+                const data = await res.json();
+                feedback.textContent = data.message || data.error || 'Submitted.';
+                feedback.classList.remove('hidden');
+                if (data.success) inqForm.reset();
+            });
+        }
+
         const navItems = document.querySelectorAll('aside nav a');
         navItems.forEach(item => {
-            item.addEventListener('mousedown', () => {
-                item.style.transform = 'scale(0.95)';
-            });
-            item.addEventListener('mouseup', () => {
-                item.style.transform = 'scale(1)';
-            });
-            item.addEventListener('mouseleave', () => {
-                item.style.transform = 'scale(1)';
-            });
+            item.addEventListener('mousedown', () => { item.style.transform = 'scale(0.95)'; });
+            item.addEventListener('mouseup', () => { item.style.transform = 'scale(1)'; });
+            item.addEventListener('mouseleave', () => { item.style.transform = 'scale(1)'; });
         });
-    </script>
+    });
+</script>
 </body></html>

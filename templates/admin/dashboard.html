@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-
 <html class="light" lang="en"><head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
@@ -7,7 +6,6 @@
 <!-- Google Fonts -->
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&amp;family=Manrope:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
 <!-- Material Symbols -->
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
 <!-- Tailwind CSS -->
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
@@ -111,7 +109,7 @@
         ::-webkit-scrollbar-track { background: #fcf9f8; }
         ::-webkit-scrollbar-thumb { background: #dac2b6; border-radius: 10px; }
         ::-webkit-scrollbar-thumb:hover { background: #8b4513; }
-        
+
         .bento-card {
             transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
         }
@@ -119,123 +117,174 @@
             transform: translateY(-4px);
             box-shadow: 0 10px 30px -10px rgba(108, 47, 0, 0.15);
         }
+        .nav-active {
+            color: #6c2f00;
+            font-weight: 700;
+            border-right: 4px solid #6c2f00;
+            background-color: rgba(255, 219, 201, 0.2);
+        }
     </style>
 </head>
 <body class="bg-background font-body-md text-on-surface selection:bg-primary-fixed selection:text-on-primary-fixed">
-<!-- SideNavBar (Authority: JSON) -->
+
+<!-- SideNavBar -->
 <aside class="fixed left-0 top-0 h-screen w-64 bg-surface-container-low dark:bg-inverse-surface flex flex-col py-unit z-50">
 <div class="px-gutter mb-8 pt-4">
 <h1 class="font-headline-md text-headline-md text-primary dark:text-primary-fixed-dim">Artisan Admin</h1>
 <p class="text-on-surface-variant font-label-caps uppercase tracking-widest text-[10px]">Heritage Footwear</p>
 </div>
 <nav class="flex-1 overflow-y-auto px-4 space-y-1">
-<!-- Dashboard Active (Rule: Semantic Mapping) -->
-<a class="flex items-center gap-3 px-4 py-3 text-primary font-bold border-r-4 border-primary bg-primary-fixed/20 transition-all scale-[0.98]" href="#">
+<a data-nav="dashboard" class="nav-link nav-active flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-all cursor-pointer" href="#dashboard" onclick="switchView('dashboard'); return false;">
 <span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
 <span class="font-body-md">Dashboard</span>
 </a>
+
 <!-- Products with sub-links -->
 <div class="group">
-<button class="w-full flex items-center justify-between px-4 py-3 text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-colors duration-200">
+<button id="productsToggleBtn" type="button" class="w-full flex items-center justify-between px-4 py-3 text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-colors duration-200">
 <div class="flex items-center gap-3">
 <span class="material-symbols-outlined" data-icon="shopping_bag">shopping_bag</span>
 <span class="font-body-md">Products</span>
 </div>
-<span class="material-symbols-outlined text-sm">expand_more</span>
+<span id="productsChevron" class="material-symbols-outlined text-sm">expand_more</span>
 </button>
-<div class="pl-12 py-1 space-y-1">
-<a class="block text-sm py-2 text-on-surface-variant hover:text-primary transition-colors" href="#">View</a>
-<a class="block text-sm py-2 text-on-surface-variant hover:text-primary transition-colors" href="#">Add</a>
-<a class="block text-sm py-2 text-on-surface-variant hover:text-primary transition-colors" href="#">Edit</a>
-<a class="block text-sm py-2 text-on-surface-variant hover:text-primary transition-colors" href="#">Delete</a>
+<div id="productsSubmenu" class="pl-12 py-1 space-y-1">
+<a data-nav="products" class="nav-sublink block text-sm py-2 text-on-surface-variant hover:text-primary transition-colors cursor-pointer" href="#products" onclick="switchView('products', 'all'); return false;">View All</a>
+<a class="nav-sublink block text-sm py-2 text-on-surface-variant hover:text-primary transition-colors cursor-pointer" href="#mens-section" onclick="switchView('products', 'mens'); return false;">Men's Section</a>
+<a class="nav-sublink block text-sm py-2 text-on-surface-variant hover:text-primary transition-colors cursor-pointer" href="#womens-section" onclick="switchView('products', 'womens'); return false;">Women's Section</a>
+<a class="nav-sublink block text-sm py-2 text-on-surface-variant hover:text-primary transition-colors cursor-pointer" href="#festive-section" onclick="switchView('products', 'festive'); return false;">Festive Section</a>
+<a class="block text-sm py-2 text-on-surface-variant hover:text-primary transition-colors cursor-pointer" href="#add-product" onclick="openProductModal(null, currentSectionFilter === 'all' ? 'mens' : currentSectionFilter); return false;">Add</a>
 </div>
 </div>
-<!-- Other Links -->
-<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-colors duration-200" href="#">
+
+<a data-nav="categories" class="nav-link flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-colors duration-200 cursor-pointer" href="#categories" onclick="switchView('categories'); return false;">
 <span class="material-symbols-outlined" data-icon="category">category</span>
 <span class="font-body-md">Categories</span>
 </a>
-<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-colors duration-200" href="#">
+<a data-nav="customers" class="nav-link flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-colors duration-200 cursor-pointer" href="#customers" onclick="switchView('customers'); return false;">
 <span class="material-symbols-outlined" data-icon="group">group</span>
 <span class="font-body-md">Customers</span>
 </a>
-<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-colors duration-200" href="#">
+<a data-nav="orders" class="nav-link flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-colors duration-200 cursor-pointer" href="#orders" onclick="switchView('orders'); return false;">
 <span class="material-symbols-outlined" data-icon="local_shipping">local_shipping</span>
 <span class="font-body-md">Orders</span>
 </a>
-<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-colors duration-200" href="#">
+<a data-nav="reviews" class="nav-link flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-colors duration-200 cursor-pointer" href="#reviews" onclick="switchView('reviews'); return false;">
 <span class="material-symbols-outlined" data-icon="rate_review">rate_review</span>
 <span class="font-body-md">Reviews</span>
 </a>
-<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-colors duration-200" href="#">
+<a data-nav="coupons" class="nav-link flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-colors duration-200 cursor-pointer" href="#coupons" onclick="switchView('coupons'); return false;">
 <span class="material-symbols-outlined" data-icon="confirmation_number">confirmation_number</span>
 <span class="font-body-md">Coupons</span>
 </a>
-<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-colors duration-200" href="#">
+<a data-nav="reports" class="nav-link flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-colors duration-200 cursor-pointer" href="#reports" onclick="switchView('reports'); return false;">
 <span class="material-symbols-outlined" data-icon="bar_chart">bar_chart</span>
 <span class="font-body-md">Reports</span>
 </a>
 <div class="pt-4 mt-4 border-t border-outline-variant/30">
-<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-colors duration-200" href="#">
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-colors duration-200" href="{{ url_for('index') }}" target="_blank">
+<span class="material-symbols-outlined">storefront</span>
+<span class="font-body-md">View Website</span>
+</a>
+<a data-nav="settings" class="nav-link flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-colors duration-200 cursor-pointer" href="#settings" onclick="switchView('settings'); return false;">
 <span class="material-symbols-outlined" data-icon="settings">settings</span>
 <span class="font-body-md">Settings</span>
 </a>
-<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-colors duration-200" href="#">
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-colors duration-200" href="{{ url_for('logout') }}">
 <span class="material-symbols-outlined" data-icon="logout">logout</span>
 <span class="font-body-md">Logout</span>
 </a>
 </div>
 </nav>
 </aside>
+
 <!-- Main Content Wrapper -->
 <main class="ml-64 min-h-screen">
-<!-- TopAppBar (Authority: JSON) -->
+<!-- TopAppBar -->
 <header class="fixed top-0 right-0 w-[calc(100%-16rem)] h-16 backdrop-blur-md bg-surface/80 dark:bg-surface-dim/80 flex items-center justify-between px-gutter z-40">
 <div class="flex items-center flex-1 max-w-xl bg-surface-container-low rounded-lg px-4 py-2">
 <span class="material-symbols-outlined text-on-surface-variant mr-2">search</span>
-<input class="bg-transparent border-none focus:ring-0 w-full text-body-md" placeholder="Search orders, products, or customers..." type="text"/>
+<input id="globalSearchInput" class="bg-transparent border-none focus:ring-0 w-full text-body-md" placeholder="Search orders, products, or customers..." type="text"/>
 </div>
-<div class="flex items-center gap-6">
-<button class="relative text-on-surface-variant hover:text-primary transition-colors scale-105">
+<div class="flex items-center gap-6 relative">
+<button type="button" onclick="togglePopover('notificationsPopover')" class="relative text-on-surface-variant hover:text-primary transition-colors scale-105">
 <span class="material-symbols-outlined" data-icon="notifications">notifications</span>
-<span class="absolute top-0 right-0 w-2 h-2 bg-secondary rounded-full"></span>
+<span id="notifDot" class="absolute top-0 right-0 w-2 h-2 bg-secondary rounded-full"></span>
 </button>
-<button class="text-on-surface-variant hover:text-primary transition-colors scale-105">
+<button type="button" onclick="togglePopover('helpPopover')" class="text-on-surface-variant hover:text-primary transition-colors scale-105">
 <span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
 </button>
-<div class="flex items-center gap-3 ml-2 cursor-pointer group">
+
+<!-- Notifications Popover -->
+<div id="notificationsPopover" class="hidden absolute right-0 top-12 w-80 bg-surface-container-lowest border border-outline-variant/40 rounded-xl shadow-xl p-4 z-50">
+<div class="flex items-center justify-between border-b border-outline-variant/20 pb-2 mb-3">
+<h4 class="font-headline-md text-base text-primary">Workshop Alerts</h4>
+<button type="button" onclick="togglePopover('notificationsPopover')" class="text-outline hover:text-primary"><span class="material-symbols-outlined text-sm">close</span></button>
+</div>
+<div id="notificationsBody" class="space-y-2 text-sm text-on-surface-variant">
+<p>Loading live inventory alerts...</p>
+</div>
+</div>
+
+<!-- Help Popover -->
+<div id="helpPopover" class="hidden absolute right-0 top-12 w-80 bg-surface-container-lowest border border-outline-variant/40 rounded-xl shadow-xl p-4 z-50">
+<div class="flex items-center justify-between border-b border-outline-variant/20 pb-2 mb-3">
+<h4 class="font-headline-md text-base text-primary">Admin Quick Guide</h4>
+<button type="button" onclick="togglePopover('helpPopover')" class="text-outline hover:text-primary"><span class="material-symbols-outlined text-sm">close</span></button>
+</div>
+<ul class="space-y-2 text-xs text-on-surface-variant leading-relaxed">
+<li><strong>Add to Men's / Women's:</strong> Use the section tabs or "+ Add Chappal" buttons to publish directly to Men's, Women's, Festive, or Home.</li>
+<li><strong>Image Upload or URL:</strong> Upload a chappal photo from your device or paste an image URL.</li>
+<li><strong>Live Sync:</strong> Added, edited, or deleted chappals immediately reflect on the customer website.</li>
+</ul>
+</div>
+
+<div class="flex items-center gap-3 ml-2 cursor-pointer group" onclick="switchView('settings')">
 <div class="text-right hidden sm:block">
-<p class="font-label-caps text-on-surface">Admin</p>
+<p class="font-label-caps text-on-surface">{{ admin_name or 'Admin' }}</p>
 <p class="text-[10px] text-on-surface-variant">Heritage Console</p>
 </div>
-<img class="w-10 h-10 rounded-full object-cover border-2 border-primary-fixed shadow-sm group-hover:scale-105 transition-transform" data-alt="A professional studio portrait of a skilled Indian craftsman in his 50s with salt-and-pepper hair, wearing a clean linen shirt. The background is a blurred high-end leather workshop with warm amber lighting. The visual style is premium, editorial photography for a luxury brand." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDThnAG17g7A57agtnlytzuwiRwJDz_wml6gdNcUCqwaoDvAbrPBl4-0KtJq7G-aULHi63vnYcV9lIBw_o12wromQPIcNhXtYh1yGWFQAgsL6ovCeXdRCP-ud6PvQrALdyL7lhsUiQ1wZlnD6tok9bO0mfNZpMZ3mI3-99Wy0gzPkqj0nXKKOf4bk4bIkg2R07OBAajoMlcs2-bwwokKcfc19BncW_LGacx-RX3l_mt9CQpAEXoztvwHQed8Fv5SqJoC7Ht5NXoW2Jb"/>
+<img class="w-10 h-10 rounded-full object-cover border-2 border-primary-fixed shadow-sm group-hover:scale-105 transition-transform" alt="Admin portrait" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDThnAG17g7A57agtnlytzuwiRwJDz_wml6gdNcUCqwaoDvAbrPBl4-0KtJq7G-aULHi63vnYcV9lIBw_o12wromQPIcNhXtYh1yGWFQAgsL6ovCeXdRCP-ud6PvQrALdyL7lhsUiQ1wZlnD6tok9bO0mfNZpMZ3mI3-99Wy0gzPkqj0nXKKOf4bk4bIkg2R07OBAajoMlcs2-bwwokKcfc19BncW_LGacx-RX3l_mt9CQpAEXoztvwHQed8Fv5SqJoC7Ht5NXoW2Jb"/>
 </div>
 </div>
 </header>
+
 <!-- Content Canvas -->
 <div class="pt-24 px-gutter pb-12 max-w-container-max mx-auto">
 <!-- Header Section -->
 <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6">
 <div>
-<h2 class="font-headline-lg text-headline-lg text-primary mb-1">Welcome, Artisan Administrator</h2>
+<h2 id="pageTitle" class="font-headline-lg text-headline-lg text-primary mb-1">Welcome, Artisan Administrator</h2>
 <p class="text-on-surface-variant font-body-lg flex items-center gap-2">
 <span class="material-symbols-outlined text-lg">calendar_today</span>
-                        October 24, 2023 | 09:42 AM
-                    </p>
+<span id="liveDateTime">Loading date...</span>
+</p>
 </div>
-<div class="flex gap-4">
-<button class="flex items-center gap-2 px-6 py-3 border border-primary text-primary font-label-caps rounded-[4px] hover:bg-primary/5 transition-all">
+<div class="flex flex-wrap gap-4">
+<a href="{{ url_for('admin_export_report') }}" class="flex items-center gap-2 px-6 py-3 border border-primary text-primary font-label-caps rounded-[4px] hover:bg-primary/5 transition-all">
 <span class="material-symbols-outlined text-sm">download</span>
-                        Export Report
-                    </button>
-<button class="flex items-center gap-2 px-6 py-3 bg-secondary text-on-secondary font-label-caps rounded-[4px] shadow-lg shadow-secondary/20 hover:scale-[1.02] active:scale-[0.98] transition-all">
+Export Report
+</a>
+<button type="button" onclick="openProductModal(null, 'mens')" class="flex items-center gap-2 px-5 py-3 border border-primary-container text-primary-container font-label-caps rounded-[4px] hover:bg-primary-fixed/30 transition-all">
+<span class="material-symbols-outlined text-sm">man</span>
++ Men's Chappal
+</button>
+<button type="button" onclick="openProductModal(null, 'womens')" class="flex items-center gap-2 px-5 py-3 border border-primary-container text-primary-container font-label-caps rounded-[4px] hover:bg-primary-fixed/30 transition-all">
+<span class="material-symbols-outlined text-sm">woman</span>
++ Women's Chappal
+</button>
+<button type="button" onclick="openProductModal()" class="flex items-center gap-2 px-6 py-3 bg-secondary text-on-secondary font-label-caps rounded-[4px] shadow-lg shadow-secondary/20 hover:scale-[1.02] active:scale-[0.98] transition-all">
 <span class="material-symbols-outlined text-sm">add</span>
-                        Add New Product
-                    </button>
+Add New Product
+</button>
 </div>
 </div>
-<!-- Stats Bento Grid -->
-<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter mb-12">
+
+<!-- ==================== VIEW: DASHBOARD & PRODUCTS ==================== -->
+<div id="view-dashboard-products" class="space-y-10">
+
+<!-- Stats Bento Grid (visible on Dashboard) -->
+<div id="dashboardStatsSection" class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
 <!-- Total Sales -->
 <div class="bento-card bg-surface-container-low p-6 rounded-xl border border-outline-variant/30 flex flex-col justify-between h-40">
 <div class="flex justify-between items-start">
@@ -244,55 +293,97 @@
 </div>
 <span class="text-green-600 flex items-center text-sm font-bold bg-green-50 px-2 py-1 rounded">
 <span class="material-symbols-outlined text-sm mr-1">trending_up</span>
-                            +12.4%
-                        </span>
+<span id="statProductsBadge">Live</span>
+</span>
 </div>
 <div>
-<p class="text-on-surface-variant font-label-caps text-[10px] mb-1">Total Sales (Monthly)</p>
-<h3 class="font-headline-md text-headline-md text-primary">₹ 4,82,500</h3>
+<p class="text-on-surface-variant font-label-caps text-[10px] mb-1">Total Sales (Orders)</p>
+<h3 id="statTotalSales" class="font-headline-md text-headline-md text-primary">₹ 0</h3>
 </div>
 </div>
 <!-- Active Orders -->
-<div class="bento-card bg-surface-container-low p-6 rounded-xl border border-outline-variant/30 flex flex-col justify-between h-40">
+<div class="bento-card bg-surface-container-low p-6 rounded-xl border border-outline-variant/30 flex flex-col justify-between h-40 cursor-pointer" onclick="switchView('orders')">
 <div class="flex justify-between items-start">
 <div class="p-2 bg-tertiary-fixed/30 rounded-lg">
 <span class="material-symbols-outlined text-tertiary" style="font-variation-settings: 'FILL' 1;">local_shipping</span>
 </div>
-<span class="text-on-surface-variant text-sm font-bold px-2 py-1 bg-surface-container rounded">8 Pending</span>
+<span id="statPendingOrders" class="text-on-surface-variant text-sm font-bold px-2 py-1 bg-surface-container rounded">0 Pending</span>
 </div>
 <div>
 <p class="text-on-surface-variant font-label-caps text-[10px] mb-1">Active Orders</p>
-<h3 class="font-headline-md text-headline-md text-primary">142 Orders</h3>
+<h3 id="statTotalOrders" class="font-headline-md text-headline-md text-primary">0 Orders</h3>
 </div>
 </div>
-<!-- New Customers -->
-<div class="bento-card bg-surface-container-low p-6 rounded-xl border border-outline-variant/30 flex flex-col justify-between h-40">
+<!-- Customers -->
+<div class="bento-card bg-surface-container-low p-6 rounded-xl border border-outline-variant/30 flex flex-col justify-between h-40 cursor-pointer" onclick="switchView('customers')">
 <div class="flex justify-between items-start">
 <div class="p-2 bg-secondary-fixed-dim/30 rounded-lg">
 <span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">person_add</span>
 </div>
 <span class="text-secondary flex items-center text-sm font-bold bg-secondary-fixed/30 px-2 py-1 rounded">
-<span class="material-symbols-outlined text-sm mr-1">history</span>
-                            New Today
-                        </span>
+<span class="material-symbols-outlined text-sm mr-1">inventory_2</span>
+<span id="statCatalogTotal">0 Items</span>
+</span>
 </div>
 <div>
-<p class="text-on-surface-variant font-label-caps text-[10px] mb-1">New Customers</p>
-<h3 class="font-headline-md text-headline-md text-primary">28 Users</h3>
+<p class="text-on-surface-variant font-label-caps text-[10px] mb-1">Registered Customers</p>
+<h3 id="statTotalCustomers" class="font-headline-md text-headline-md text-primary">0 Users</h3>
 </div>
 </div>
 </div>
-<!-- Recent Products Table (Asymmetric Content Layout) -->
+
+<!-- Section Quick-Switch & Management Bar -->
+<div class="bg-surface-container-low rounded-xl border border-outline-variant/30 p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+<div class="flex flex-wrap items-center gap-2" id="sectionTabs">
+<button type="button" data-section="all" onclick="filterBySection('all')" class="section-tab px-4 py-2 rounded-[4px] font-label-caps text-[11px] uppercase tracking-wider bg-primary text-on-primary transition-all">
+All Sections (<span id="count-all">0</span>)
+</button>
+<button type="button" data-section="mens" onclick="filterBySection('mens')" class="section-tab px-4 py-2 rounded-[4px] font-label-caps text-[11px] uppercase tracking-wider bg-surface-container-lowest text-on-surface-variant border border-outline-variant/40 hover:text-primary transition-all">
+Men's Section (<span id="count-mens">0</span>)
+</button>
+<button type="button" data-section="womens" onclick="filterBySection('womens')" class="section-tab px-4 py-2 rounded-[4px] font-label-caps text-[11px] uppercase tracking-wider bg-surface-container-lowest text-on-surface-variant border border-outline-variant/40 hover:text-primary transition-all">
+Women's Section (<span id="count-womens">0</span>)
+</button>
+<button type="button" data-section="festive" onclick="filterBySection('festive')" class="section-tab px-4 py-2 rounded-[4px] font-label-caps text-[11px] uppercase tracking-wider bg-surface-container-lowest text-on-surface-variant border border-outline-variant/40 hover:text-primary transition-all">
+Festive Section (<span id="count-festive">0</span>)
+</button>
+<button type="button" data-section="home" onclick="filterBySection('home')" class="section-tab px-4 py-2 rounded-[4px] font-label-caps text-[11px] uppercase tracking-wider bg-surface-container-lowest text-on-surface-variant border border-outline-variant/40 hover:text-primary transition-all">
+Home / Bestsellers (<span id="count-home">0</span>)
+</button>
+</div>
+<div class="flex flex-wrap items-center gap-3 text-xs font-label-caps uppercase tracking-wider">
+<a href="{{ url_for('mens_section') }}" target="_blank" class="text-primary hover:text-secondary flex items-center gap-1 underline underline-offset-4">
+Open Men's Page <span class="material-symbols-outlined text-sm">open_in_new</span>
+</a>
+<a href="{{ url_for('womens_section') }}" target="_blank" class="text-primary hover:text-secondary flex items-center gap-1 underline underline-offset-4">
+Open Women's Page <span class="material-symbols-outlined text-sm">open_in_new</span>
+</a>
+<a href="{{ url_for('festive_section') }}" target="_blank" class="text-primary hover:text-secondary flex items-center gap-1 underline underline-offset-4">
+Open Festive Page <span class="material-symbols-outlined text-sm">open_in_new</span>
+</a>
+</div>
+</div>
+
+<!-- Products Table -->
 <div class="bg-surface-container-lowest rounded-xl border border-outline-variant/20 shadow-sm overflow-hidden">
-<div class="px-gutter py-6 flex justify-between items-center border-b border-outline-variant/10">
-<h3 class="font-headline-md text-headline-md text-primary">Recent Products</h3>
-<div class="flex items-center gap-2">
+<div class="px-gutter py-6 flex flex-col sm:flex-row justify-between sm:items-center gap-4 border-b border-outline-variant/10">
+<div>
+<h3 id="productsTableTitle" class="font-headline-md text-headline-md text-primary">Recent Products</h3>
+<p class="text-xs text-on-surface-variant mt-0.5">Add, edit, or remove chappals — changes appear immediately on the storefront.</p>
+</div>
+<div class="flex flex-wrap items-center gap-3">
 <span class="text-on-surface-variant text-sm font-label-caps">Filter By:</span>
-<select class="bg-surface border-outline-variant text-sm rounded px-3 py-1 focus:ring-primary focus:border-primary">
-<option>All Categories</option>
-<option>Men's Traditional</option>
-<option>Women's Kolhapuri</option>
-<option>Premium Leather</option>
+<select id="categoryFilterSelect" class="bg-surface border-outline-variant text-sm rounded px-3 py-1 focus:ring-primary focus:border-primary">
+<option value="All Categories">All Categories</option>
+<option value="Men's Traditional">Men's Traditional</option>
+<option value="Women's Kolhapuri">Women's Kolhapuri</option>
+<option value="Women's Elite">Women's Elite</option>
+<option value="Festive Gold">Festive Gold</option>
+<option value="Premium Leather">Premium Leather</option>
+<option value="Heritage Leather">Heritage Leather</option>
+<option value="Signature Series">Signature Series</option>
+<option value="Classic Series">Classic Series</option>
+<option value="Bridal Trousseau">Bridal Trousseau</option>
 </select>
 </div>
 </div>
@@ -301,138 +392,33 @@
 <thead class="bg-surface-container-low">
 <tr>
 <th class="px-gutter py-4 font-label-caps text-on-surface-variant text-[11px] tracking-widest">Product Details</th>
-<th class="px-gutter py-4 font-label-caps text-on-surface-variant text-[11px] tracking-widest">Category</th>
+<th class="px-gutter py-4 font-label-caps text-on-surface-variant text-[11px] tracking-widest">Section &amp; Category</th>
 <th class="px-gutter py-4 font-label-caps text-on-surface-variant text-[11px] tracking-widest">Price</th>
 <th class="px-gutter py-4 font-label-caps text-on-surface-variant text-[11px] tracking-widest">Stock Status</th>
 <th class="px-gutter py-4 font-label-caps text-on-surface-variant text-[11px] tracking-widest text-right">Actions</th>
 </tr>
 </thead>
-<tbody class="divide-y divide-outline-variant/10">
-<!-- Product Row 1 -->
-<tr class="hover:bg-surface-container-low/50 transition-colors">
-<td class="px-gutter py-5">
-<div class="flex items-center gap-4">
-<div class="w-12 h-12 bg-surface-container rounded-lg overflow-hidden flex-shrink-0">
-<img class="w-full h-full object-cover" data-alt="A close-up high-resolution shot of a classic brown leather Kolhapuri chappal with intricate hand-braided details on the strap. The lighting is soft and golden, highlighting the texture of the tanned leather against a clean, minimalist off-white background. Professional product photography in a luxury fashion style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA4jcczCya-eafHqoJV7FPI8pNJbYLR0X2u7qIIzsjTkiMxlu7RW9r9aGDeeyQKB6PUVP8ywS7ZsJtdYpm6Fz7MkCylc1SvuJsFdwjvOAc6V_9DlGAajE_PmAU5gUg6bauoGVMaU4mAGBfrzIdkxecYmwZG2feZqQ6VdViOpqtcZ0C9JXy_b3sr4E4ZRiLFXHUlFBx2EMic-bDsUen_xaRUUn7UGUgKeq0NWCTzbEZ8qkSg466WY_MuARDVf-Fv-jeIoQ_ONJPkhC0m"/>
-</div>
-<div>
-<p class="font-bold text-on-surface">Royal Maroon Kolhapuri</p>
-<p class="text-xs text-on-surface-variant">ID: PS-K0129</p>
-</div>
-</div>
-</td>
-<td class="px-gutter py-5">
-<span class="bg-tertiary-fixed/40 text-tertiary text-[10px] font-bold px-2 py-1 rounded uppercase tracking-wider">Men's Traditional</span>
-</td>
-<td class="px-gutter py-5 font-bold text-primary">₹ 2,499</td>
-<td class="px-gutter py-5">
-<div class="flex items-center gap-2">
-<div class="w-2 h-2 rounded-full bg-green-500"></div>
-<span class="text-sm font-medium">In Stock (42 units)</span>
-</div>
-</td>
-<td class="px-gutter py-5 text-right">
-<div class="flex justify-end gap-2">
-<button class="p-2 hover:bg-primary-fixed/30 rounded-full transition-colors text-on-surface-variant hover:text-primary">
-<span class="material-symbols-outlined text-lg">edit</span>
-</button>
-<button class="p-2 hover:bg-secondary-fixed/30 rounded-full transition-colors text-on-surface-variant hover:text-secondary">
-<span class="material-symbols-outlined text-lg">delete</span>
-</button>
-</div>
-</td>
-</tr>
-<!-- Product Row 2 -->
-<tr class="hover:bg-surface-container-low/50 transition-colors">
-<td class="px-gutter py-5">
-<div class="flex items-center gap-4">
-<div class="w-12 h-12 bg-surface-container rounded-lg overflow-hidden flex-shrink-0">
-<img class="w-full h-full object-cover" data-alt="Exquisite women's golden Kolhapuri slippers with delicate beadwork and metallic thread embroidery. High-end product visual on a soft grey textured stone surface with architectural shadows. The color palette is warm tans, golds, and whites, reflecting artisanal premium quality." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCoCZk-bwawQ2wf2gW7ZCppYE96Cw7smP_QioMySJkhpME71yBQ9-O6z1S_AwRR4Pabe9hT6kBv-UYc1FkBrfzq3c9nCPSxXumKPEHDUBRN-fSQIqqmSB_edO0P2LNcBdnULTH1y0Poz8XMnVDj4UG6RXH5Mi7aRyeSYkyAG2WlhjQhFzsmAu6jfaJG_D1TTXeqBt1vu6V-QdMV8ogU8P5UFmYEuFSNhCYWG5lrQnCH2LqeKSgWvt7SaXG9DLVOMno_fPd3NgrrCkrc"/>
-</div>
-<div>
-<p class="font-bold text-on-surface">Golden Zari Women's Special</p>
-<p class="text-xs text-on-surface-variant">ID: PS-K0130</p>
-</div>
-</div>
-</td>
-<td class="px-gutter py-5">
-<span class="bg-tertiary-fixed/40 text-tertiary text-[10px] font-bold px-2 py-1 rounded uppercase tracking-wider">Women's Elite</span>
-</td>
-<td class="px-gutter py-5 font-bold text-primary">₹ 3,850</td>
-<td class="px-gutter py-5">
-<div class="flex items-center gap-2">
-<div class="w-2 h-2 rounded-full bg-secondary"></div>
-<span class="text-sm font-medium text-secondary">Low Stock (5 units)</span>
-</div>
-</td>
-<td class="px-gutter py-5 text-right">
-<div class="flex justify-end gap-2">
-<button class="p-2 hover:bg-primary-fixed/30 rounded-full transition-colors text-on-surface-variant hover:text-primary">
-<span class="material-symbols-outlined text-lg">edit</span>
-</button>
-<button class="p-2 hover:bg-secondary-fixed/30 rounded-full transition-colors text-on-surface-variant hover:text-secondary">
-<span class="material-symbols-outlined text-lg">delete</span>
-</button>
-</div>
-</td>
-</tr>
-<!-- Product Row 3 -->
-<tr class="hover:bg-surface-container-low/50 transition-colors">
-<td class="px-gutter py-5">
-<div class="flex items-center gap-4">
-<div class="w-12 h-12 bg-surface-container rounded-lg overflow-hidden flex-shrink-0">
-<img class="w-full h-full object-cover" data-alt="A rugged, dark tan leather Kolhapuri sandal for men with double stitching and a chunky sole. The image is set against a background of raw leather hides in an artisanal studio. Dramatic, low-key lighting emphasizes the premium grain of the leather. Sophisticated Heritage aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCuTyvHI08iUt1BRDCjsWRW50tGd9WVIo5Cvpq0HxxxtP9UpYfMkcwkKDGFWSpR3nZLPHFOqZuTG54s8CfcT4i-KhPNvnB4n9gShz5yiNXLZrQEN9n-_FD8gxt2BAVmiA3KUDSCS5bo5YEX-R1mM921NkVebFKtCMFBk334Wq3-1HiHAFM5F2a9Upvps9t6L-BuYC3RUfcvm_UvQgiohowaprXEUJVronzsci-F5FEOdTz9Jp1WxQ7xMCS86wevVm6NVSNaoMUwcBYq"/>
-</div>
-<div>
-<p class="font-bold text-on-surface">Heritage Dark Tan Raw</p>
-<p class="text-xs text-on-surface-variant">ID: PS-K0131</p>
-</div>
-</div>
-</td>
-<td class="px-gutter py-5">
-<span class="bg-tertiary-fixed/40 text-tertiary text-[10px] font-bold px-2 py-1 rounded uppercase tracking-wider">Heritage Leather</span>
-</td>
-<td class="px-gutter py-5 font-bold text-primary">₹ 1,950</td>
-<td class="px-gutter py-5">
-<div class="flex items-center gap-2">
-<div class="w-2 h-2 rounded-full bg-green-500"></div>
-<span class="text-sm font-medium">In Stock (120 units)</span>
-</div>
-</td>
-<td class="px-gutter py-5 text-right">
-<div class="flex justify-end gap-2">
-<button class="p-2 hover:bg-primary-fixed/30 rounded-full transition-colors text-on-surface-variant hover:text-primary">
-<span class="material-symbols-outlined text-lg">edit</span>
-</button>
-<button class="p-2 hover:bg-secondary-fixed/30 rounded-full transition-colors text-on-surface-variant hover:text-secondary">
-<span class="material-symbols-outlined text-lg">delete</span>
-</button>
-</div>
-</td>
+<tbody id="productsTableBody" class="divide-y divide-outline-variant/10">
+<tr>
+<td colspan="5" class="px-gutter py-8 text-center text-on-surface-variant">Loading heritage footwear catalog...</td>
 </tr>
 </tbody>
 </table>
 </div>
-<div class="px-gutter py-4 bg-surface-container-low border-t border-outline-variant/10 flex justify-between items-center">
-<p class="text-xs text-on-surface-variant">Showing 1-10 of 124 products</p>
-<div class="flex gap-2">
-<button class="p-2 border border-outline-variant rounded hover:bg-white transition-colors"><span class="material-symbols-outlined text-sm">chevron_left</span></button>
-<button class="px-3 py-1 border border-primary bg-primary text-on-primary rounded text-sm">1</button>
-<button class="px-3 py-1 border border-outline-variant rounded hover:bg-white text-sm">2</button>
-<button class="px-3 py-1 border border-outline-variant rounded hover:bg-white text-sm">3</button>
-<button class="p-2 border border-outline-variant rounded hover:bg-white transition-colors"><span class="material-symbols-outlined text-sm">chevron_right</span></button>
+<div class="px-gutter py-4 bg-surface-container-low border-t border-outline-variant/10 flex flex-col sm:flex-row justify-between items-center gap-4">
+<p id="paginationSummary" class="text-xs text-on-surface-variant">Showing 0 products</p>
+<div id="paginationControls" class="flex gap-2"></div>
 </div>
 </div>
-</div>
-<!-- Dashboard Analytics Preview (Extra High Fidelity Section) -->
-<div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter mt-12">
+
+<!-- Dashboard Analytics Preview (visible on Dashboard) -->
+<div id="dashboardAnalyticsSection" class="grid grid-cols-1 lg:grid-cols-2 gap-gutter">
 <div class="bg-surface-container-low p-8 rounded-xl border border-outline-variant/30">
 <div class="flex justify-between items-center mb-8">
-<h4 class="font-headline-md text-headline-md text-primary">Sales Revenue Trend</h4>
-<span class="material-symbols-outlined text-on-surface-variant cursor-pointer">more_vert</span>
+<h4 class="font-headline-md text-headline-md text-primary">Catalog Distribution</h4>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer" onclick="switchView('reports')">more_vert</span>
 </div>
-<!-- Placeholder for Chart -->
-<div class="h-64 flex items-end justify-between gap-2 px-4 relative">
+<div id="analyticsChartBars" class="h-64 flex items-end justify-between gap-4 px-4 relative">
 <div class="absolute inset-0 flex flex-col justify-between pointer-events-none py-1">
 <div class="border-t border-outline-variant/20 w-full"></div>
 <div class="border-t border-outline-variant/20 w-full"></div>
@@ -440,83 +426,1206 @@
 <div class="border-t border-outline-variant/20 w-full"></div>
 </div>
 <div class="w-full bg-primary/20 rounded-t-lg transition-all hover:bg-primary/40 group cursor-pointer relative" style="height: 60%;">
-<div class="absolute -top-10 left-1/2 -translate-x-1/2 bg-inverse-surface text-white text-[10px] px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity">₹12k</div>
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-inverse-surface text-white text-[10px] px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity" id="barTipMens">0</div>
+</div>
+<div class="w-full bg-primary/20 rounded-t-lg transition-all hover:bg-primary/40 group cursor-pointer relative" style="height: 60%;">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-inverse-surface text-white text-[10px] px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity" id="barTipWomens">0</div>
 </div>
 <div class="w-full bg-primary/20 rounded-t-lg transition-all hover:bg-primary/40 group cursor-pointer relative" style="height: 45%;">
-<div class="absolute -top-10 left-1/2 -translate-x-1/2 bg-inverse-surface text-white text-[10px] px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity">₹9k</div>
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-inverse-surface text-white text-[10px] px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity" id="barTipFestive">0</div>
+</div>
+<div class="w-full bg-primary rounded-t-lg transition-all hover:bg-primary/80 group cursor-pointer relative" style="height: 30%;">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-inverse-surface text-white text-[10px] px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity" id="barTipHome">0</div>
 </div>
 <div class="w-full bg-primary/20 rounded-t-lg transition-all hover:bg-primary/40 group cursor-pointer relative" style="height: 85%;">
-<div class="absolute -top-10 left-1/2 -translate-x-1/2 bg-inverse-surface text-white text-[10px] px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity">₹17k</div>
-</div>
-<div class="w-full bg-primary rounded-t-lg transition-all hover:bg-primary/80 group cursor-pointer relative" style="height: 70%;">
-<div class="absolute -top-10 left-1/2 -translate-x-1/2 bg-inverse-surface text-white text-[10px] px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity">₹14k</div>
-</div>
-<div class="w-full bg-primary/20 rounded-t-lg transition-all hover:bg-primary/40 group cursor-pointer relative" style="height: 95%;">
-<div class="absolute -top-10 left-1/2 -translate-x-1/2 bg-inverse-surface text-white text-[10px] px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity">₹19k</div>
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-inverse-surface text-white text-[10px] px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity" id="barTipAll">0</div>
 </div>
 </div>
 <div class="flex justify-between mt-4 text-[10px] font-label-caps text-on-surface-variant uppercase tracking-widest px-2">
-<span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span>
+<span>Men's</span><span>Women's</span><span>Festive</span><span>Home</span><span>Total</span>
 </div>
 </div>
 <div class="bg-primary p-8 rounded-xl shadow-2xl relative overflow-hidden group">
-<!-- Subtle background decoration -->
 <div class="absolute -right-10 -bottom-10 opacity-10 rotate-12 transition-transform duration-700 group-hover:rotate-0">
 <span class="material-symbols-outlined text-[200px]" style="font-variation-settings: 'FILL' 1;">architecture</span>
 </div>
 <h4 class="font-headline-md text-headline-md text-on-primary mb-2">Artisan Focus</h4>
-<p class="text-on-primary-container font-body-md mb-8 opacity-80">You have 12 handcrafted orders requiring inspection today. Quality check is the heart of Heritage Kolhapuri.</p>
+<p id="artisanFocusDesc" class="text-on-primary-container font-body-md mb-8 opacity-80">Manage your handcrafted Kolhapuri sections effortlessly. Add chappals directly to Men's or Women's collections.</p>
 <div class="space-y-4 relative z-10">
-<div class="flex items-center gap-4 bg-white/10 p-4 rounded-lg backdrop-blur-sm border border-white/10 hover:bg-white/20 transition-all cursor-pointer">
+<div onclick="openProductModal(null, 'mens')" class="flex items-center gap-4 bg-white/10 p-4 rounded-lg backdrop-blur-sm border border-white/10 hover:bg-white/20 transition-all cursor-pointer">
 <div class="w-10 h-10 rounded-full bg-secondary flex items-center justify-center">
-<span class="material-symbols-outlined text-white text-lg">fact_check</span>
+<span class="material-symbols-outlined text-white text-lg">add_circle</span>
 </div>
 <div>
-<p class="text-on-primary font-bold text-sm">Men's Premium Oxblood (x4)</p>
-<p class="text-white/60 text-xs">Waiting for master stitch approval</p>
+<p class="text-on-primary font-bold text-sm">Add to Men's Collection</p>
+<p class="text-white/60 text-xs">Instantly publish new men's Kolhapuri chappals</p>
 </div>
 </div>
-<div class="flex items-center gap-4 bg-white/10 p-4 rounded-lg backdrop-blur-sm border border-white/10 hover:bg-white/20 transition-all cursor-pointer">
+<div onclick="openProductModal(null, 'womens')" class="flex items-center gap-4 bg-white/10 p-4 rounded-lg backdrop-blur-sm border border-white/10 hover:bg-white/20 transition-all cursor-pointer">
 <div class="w-10 h-10 rounded-full bg-tertiary flex items-center justify-center">
-<span class="material-symbols-outlined text-white text-lg">inventory</span>
+<span class="material-symbols-outlined text-white text-lg">add_circle</span>
 </div>
 <div>
-<p class="text-on-primary font-bold text-sm">Natural Tan Braided (x8)</p>
-<p class="text-white/60 text-xs">Sole attachment phase complete</p>
+<p class="text-on-primary font-bold text-sm">Add to Women's Collection</p>
+<p class="text-white/60 text-xs">Instantly publish new women's &amp; festive styles</p>
 </div>
 </div>
 </div>
-<button class="mt-8 w-full py-3 bg-white text-primary font-label-caps rounded-[4px] hover:bg-primary-fixed transition-colors">
-                        Enter Quality Review Room
-                    </button>
+<button type="button" onclick="switchView('orders')" class="mt-8 w-full py-3 bg-white text-primary font-label-caps rounded-[4px] hover:bg-primary-fixed transition-colors">
+Enter Quality Review Room
+</button>
+</div>
+</div>
+
+</div><!-- /view-dashboard-products -->
+
+<!-- ==================== VIEW: CATEGORIES ==================== -->
+<div id="view-categories" class="hidden space-y-8">
+<div class="bg-surface-container-low p-6 rounded-xl border border-outline-variant/30">
+<h3 class="font-headline-md text-headline-md text-primary mb-4">Add New Storefront Category</h3>
+<form id="categoryForm" class="grid grid-cols-1 md:grid-cols-4 gap-4 items-end">
+<div>
+<label class="block font-label-caps text-[11px] text-on-surface-variant mb-1 uppercase">Category Name</label>
+<input id="catNameInput" type="text" required placeholder="e.g. Royal Kapshi" class="w-full bg-surface-container-lowest border-outline-variant rounded px-3 py-2 text-sm focus:ring-primary focus:border-primary"/>
+</div>
+<div>
+<label class="block font-label-caps text-[11px] text-on-surface-variant mb-1 uppercase">Style Subtitle</label>
+<input id="catCountInput" type="text" value="8 Styles" placeholder="e.g. 10 Styles" class="w-full bg-surface-container-lowest border-outline-variant rounded px-3 py-2 text-sm focus:ring-primary focus:border-primary"/>
+</div>
+<div>
+<label class="block font-label-caps text-[11px] text-on-surface-variant mb-1 uppercase">Image URL or Upload</label>
+<input id="catImageUrlInput" type="url" placeholder="https://..." class="w-full bg-surface-container-lowest border-outline-variant rounded px-3 py-2 text-sm focus:ring-primary focus:border-primary mb-1"/>
+<input id="catImageFileInput" type="file" accept="image/*" class="w-full text-xs text-on-surface-variant"/>
+</div>
+<div>
+<button type="submit" class="w-full px-6 py-2.5 bg-secondary text-on-secondary font-label-caps rounded-[4px] hover:bg-secondary-container transition-all">
++ Add Category
+</button>
+</div>
+</form>
+</div>
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant/20 shadow-sm overflow-hidden">
+<div class="px-gutter py-5 border-b border-outline-variant/10 flex justify-between items-center">
+<h3 class="font-headline-md text-headline-md text-primary">Artisanal Categories</h3>
+<a href="{{ url_for('categories') }}" target="_blank" class="text-xs font-label-caps text-primary underline">View Categories Page</a>
+</div>
+<div id="categoriesListGrid" class="p-gutter grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+</div>
+</div>
+
+<!-- ==================== VIEW: CUSTOMERS ==================== -->
+<div id="view-customers" class="hidden space-y-6">
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant/20 shadow-sm overflow-hidden">
+<div class="px-gutter py-6 border-b border-outline-variant/10 flex justify-between items-center">
+<h3 class="font-headline-md text-headline-md text-primary">Registered Users &amp; Customers</h3>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead class="bg-surface-container-low">
+<tr>
+<th class="px-gutter py-4 font-label-caps text-on-surface-variant text-[11px] tracking-widest">Customer</th>
+<th class="px-gutter py-4 font-label-caps text-on-surface-variant text-[11px] tracking-widest">Mobile</th>
+<th class="px-gutter py-4 font-label-caps text-on-surface-variant text-[11px] tracking-widest">Address</th>
+<th class="px-gutter py-4 font-label-caps text-on-surface-variant text-[11px] tracking-widest">Role</th>
+</tr>
+</thead>
+<tbody id="customersTableBody" class="divide-y divide-outline-variant/10"></tbody>
+</table>
 </div>
 </div>
 </div>
+
+<!-- ==================== VIEW: ORDERS ==================== -->
+<div id="view-orders" class="hidden space-y-6">
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant/20 shadow-sm overflow-hidden">
+<div class="px-gutter py-6 border-b border-outline-variant/10 flex flex-wrap justify-between items-center gap-4">
+<h3 class="font-headline-md text-headline-md text-primary">Order &amp; Quality Inspection Queue</h3>
+<select id="orderStatusFilter" onchange="loadOrders()" class="bg-surface border-outline-variant text-sm rounded px-3 py-1 focus:ring-primary focus:border-primary">
+<option value="All">All Orders</option>
+<option value="Pending">Pending</option>
+<option value="In Crafting">In Crafting</option>
+<option value="Quality Check">Quality Check</option>
+<option value="Shipped">Shipped</option>
+<option value="Delivered">Delivered</option>
+<option value="Cancelled">Cancelled</option>
+</select>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead class="bg-surface-container-low">
+<tr>
+<th class="px-gutter py-4 font-label-caps text-on-surface-variant text-[11px] tracking-widest">Order ID</th>
+<th class="px-gutter py-4 font-label-caps text-on-surface-variant text-[11px] tracking-widest">Customer</th>
+<th class="px-gutter py-4 font-label-caps text-on-surface-variant text-[11px] tracking-widest">Items</th>
+<th class="px-gutter py-4 font-label-caps text-on-surface-variant text-[11px] tracking-widest">Total</th>
+<th class="px-gutter py-4 font-label-caps text-on-surface-variant text-[11px] tracking-widest">Status</th>
+</tr>
+</thead>
+<tbody id="ordersTableBody" class="divide-y divide-outline-variant/10"></tbody>
+</table>
+</div>
+</div>
+</div>
+
+<!-- ==================== VIEW: REVIEWS ==================== -->
+<div id="view-reviews" class="hidden space-y-6">
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant/20 shadow-sm overflow-hidden">
+<div class="px-gutter py-6 border-b border-outline-variant/10">
+<h3 class="font-headline-md text-headline-md text-primary">Customer Reviews</h3>
+</div>
+<div id="reviewsListContainer" class="divide-y divide-outline-variant/10"></div>
+</div>
+</div>
+
+<!-- ==================== VIEW: COUPONS ==================== -->
+<div id="view-coupons" class="hidden space-y-8">
+<div class="bg-surface-container-low p-6 rounded-xl border border-outline-variant/30">
+<h3 class="font-headline-md text-headline-md text-primary mb-4">Create Heritage Coupon</h3>
+<form id="couponForm" class="grid grid-cols-1 md:grid-cols-4 gap-4 items-end">
+<div>
+<label class="block font-label-caps text-[11px] text-on-surface-variant mb-1 uppercase">Coupon Code</label>
+<input id="couponCodeInput" type="text" required placeholder="e.g. DIWALI20" class="w-full bg-surface-container-lowest border-outline-variant rounded px-3 py-2 text-sm uppercase focus:ring-primary focus:border-primary"/>
+</div>
+<div>
+<label class="block font-label-caps text-[11px] text-on-surface-variant mb-1 uppercase">Discount %</label>
+<input id="couponDiscountInput" type="number" min="1" max="90" required value="15" class="w-full bg-surface-container-lowest border-outline-variant rounded px-3 py-2 text-sm focus:ring-primary focus:border-primary"/>
+</div>
+<div>
+<label class="block font-label-caps text-[11px] text-on-surface-variant mb-1 uppercase">Description</label>
+<input id="couponDescInput" type="text" placeholder="Festive special discount" class="w-full bg-surface-container-lowest border-outline-variant rounded px-3 py-2 text-sm focus:ring-primary focus:border-primary"/>
+</div>
+<div>
+<button type="submit" class="w-full px-6 py-2.5 bg-secondary text-on-secondary font-label-caps rounded-[4px] hover:bg-secondary-container transition-all">
++ Create Coupon
+</button>
+</div>
+</form>
+</div>
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant/20 shadow-sm overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead class="bg-surface-container-low">
+<tr>
+<th class="px-gutter py-4 font-label-caps text-on-surface-variant text-[11px] tracking-widest">Code</th>
+<th class="px-gutter py-4 font-label-caps text-on-surface-variant text-[11px] tracking-widest">Discount</th>
+<th class="px-gutter py-4 font-label-caps text-on-surface-variant text-[11px] tracking-widest">Description</th>
+<th class="px-gutter py-4 font-label-caps text-on-surface-variant text-[11px] tracking-widest">Status</th>
+<th class="px-gutter py-4 font-label-caps text-on-surface-variant text-[11px] tracking-widest text-right">Actions</th>
+</tr>
+</thead>
+<tbody id="couponsTableBody" class="divide-y divide-outline-variant/10"></tbody>
+</table>
+</div>
+</div>
+</div>
+
+<!-- ==================== VIEW: REPORTS ==================== -->
+<div id="view-reports" class="hidden space-y-6">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter" id="reportsCards"></div>
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant/20 shadow-sm p-6">
+<div class="flex justify-between items-center mb-4">
+<h3 class="font-headline-md text-headline-md text-primary">Low Stock &amp; Section Summary</h3>
+<a href="{{ url_for('admin_export_report') }}" class="px-5 py-2 bg-primary text-on-primary font-label-caps text-xs rounded-[4px]">Download CSV Report</a>
+</div>
+<div id="lowStockList" class="space-y-3"></div>
+</div>
+</div>
+
+<!-- ==================== VIEW: SETTINGS ==================== -->
+<div id="view-settings" class="hidden">
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant/20 shadow-sm p-8 max-w-2xl">
+<h3 class="font-headline-md text-headline-md text-primary mb-6">Workshop &amp; Storefront Settings</h3>
+<form id="settingsForm" class="space-y-5">
+<div>
+<label class="block font-label-caps text-[11px] text-on-surface-variant mb-1 uppercase">Store Name</label>
+<input id="settingStoreName" type="text" class="w-full bg-surface border-outline-variant rounded px-4 py-2.5 focus:ring-primary focus:border-primary"/>
+</div>
+<div>
+<label class="block font-label-caps text-[11px] text-on-surface-variant mb-1 uppercase">Heritage Tagline</label>
+<input id="settingTagline" type="text" class="w-full bg-surface border-outline-variant rounded px-4 py-2.5 focus:ring-primary focus:border-primary"/>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div>
+<label class="block font-label-caps text-[11px] text-on-surface-variant mb-1 uppercase">Free Shipping Threshold (₹)</label>
+<input id="settingShipping" type="number" class="w-full bg-surface border-outline-variant rounded px-4 py-2.5 focus:ring-primary focus:border-primary"/>
+</div>
+<div>
+<label class="block font-label-caps text-[11px] text-on-surface-variant mb-1 uppercase">Support Email</label>
+<input id="settingEmail" type="email" class="w-full bg-surface border-outline-variant rounded px-4 py-2.5 focus:ring-primary focus:border-primary"/>
+</div>
+</div>
+<div>
+<label class="block font-label-caps text-[11px] text-on-surface-variant mb-1 uppercase">Workshop Address</label>
+<textarea id="settingAddress" rows="2" class="w-full bg-surface border-outline-variant rounded px-4 py-2.5 focus:ring-primary focus:border-primary"></textarea>
+</div>
+<button type="submit" class="px-8 py-3 bg-primary text-on-primary font-label-caps rounded-[4px] hover:bg-primary-container transition-all">
+Save Store Settings
+</button>
+</form>
+</div>
+</div>
+
+</div><!-- /Content Canvas -->
 </main>
-<!-- Micro-interactions Script -->
+
+<!-- ==================== ADD / EDIT PRODUCT MODAL ==================== -->
+<div id="productModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4 overflow-y-auto">
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant/40 shadow-2xl w-full max-w-2xl overflow-hidden my-8">
+<div class="px-6 py-5 bg-surface-container-low border-b border-outline-variant/20 flex items-center justify-between">
+<div>
+<h3 id="modalTitle" class="font-headline-md text-headline-md text-primary">Add New Kolhapuri Chappal</h3>
+<p class="text-xs text-on-surface-variant">Choose the section(s) where this chappal will appear for shoppers.</p>
+</div>
+<button type="button" onclick="closeProductModal()" class="p-2 text-on-surface-variant hover:text-primary rounded-full hover:bg-surface-container-high">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+
+<form id="productForm" class="p-6 space-y-5 max-h-[80vh] overflow-y-auto">
+<input type="hidden" id="editingProductId" value=""/>
+
+<!-- Section Selector (Men's / Women's / Festive / Home) -->
+<div>
+<label class="block font-label-caps text-[11px] text-on-surface-variant mb-2 uppercase tracking-wider">Display In Website Sections *</label>
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+<label class="flex items-center gap-2 p-3 rounded-lg border border-outline-variant/50 bg-surface-container-low cursor-pointer hover:border-primary transition-colors">
+<input type="checkbox" name="modalSections" value="mens" class="rounded text-primary focus:ring-primary"/>
+<span class="text-sm font-bold text-primary">Men's Section</span>
+</label>
+<label class="flex items-center gap-2 p-3 rounded-lg border border-outline-variant/50 bg-surface-container-low cursor-pointer hover:border-primary transition-colors">
+<input type="checkbox" name="modalSections" value="womens" class="rounded text-primary focus:ring-primary"/>
+<span class="text-sm font-bold text-primary">Women's Section</span>
+</label>
+<label class="flex items-center gap-2 p-3 rounded-lg border border-outline-variant/50 bg-surface-container-low cursor-pointer hover:border-primary transition-colors">
+<input type="checkbox" name="modalSections" value="festive" class="rounded text-primary focus:ring-primary"/>
+<span class="text-sm font-bold text-primary">Festive</span>
+</label>
+<label class="flex items-center gap-2 p-3 rounded-lg border border-outline-variant/50 bg-surface-container-low cursor-pointer hover:border-primary transition-colors">
+<input type="checkbox" name="modalSections" value="home" class="rounded text-primary focus:ring-primary"/>
+<span class="text-sm font-bold text-primary">Home Bestsellers</span>
+</label>
+</div>
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div>
+<label class="block font-label-caps text-[11px] text-on-surface-variant mb-1 uppercase">Chappal Name *</label>
+<input id="prodName" type="text" required placeholder="e.g. Royal Peshwai Tan Kolhapuri" class="w-full bg-surface border-outline-variant rounded px-3 py-2 text-sm focus:ring-primary focus:border-primary"/>
+</div>
+<div>
+<label class="block font-label-caps text-[11px] text-on-surface-variant mb-1 uppercase">Category</label>
+<select id="prodCategory" class="w-full bg-surface border-outline-variant rounded px-3 py-2 text-sm focus:ring-primary focus:border-primary">
+<option value="Men's Traditional">Men's Traditional</option>
+<option value="Women's Kolhapuri">Women's Kolhapuri</option>
+<option value="Women's Elite">Women's Elite</option>
+<option value="Festive Gold">Festive Gold</option>
+<option value="Heritage Leather">Heritage Leather</option>
+<option value="Premium Leather">Premium Leather</option>
+<option value="Bridal Trousseau">Bridal Trousseau</option>
+<option value="Classic Series">Classic Series</option>
+<option value="Signature Series">Signature Series</option>
+</select>
+</div>
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+<div>
+<label class="block font-label-caps text-[11px] text-on-surface-variant mb-1 uppercase">Price (₹) *</label>
+<input id="prodPrice" type="number" min="1" required placeholder="2499" class="w-full bg-surface border-outline-variant rounded px-3 py-2 text-sm focus:ring-primary focus:border-primary"/>
+</div>
+<div>
+<label class="block font-label-caps text-[11px] text-on-surface-variant mb-1 uppercase">Stock Quantity</label>
+<input id="prodStock" type="number" min="0" value="25" class="w-full bg-surface border-outline-variant rounded px-3 py-2 text-sm focus:ring-primary focus:border-primary"/>
+</div>
+<div>
+<label class="block font-label-caps text-[11px] text-on-surface-variant mb-1 uppercase">Badge / Tag</label>
+<select id="prodTag" class="w-full bg-surface border-outline-variant rounded px-3 py-2 text-sm focus:ring-primary focus:border-primary">
+<option value="">None</option>
+<option value="Hand-Stitched">Hand-Stitched</option>
+<option value="Bestseller">Bestseller</option>
+<option value="Heritage Classic">Heritage Classic</option>
+<option value="New Arrival">New Arrival</option>
+<option value="Trending">Trending</option>
+<option value="Limited Edition">Limited Edition</option>
+<option value="Hot">Hot</option>
+</select>
+</div>
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div>
+<label class="block font-label-caps text-[11px] text-on-surface-variant mb-1 uppercase">Style</label>
+<select id="prodStyle" class="w-full bg-surface border-outline-variant rounded px-3 py-2 text-sm focus:ring-primary focus:border-primary">
+<option value="Classic">Classic</option>
+<option value="T-Strap">T-Strap</option>
+<option value="Pointed (Kurundwadi)">Pointed (Kurundwadi)</option>
+<option value="Heeled">Heeled</option>
+<option value="Cushioned">Cushioned</option>
+<option value="Festive">Festive</option>
+<option value="Zardosi">Zardosi</option>
+<option value="Velvet">Velvet</option>
+<option value="Brocade">Brocade</option>
+</select>
+</div>
+<div>
+<label class="block font-label-caps text-[11px] text-on-surface-variant mb-1 uppercase">Color</label>
+<select id="prodColor" class="w-full bg-surface border-outline-variant rounded px-3 py-2 text-sm focus:ring-primary focus:border-primary">
+<option value="Tan">Tan</option>
+<option value="Dark Brown">Dark Brown</option>
+<option value="Brown">Brown</option>
+<option value="Mahogany">Mahogany</option>
+<option value="Black">Black</option>
+<option value="Gold">Gold</option>
+<option value="Silver">Silver</option>
+<option value="Maroon">Maroon</option>
+<option value="Emerald">Emerald</option>
+</select>
+</div>
+</div>
+
+<div>
+<label class="block font-label-caps text-[11px] text-on-surface-variant mb-1 uppercase">Available Sizes</label>
+<div class="flex flex-wrap gap-2" id="modalSizesContainer">
+{% for sz in ['7', '8', '9', '10', '12', '36', '37', '38', '39', '40', '41'] %}
+<label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-outline-variant/50 bg-surface-container-low text-xs cursor-pointer">
+<input type="checkbox" name="modalSizes" value="{{ sz }}" class="rounded text-primary focus:ring-primary"/>
+<span>{{ 'UK ' + sz if sz|int < 20 else 'EU ' + sz }}</span>
+</label>
+{% endfor %}
+</div>
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
+<div class="md:col-span-2 space-y-2">
+<div>
+<label class="block font-label-caps text-[11px] text-on-surface-variant mb-1 uppercase">Chappal Image URL</label>
+<input id="prodImageUrl" type="text" placeholder="https://... or upload an image file below" class="w-full bg-surface border-outline-variant rounded px-3 py-2 text-sm focus:ring-primary focus:border-primary"/>
+</div>
+<div>
+<label class="block font-label-caps text-[11px] text-on-surface-variant mb-1 uppercase">Or Upload Chappal Photo</label>
+<input id="prodImageFile" type="file" accept="image/*" class="w-full text-xs text-on-surface-variant"/>
+</div>
+</div>
+<div class="flex flex-col items-center justify-center">
+<div class="w-24 h-28 rounded-lg bg-surface-container border border-outline-variant/40 overflow-hidden flex items-center justify-center">
+<img id="prodImagePreview" src="" alt="Preview" class="w-full h-full object-cover hidden"/>
+<span id="prodImagePlaceholder" class="material-symbols-outlined text-3xl text-outline">image</span>
+</div>
+<span class="text-[10px] text-on-surface-variant mt-1">Card Preview</span>
+</div>
+</div>
+
+<div>
+<label class="block font-label-caps text-[11px] text-on-surface-variant mb-1 uppercase">Description / Craft Note</label>
+<textarea id="prodDescription" rows="2" placeholder="e.g. Handcrafted vegetable-tanned leather with double-stitched sole" class="w-full bg-surface border-outline-variant rounded px-3 py-2 text-sm focus:ring-primary focus:border-primary"></textarea>
+</div>
+
+<div class="flex justify-end gap-3 pt-4 border-t border-outline-variant/20">
+<button type="button" onclick="closeProductModal()" class="px-5 py-2.5 border border-outline-variant text-on-surface-variant font-label-caps text-xs rounded-[4px] hover:bg-surface-container-low">Cancel</button>
+<button id="saveProductBtn" type="submit" class="px-6 py-2.5 bg-secondary text-on-secondary font-label-caps text-xs rounded-[4px] hover:bg-secondary-container transition-all">Save Chappal</button>
+</div>
+</form>
+</div>
+</div>
+
+<!-- Toast Banner -->
+<div id="adminToast" class="hidden fixed bottom-6 right-6 z-50 px-5 py-3 rounded-lg shadow-xl font-body-md text-sm flex items-center gap-3 transition-all"></div>
+
+<!-- Admin Console Script -->
 <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            // Sidebar Submenu Toggle
-            const productsBtn = document.querySelector('.group button');
-            const productsSubmenu = document.querySelector('.group div');
-            let isOpen = true;
+let allProducts = [];
+let filteredProducts = [];
+let currentView = 'dashboard';
+let currentSectionFilter = 'all';
+let currentPage = 1;
+const PAGE_SIZE = 10;
 
-            productsBtn.addEventListener('click', () => {
-                isOpen = !isOpen;
-                productsSubmenu.style.display = isOpen ? 'block' : 'none';
-                productsBtn.querySelector('span:last-child').innerText = isOpen ? 'expand_more' : 'chevron_right';
-            });
+document.addEventListener('DOMContentLoaded', () => {
+    // Live Date & Time
+    const updateClock = () => {
+        const now = new Date();
+        const dateStr = now.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+        const timeStr = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+        document.getElementById('liveDateTime').textContent = `${dateStr} | ${timeStr}`;
+    };
+    updateClock();
+    setInterval(updateClock, 30000);
 
-            // Smooth scale interactions for bento cards
-            const cards = document.querySelectorAll('.bento-card');
-            cards.forEach(card => {
-                card.addEventListener('mousedown', () => {
-                    card.style.transform = 'scale(0.98)';
-                });
-                card.addEventListener('mouseup', () => {
-                    card.style.transform = 'translateY(-4px)';
-                });
-            });
+    // Sidebar Products Submenu Toggle
+    const productsBtn = document.getElementById('productsToggleBtn');
+    const productsSubmenu = document.getElementById('productsSubmenu');
+    const productsChevron = document.getElementById('productsChevron');
+    let isOpen = true;
+    productsBtn.addEventListener('click', () => {
+        isOpen = !isOpen;
+        productsSubmenu.style.display = isOpen ? 'block' : 'none';
+        productsChevron.innerText = isOpen ? 'expand_more' : 'chevron_right';
+    });
+
+    // Filters & Search
+    document.getElementById('categoryFilterSelect').addEventListener('change', () => {
+        currentPage = 1;
+        applyTableFilters();
+    });
+    document.getElementById('globalSearchInput').addEventListener('input', () => {
+        currentPage = 1;
+        if (currentView === 'dashboard' || currentView === 'products') {
+            applyTableFilters();
+        } else if (currentView === 'customers') {
+            loadCustomers();
+        }
+    });
+
+    // Image live preview
+    document.getElementById('prodImageUrl').addEventListener('input', (e) => {
+        setPreviewImage(e.target.value.trim());
+    });
+    document.getElementById('prodImageFile').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = (ev) => setPreviewImage(ev.target.result);
+            reader.readAsDataURL(file);
+        }
+    });
+
+    // Forms
+    document.getElementById('productForm').addEventListener('submit', handleProductSubmit);
+    document.getElementById('categoryForm').addEventListener('submit', handleCategorySubmit);
+    document.getElementById('couponForm').addEventListener('submit', handleCouponSubmit);
+    document.getElementById('settingsForm').addEventListener('submit', handleSettingsSubmit);
+
+    // Initial load
+    refreshDashboardData();
+});
+
+function setPreviewImage(src) {
+    const img = document.getElementById('prodImagePreview');
+    const ph = document.getElementById('prodImagePlaceholder');
+    if (src) {
+        img.src = src;
+        img.classList.remove('hidden');
+        ph.classList.add('hidden');
+    } else {
+        img.src = '';
+        img.classList.add('hidden');
+        ph.classList.remove('hidden');
+    }
+}
+
+function showToast(message, isError = false) {
+    const toast = document.getElementById('adminToast');
+    toast.className = `fixed bottom-6 right-6 z-50 px-5 py-3 rounded-lg shadow-xl font-body-md text-sm flex items-center gap-3 ${
+        isError ? 'bg-secondary text-on-secondary' : 'bg-primary text-on-primary'
+    }`;
+    toast.innerHTML = `<span class="material-symbols-outlined text-lg">${isError ? 'error' : 'check_circle'}</span><span>${escapeHtml(message)}</span>`;
+    toast.classList.remove('hidden');
+    setTimeout(() => toast.classList.add('hidden'), 3500);
+}
+
+function escapeHtml(str) {
+    return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+}
+
+function togglePopover(id) {
+    const target = document.getElementById(id);
+    const otherId = id === 'notificationsPopover' ? 'helpPopover' : 'notificationsPopover';
+    document.getElementById(otherId).classList.add('hidden');
+    target.classList.toggle('hidden');
+}
+
+async function refreshDashboardData() {
+    await Promise.all([loadOverviewStats(), loadProducts()]);
+}
+
+async function loadOverviewStats() {
+    try {
+        const res = await fetch('/admin/api/overview');
+        const data = await res.json();
+        if (!data.success) return;
+        const s = data.stats;
+        document.getElementById('statTotalSales').textContent = '₹ ' + Number(s.total_sales || 0).toLocaleString('en-IN');
+        document.getElementById('statTotalOrders').textContent = `${s.total_orders} Orders`;
+        document.getElementById('statPendingOrders').textContent = `${s.pending_orders} Pending`;
+        document.getElementById('statTotalCustomers').textContent = `${s.total_customers} Users`;
+        document.getElementById('statCatalogTotal').textContent = `${s.total_products} Items`;
+
+        document.getElementById('count-all').textContent = s.total_products;
+        document.getElementById('count-mens').textContent = s.mens_count;
+        document.getElementById('count-womens').textContent = s.womens_count;
+        document.getElementById('count-festive').textContent = s.festive_count;
+        document.getElementById('count-home').textContent = s.home_count;
+
+        // Update analytics bars
+        const maxVal = Math.max(s.total_products, 1);
+        const bars = document.querySelectorAll('#analyticsChartBars > div:not(:first-child)');
+        const vals = [s.mens_count, s.womens_count, s.festive_count, s.home_count, s.total_products];
+        const tips = ['barTipMens', 'barTipWomens', 'barTipFestive', 'barTipHome', 'barTipAll'];
+        bars.forEach((bar, idx) => {
+            const pct = Math.max(15, Math.round((vals[idx] / maxVal) * 95));
+            bar.style.height = pct + '%';
+            document.getElementById(tips[idx]).textContent = `${vals[idx]} items`;
         });
-    </script>
+    } catch (err) {
+        console.error(err);
+    }
+}
+
+async function loadProducts() {
+    try {
+        const res = await fetch('/admin/api/products');
+        const data = await res.json();
+        if (!data.success) return;
+        allProducts = data.products || [];
+        updateNotificationsPopover();
+        applyTableFilters();
+    } catch (err) {
+        console.error(err);
+    }
+}
+
+function updateNotificationsPopover() {
+    const lowStock = allProducts.filter(p => Number(p.stock ?? 25) <= 10);
+    const body = document.getElementById('notificationsBody');
+    const dot = document.getElementById('notifDot');
+    if (lowStock.length === 0) {
+        dot.classList.add('hidden');
+        body.innerHTML = '<p class="text-xs">All Kolhapuri styles are well stocked.</p>';
+        return;
+    }
+    dot.classList.remove('hidden');
+    body.innerHTML = lowStock.slice(0, 5).map(p => `
+        <div class="flex items-center justify-between p-2 rounded bg-surface-container-low">
+            <span class="font-medium text-on-surface truncate mr-2">${escapeHtml(p.name)}</span>
+            <span class="text-xs font-bold text-secondary shrink-0">${p.stock} left</span>
+        </div>
+    `).join('');
+}
+
+function switchView(view, sectionOverride = null) {
+    currentView = view;
+    const allViews = [
+        'view-dashboard-products', 'view-categories', 'view-customers',
+        'view-orders', 'view-reviews', 'view-coupons', 'view-reports', 'view-settings'
+    ];
+    allViews.forEach(id => document.getElementById(id).classList.add('hidden'));
+
+    document.querySelectorAll('.nav-link').forEach(link => {
+        link.classList.remove('nav-active');
+        if (link.dataset.nav === view) {
+            link.classList.add('nav-active');
+        }
+    });
+
+    const titleMap = {
+        dashboard: 'Welcome, Artisan Administrator',
+        products: 'Chappal Section Manager',
+        categories: 'Category Collections',
+        customers: 'Customer Directory',
+        orders: 'Orders & Quality Review',
+        reviews: 'Customer Reviews',
+        coupons: 'Heritage Coupons',
+        reports: 'Workshop Analytics & Reports',
+        settings: 'Storefront Settings'
+    };
+    document.getElementById('pageTitle').textContent = titleMap[view] || 'Heritage Console';
+
+    if (view === 'dashboard' || view === 'products') {
+        document.getElementById('view-dashboard-products').classList.remove('hidden');
+        const showBento = (view === 'dashboard');
+        document.getElementById('dashboardStatsSection').classList.toggle('hidden', !showBento);
+        document.getElementById('dashboardAnalyticsSection').classList.toggle('hidden', !showBento);
+        if (sectionOverride !== null) {
+            filterBySection(sectionOverride);
+        } else {
+            applyTableFilters();
+        }
+    } else if (view === 'categories') {
+        document.getElementById('view-categories').classList.remove('hidden');
+        loadCategories();
+    } else if (view === 'customers') {
+        document.getElementById('view-customers').classList.remove('hidden');
+        loadCustomers();
+    } else if (view === 'orders') {
+        document.getElementById('view-orders').classList.remove('hidden');
+        loadOrders();
+    } else if (view === 'reviews') {
+        document.getElementById('view-reviews').classList.remove('hidden');
+        loadReviews();
+    } else if (view === 'coupons') {
+        document.getElementById('view-coupons').classList.remove('hidden');
+        loadCoupons();
+    } else if (view === 'reports') {
+        document.getElementById('view-reports').classList.remove('hidden');
+        renderReportsView();
+    } else if (view === 'settings') {
+        document.getElementById('view-settings').classList.remove('hidden');
+        loadSettings();
+    }
+}
+
+function filterBySection(section) {
+    currentSectionFilter = section;
+    currentPage = 1;
+    document.querySelectorAll('.section-tab').forEach(btn => {
+        const active = btn.dataset.section === section;
+        btn.className = active
+            ? 'section-tab px-4 py-2 rounded-[4px] font-label-caps text-[11px] uppercase tracking-wider bg-primary text-on-primary transition-all'
+            : 'section-tab px-4 py-2 rounded-[4px] font-label-caps text-[11px] uppercase tracking-wider bg-surface-container-lowest text-on-surface-variant border border-outline-variant/40 hover:text-primary transition-all';
+    });
+    const labels = {
+        all: 'All Products',
+        mens: "Men's Section Chappals",
+        womens: "Women's Section Chappals",
+        festive: 'Festive Collection Chappals',
+        home: 'Home & Bestsellers'
+    };
+    document.getElementById('productsTableTitle').textContent = labels[section] || 'Products';
+    applyTableFilters();
+}
+
+function applyTableFilters() {
+    const categoryVal = document.getElementById('categoryFilterSelect').value;
+    const searchVal = document.getElementById('globalSearchInput').value.trim().toLowerCase();
+
+    filteredProducts = allProducts.filter(p => {
+        const secs = p.sections || [];
+        if (currentSectionFilter !== 'all' && !secs.includes(currentSectionFilter)) return false;
+        if (categoryVal !== 'All Categories' && p.category !== categoryVal) return false;
+        if (searchVal) {
+            const hay = `${p.name} ${p.product_id} ${p.category} ${p.description || ''} ${p.color || ''} ${p.style || ''}`.toLowerCase();
+            if (!hay.includes(searchVal)) return false;
+        }
+        return true;
+    });
+
+    renderProductsTable();
+}
+
+function renderProductsTable() {
+    const tbody = document.getElementById('productsTableBody');
+    const total = filteredProducts.length;
+    const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+    if (currentPage > totalPages) currentPage = totalPages;
+
+    const start = (currentPage - 1) * PAGE_SIZE;
+    const slice = filteredProducts.slice(start, start + PAGE_SIZE);
+
+    if (slice.length === 0) {
+        tbody.innerHTML = `
+            <tr>
+                <td colspan="5" class="px-gutter py-10 text-center text-on-surface-variant">
+                    No chappals match this filter. Click <strong>Add New Product</strong> to add one.
+                </td>
+            </tr>`;
+    } else {
+        tbody.innerHTML = slice.map(p => {
+            const stock = Number(p.stock ?? 25);
+            const dotClass = stock === 0 ? 'bg-error' : (stock <= 10 ? 'bg-secondary' : 'bg-green-500');
+            const stockTextClass = stock <= 10 ? 'text-secondary' : 'text-on-surface';
+            const stockLabel = stock === 0 ? 'Out of Stock' : (stock <= 10 ? `Low Stock (${stock} units)` : `In Stock (${stock} units)`);
+            const sectionBadges = (p.sections || []).map(sec => {
+                const map = { mens: "Men's", womens: "Women's", festive: 'Festive', home: 'Home' };
+                return `<span class="bg-primary-fixed/40 text-primary text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wider">${map[sec] || sec}</span>`;
+            }).join(' ');
+            const pid = escapeHtml(p.product_id || p.id);
+
+            return `
+            <tr class="hover:bg-surface-container-low/50 transition-colors">
+                <td class="px-gutter py-5">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-surface-container rounded-lg overflow-hidden flex-shrink-0">
+                            <img class="w-full h-full object-cover" src="${escapeHtml(p.image_url)}" alt="${escapeHtml(p.name)}"/>
+                        </div>
+                        <div>
+                            <p class="font-bold text-on-surface">${escapeHtml(p.name)}</p>
+                            <p class="text-xs text-on-surface-variant">ID: ${pid}${p.color ? ' • ' + escapeHtml(p.color) : ''}</p>
+                        </div>
+                    </div>
+                </td>
+                <td class="px-gutter py-5">
+                    <div class="flex flex-wrap gap-1 mb-1">${sectionBadges}</div>
+                    <span class="bg-tertiary-fixed/40 text-tertiary text-[10px] font-bold px-2 py-1 rounded uppercase tracking-wider">${escapeHtml(p.category || 'Heritage')}</span>
+                </td>
+                <td class="px-gutter py-5 font-bold text-primary">₹ ${Number(p.price || 0).toLocaleString('en-IN')}</td>
+                <td class="px-gutter py-5">
+                    <div class="flex items-center gap-2">
+                        <div class="w-2 h-2 rounded-full ${dotClass}"></div>
+                        <span class="text-sm font-medium ${stockTextClass}">${stockLabel}</span>
+                    </div>
+                </td>
+                <td class="px-gutter py-5 text-right">
+                    <div class="flex justify-end gap-2">
+                        <button type="button" onclick="openProductModal('${pid}')" title="Edit Chappal" class="p-2 hover:bg-primary-fixed/30 rounded-full transition-colors text-on-surface-variant hover:text-primary">
+                            <span class="material-symbols-outlined text-lg">edit</span>
+                        </button>
+                        <button type="button" onclick="deleteProduct('${pid}', '${escapeHtml(p.name)}')" title="Delete Chappal" class="p-2 hover:bg-secondary-fixed/30 rounded-full transition-colors text-on-surface-variant hover:text-secondary">
+                            <span class="material-symbols-outlined text-lg">delete</span>
+                        </button>
+                    </div>
+                </td>
+            </tr>`;
+        }).join('');
+    }
+
+    const from = total === 0 ? 0 : start + 1;
+    const to = Math.min(start + PAGE_SIZE, total);
+    document.getElementById('paginationSummary').textContent = `Showing ${from}-${to} of ${total} products`;
+
+    const controls = document.getElementById('paginationControls');
+    let btns = `<button type="button" onclick="goPage(${currentPage - 1})" class="p-2 border border-outline-variant rounded hover:bg-white transition-colors" ${currentPage <= 1 ? 'disabled' : ''}><span class="material-symbols-outlined text-sm">chevron_left</span></button>`;
+    for (let i = 1; i <= totalPages; i++) {
+        btns += i === currentPage
+            ? `<button type="button" class="px-3 py-1 border border-primary bg-primary text-on-primary rounded text-sm">${i}</button>`
+            : `<button type="button" onclick="goPage(${i})" class="px-3 py-1 border border-outline-variant rounded hover:bg-white text-sm">${i}</button>`;
+    }
+    btns += `<button type="button" onclick="goPage(${currentPage + 1})" class="p-2 border border-outline-variant rounded hover:bg-white transition-colors" ${currentPage >= totalPages ? 'disabled' : ''}><span class="material-symbols-outlined text-sm">chevron_right</span></button>`;
+    controls.innerHTML = btns;
+}
+
+function goPage(page) {
+    const totalPages = Math.max(1, Math.ceil(filteredProducts.length / PAGE_SIZE));
+    if (page < 1 || page > totalPages) return;
+    currentPage = page;
+    renderProductsTable();
+}
+
+function openProductModal(productId = null, defaultSection = null) {
+    const modal = document.getElementById('productModal');
+    const form = document.getElementById('productForm');
+    form.reset();
+    document.getElementById('editingProductId').value = '';
+    setPreviewImage('');
+
+    if (productId) {
+        const prod = allProducts.find(p => (p.product_id || p.id) === productId);
+        if (!prod) return;
+        document.getElementById('modalTitle').textContent = 'Edit Kolhapuri Chappal';
+        document.getElementById('editingProductId').value = productId;
+        document.getElementById('prodName').value = prod.name || '';
+        document.getElementById('prodCategory').value = prod.category || "Men's Traditional";
+        document.getElementById('prodPrice').value = prod.price || '';
+        document.getElementById('prodStock').value = prod.stock ?? 25;
+        document.getElementById('prodTag').value = prod.tag || '';
+        document.getElementById('prodStyle').value = prod.style || 'Classic';
+        document.getElementById('prodColor').value = prod.color || 'Tan';
+        document.getElementById('prodImageUrl').value = prod.image_url || '';
+        document.getElementById('prodDescription').value = prod.description || '';
+        setPreviewImage(prod.image_url || '');
+
+        const secs = prod.sections || [];
+        document.querySelectorAll('input[name="modalSections"]').forEach(cb => {
+            cb.checked = secs.includes(cb.value);
+        });
+        const szs = (prod.sizes || []).map(String);
+        document.querySelectorAll('input[name="modalSizes"]').forEach(cb => {
+            cb.checked = szs.includes(cb.value);
+        });
+    } else {
+        document.getElementById('modalTitle').textContent =
+            defaultSection === 'mens' ? "Add Chappal to Men's Section" :
+            (defaultSection === 'womens' ? "Add Chappal to Women's Section" :
+            (defaultSection === 'festive' ? 'Add Chappal to Festive Section' : 'Add New Kolhapuri Chappal'));
+
+        const secToSelect = defaultSection && ['mens', 'womens', 'festive', 'home'].includes(defaultSection)
+            ? defaultSection : 'mens';
+        document.querySelectorAll('input[name="modalSections"]').forEach(cb => {
+            cb.checked = (cb.value === secToSelect);
+        });
+
+        if (secToSelect === 'womens') {
+            document.getElementById('prodCategory').value = "Women's Kolhapuri";
+            document.querySelectorAll('input[name="modalSizes"]').forEach(cb => {
+                cb.checked = ['36', '37', '38', '39', '40', '41'].includes(cb.value);
+            });
+        } else {
+            document.getElementById('prodCategory').value = secToSelect === 'festive' ? 'Festive Gold' : "Men's Traditional";
+            document.querySelectorAll('input[name="modalSizes"]').forEach(cb => {
+                cb.checked = ['7', '8', '9', '10', '12'].includes(cb.value);
+            });
+        }
+    }
+
+    modal.classList.remove('hidden');
+}
+
+function closeProductModal() {
+    document.getElementById('productModal').classList.add('hidden');
+}
+
+async function handleProductSubmit(e) {
+    e.preventDefault();
+    const editingId = document.getElementById('editingProductId').value;
+    const sections = Array.from(document.querySelectorAll('input[name="modalSections"]:checked')).map(cb => cb.value);
+    const sizes = Array.from(document.querySelectorAll('input[name="modalSizes"]:checked')).map(cb => cb.value);
+
+    if (sections.length === 0) {
+        showToast('Please select at least one website section (Men\'s, Women\'s, Festive, or Home).', true);
+        return;
+    }
+
+    const formData = new FormData();
+    formData.append('name', document.getElementById('prodName').value.trim());
+    formData.append('category', document.getElementById('prodCategory').value);
+    formData.append('price', document.getElementById('prodPrice').value);
+    formData.append('stock', document.getElementById('prodStock').value);
+    formData.append('tag', document.getElementById('prodTag').value);
+    formData.append('style', document.getElementById('prodStyle').value);
+    formData.append('color', document.getElementById('prodColor').value);
+    formData.append('image_url', document.getElementById('prodImageUrl').value.trim());
+    formData.append('description', document.getElementById('prodDescription').value.trim());
+    sections.forEach(s => formData.append('sections', s));
+    sizes.forEach(sz => formData.append('sizes', sz));
+
+    const fileInput = document.getElementById('prodImageFile');
+    if (fileInput.files && fileInput.files[0]) {
+        formData.append('image_file', fileInput.files[0]);
+    }
+
+    const btn = document.getElementById('saveProductBtn');
+    btn.disabled = true;
+    btn.textContent = 'Saving...';
+
+    try {
+        const url = editingId ? `/admin/api/products/${encodeURIComponent(editingId)}` : '/admin/api/products';
+        const method = editingId ? 'PUT' : 'POST';
+        const res = await fetch(url, { method, body: formData });
+        const data = await res.json();
+        if (!data.success) {
+            showToast(data.error || 'Could not save chappal.', true);
+            return;
+        }
+        closeProductModal();
+        showToast(data.message || 'Chappal saved and published to website!');
+        await refreshDashboardData();
+    } catch (err) {
+        showToast('Network error while saving chappal.', true);
+    } finally {
+        btn.disabled = false;
+        btn.textContent = 'Save Chappal';
+    }
+}
+
+async function deleteProduct(productId, name) {
+    if (!confirm(`Delete "${name}" (${productId}) from the store?`)) return;
+    try {
+        const res = await fetch(`/admin/api/products/${encodeURIComponent(productId)}`, { method: 'DELETE' });
+        const data = await res.json();
+        if (!data.success) {
+            showToast(data.error || 'Could not delete product.', true);
+            return;
+        }
+        showToast(`"${name}" removed from catalog.`);
+        await refreshDashboardData();
+    } catch (err) {
+        showToast('Error deleting product.', true);
+    }
+}
+
+// ==================== CATEGORIES ====================
+async function loadCategories() {
+    const res = await fetch('/admin/api/categories');
+    const data = await res.json();
+    const grid = document.getElementById('categoriesListGrid');
+    if (!data.success) return;
+    grid.innerHTML = (data.categories || []).map(c => `
+        <div class="bg-surface-container-low rounded-lg border border-outline-variant/30 p-3 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+                <img src="${escapeHtml(c.image_url)}" alt="${escapeHtml(c.name)}" class="w-12 h-12 rounded object-cover flex-shrink-0 bg-surface-container"/>
+                <div class="min-w-0">
+                    <p class="font-bold text-sm text-primary truncate">${escapeHtml(c.name)}</p>
+                    <p class="text-xs text-on-surface-variant">${escapeHtml(c.style_count)}</p>
+                </div>
+            </div>
+            <button type="button" onclick="deleteCategory('${escapeHtml(c.category_id)}')" class="p-1.5 text-on-surface-variant hover:text-secondary rounded-full">
+                <span class="material-symbols-outlined text-base">delete</span>
+            </button>
+        </div>
+    `).join('');
+}
+
+async function handleCategorySubmit(e) {
+    e.preventDefault();
+    const fd = new FormData();
+    fd.append('name', document.getElementById('catNameInput').value.trim());
+    fd.append('style_count', document.getElementById('catCountInput').value.trim() || '8 Styles');
+    fd.append('image_url', document.getElementById('catImageUrlInput').value.trim());
+    const f = document.getElementById('catImageFileInput').files[0];
+    if (f) fd.append('image_file', f);
+
+    const res = await fetch('/admin/api/categories', { method: 'POST', body: fd });
+    const data = await res.json();
+    if (!data.success) {
+        showToast(data.error || 'Failed to add category.', true);
+        return;
+    }
+    e.target.reset();
+    showToast('Category added to storefront!');
+    loadCategories();
+}
+
+async function deleteCategory(categoryId) {
+    if (!confirm('Remove this category?')) return;
+    await fetch(`/admin/api/categories/${encodeURIComponent(categoryId)}`, { method: 'DELETE' });
+    showToast('Category removed.');
+    loadCategories();
+}
+
+// ==================== CUSTOMERS ====================
+async function loadCustomers() {
+    const q = encodeURIComponent(document.getElementById('globalSearchInput').value.trim());
+    const res = await fetch(`/admin/api/customers?search=${q}`);
+    const data = await res.json();
+    const tbody = document.getElementById('customersTableBody');
+    if (!data.success) return;
+    const rows = data.customers || [];
+    if (rows.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="4" class="px-gutter py-8 text-center text-on-surface-variant">No users found.</td></tr>';
+        return;
+    }
+    tbody.innerHTML = rows.map(u => `
+        <tr class="hover:bg-surface-container-low/50">
+            <td class="px-gutter py-4">
+                <p class="font-bold text-on-surface">${escapeHtml(u.fullname)}</p>
+                <p class="text-xs text-on-surface-variant">${escapeHtml(u.email)}</p>
+            </td>
+            <td class="px-gutter py-4 text-sm">${escapeHtml(u.mobile || '—')}</td>
+            <td class="px-gutter py-4 text-sm max-w-xs truncate">${escapeHtml(u.address || '—')}</td>
+            <td class="px-gutter py-4">
+                <select onchange="updateUserRole('${escapeHtml(u._id)}', this.value)" class="bg-surface border-outline-variant text-xs rounded px-2 py-1 focus:ring-primary">
+                    <option value="customer" ${u.role !== 'admin' ? 'selected' : ''}>Customer</option>
+                    <option value="admin" ${u.role === 'admin' ? 'selected' : ''}>Admin</option>
+                </select>
+            </td>
+        </tr>
+    `).join('');
+}
+
+async function updateUserRole(userId, role) {
+    const res = await fetch(`/admin/api/customers/${encodeURIComponent(userId)}/role`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ role })
+    });
+    const data = await res.json();
+    if (!data.success) {
+        showToast(data.error || 'Could not update role.', true);
+        loadCustomers();
+        return;
+    }
+    showToast('User role updated.');
+}
+
+// ==================== ORDERS ====================
+async function loadOrders() {
+    const status = document.getElementById('orderStatusFilter').value;
+    const res = await fetch(`/admin/api/orders?status=${encodeURIComponent(status)}`);
+    const data = await res.json();
+    const tbody = document.getElementById('ordersTableBody');
+    if (!data.success) return;
+    const orders = data.orders || [];
+    if (orders.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="5" class="px-gutter py-8 text-center text-on-surface-variant">No orders placed yet.</td></tr>';
+        return;
+    }
+    const statuses = ['Pending', 'In Crafting', 'Quality Check', 'Shipped', 'Delivered', 'Cancelled'];
+    tbody.innerHTML = orders.map(o => `
+        <tr class="hover:bg-surface-container-low/50">
+            <td class="px-gutter py-4 font-bold text-primary">${escapeHtml(o.order_id)}</td>
+            <td class="px-gutter py-4">
+                <p class="font-bold text-sm">${escapeHtml(o.customer_name)}</p>
+                <p class="text-xs text-on-surface-variant">${escapeHtml(o.customer_email)}</p>
+            </td>
+            <td class="px-gutter py-4 text-sm">${(o.items || []).map(i => `${escapeHtml(i.name)} ×${i.qty}`).join(', ')}</td>
+            <td class="px-gutter py-4 font-bold text-primary">₹ ${Number(o.total || 0).toLocaleString('en-IN')}</td>
+            <td class="px-gutter py-4">
+                <select onchange="updateOrderStatus('${escapeHtml(o.order_id)}', this.value)" class="bg-surface border-outline-variant text-xs rounded px-2 py-1 focus:ring-primary">
+                    ${statuses.map(s => `<option value="${s}" ${o.status === s ? 'selected' : ''}>${s}</option>`).join('')}
+                </select>
+            </td>
+        </tr>
+    `).join('');
+}
+
+async function updateOrderStatus(orderId, status) {
+    const res = await fetch(`/admin/api/orders/${encodeURIComponent(orderId)}/status`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ status })
+    });
+    const data = await res.json();
+    if (data.success) {
+        showToast(`Order ${orderId} marked as ${status}.`);
+        loadOverviewStats();
+    }
+}
+
+// ==================== REVIEWS ====================
+async function loadReviews() {
+    const res = await fetch('/admin/api/reviews');
+    const data = await res.json();
+    const el = document.getElementById('reviewsListContainer');
+    if (!data.success) return;
+    const reviews = data.reviews || [];
+    if (reviews.length === 0) {
+        el.innerHTML = '<p class="p-8 text-center text-on-surface-variant">No reviews yet.</p>';
+        return;
+    }
+    el.innerHTML = reviews.map(r => `
+        <div class="p-6 flex items-start justify-between gap-4">
+            <div>
+                <div class="flex items-center gap-3 mb-1">
+                    <span class="font-bold text-primary">${escapeHtml(r.customer_name)}</span>
+                    <span class="text-xs bg-tertiary-fixed/50 text-tertiary px-2 py-0.5 rounded font-bold">${r.rating} ★</span>
+                    <span class="text-xs text-on-surface-variant">${escapeHtml(r.product_name)}</span>
+                </div>
+                <p class="text-sm text-on-surface-variant">${escapeHtml(r.comment)}</p>
+            </div>
+            <button type="button" onclick="deleteReview('${escapeHtml(r.review_id)}')" class="p-2 text-on-surface-variant hover:text-secondary rounded-full">
+                <span class="material-symbols-outlined text-lg">delete</span>
+            </button>
+        </div>
+    `).join('');
+}
+
+async function deleteReview(reviewId) {
+    await fetch(`/admin/api/reviews/${encodeURIComponent(reviewId)}`, { method: 'DELETE' });
+    showToast('Review deleted.');
+    loadReviews();
+}
+
+// ==================== COUPONS ====================
+async function loadCoupons() {
+    const res = await fetch('/admin/api/coupons');
+    const data = await res.json();
+    const tbody = document.getElementById('couponsTableBody');
+    if (!data.success) return;
+    tbody.innerHTML = (data.coupons || []).map(c => `
+        <tr class="hover:bg-surface-container-low/50">
+            <td class="px-gutter py-4 font-bold text-primary">${escapeHtml(c.code)}</td>
+            <td class="px-gutter py-4 font-bold">${c.discount_percent}% OFF</td>
+            <td class="px-gutter py-4 text-sm text-on-surface-variant">${escapeHtml(c.description)}</td>
+            <td class="px-gutter py-4">
+                <button type="button" onclick="toggleCoupon('${escapeHtml(c.coupon_id)}')" class="px-2.5 py-1 rounded text-xs font-bold ${c.active ? 'bg-green-50 text-green-700' : 'bg-surface-container text-on-surface-variant'}">
+                    ${c.active ? 'Active' : 'Paused'}
+                </button>
+            </td>
+            <td class="px-gutter py-4 text-right">
+                <button type="button" onclick="deleteCoupon('${escapeHtml(c.coupon_id)}')" class="p-2 text-on-surface-variant hover:text-secondary rounded-full">
+                    <span class="material-symbols-outlined text-lg">delete</span>
+                </button>
+            </td>
+        </tr>
+    `).join('');
+}
+
+async function handleCouponSubmit(e) {
+    e.preventDefault();
+    const res = await fetch('/admin/api/coupons', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+            code: document.getElementById('couponCodeInput').value,
+            discount_percent: document.getElementById('couponDiscountInput').value,
+            description: document.getElementById('couponDescInput').value
+        })
+    });
+    const data = await res.json();
+    if (!data.success) {
+        showToast(data.error || 'Could not create coupon.', true);
+        return;
+    }
+    e.target.reset();
+    showToast('Coupon created!');
+    loadCoupons();
+}
+
+async function toggleCoupon(couponId) {
+    await fetch(`/admin/api/coupons/${encodeURIComponent(couponId)}/toggle`, { method: 'PUT' });
+    loadCoupons();
+}
+
+async function deleteCoupon(couponId) {
+    await fetch(`/admin/api/coupons/${encodeURIComponent(couponId)}`, { method: 'DELETE' });
+    showToast('Coupon deleted.');
+    loadCoupons();
+}
+
+// ==================== REPORTS ====================
+function renderReportsView() {
+    const mensCount = allProducts.filter(p => (p.sections || []).includes('mens')).length;
+    const womensCount = allProducts.filter(p => (p.sections || []).includes('womens')).length;
+    const festiveCount = allProducts.filter(p => (p.sections || []).includes('festive')).length;
+    const totalStockValue = allProducts.reduce((acc, p) => acc + (Number(p.price || 0) * Number(p.stock ?? 25)), 0);
+
+    document.getElementById('reportsCards').innerHTML = `
+        <div class="bg-surface-container-low p-5 rounded-xl border border-outline-variant/30">
+            <p class="font-label-caps text-[10px] text-on-surface-variant uppercase">Men's Styles</p>
+            <h4 class="font-headline-md text-headline-md text-primary mt-1">${mensCount}</h4>
+        </div>
+        <div class="bg-surface-container-low p-5 rounded-xl border border-outline-variant/30">
+            <p class="font-label-caps text-[10px] text-on-surface-variant uppercase">Women's Styles</p>
+            <h4 class="font-headline-md text-headline-md text-primary mt-1">${womensCount}</h4>
+        </div>
+        <div class="bg-surface-container-low p-5 rounded-xl border border-outline-variant/30">
+            <p class="font-label-caps text-[10px] text-on-surface-variant uppercase">Festive Styles</p>
+            <h4 class="font-headline-md text-headline-md text-primary mt-1">${festiveCount}</h4>
+        </div>
+        <div class="bg-surface-container-low p-5 rounded-xl border border-outline-variant/30">
+            <p class="font-label-caps text-[10px] text-on-surface-variant uppercase">Inventory Value</p>
+            <h4 class="font-headline-md text-headline-md text-primary mt-1">₹ ${totalStockValue.toLocaleString('en-IN')}</h4>
+        </div>
+    `;
+
+    const low = allProducts.filter(p => Number(p.stock ?? 25) <= 15);
+    document.getElementById('lowStockList').innerHTML = low.length === 0
+        ? '<p class="text-sm text-on-surface-variant">No low-stock chappals.</p>'
+        : low.map(p => `
+            <div class="flex items-center justify-between p-3 bg-surface-container-low rounded-lg">
+                <div>
+                    <p class="font-bold text-sm">${escapeHtml(p.name)}</p>
+                    <p class="text-xs text-on-surface-variant">${(p.sections || []).join(', ')} • ₹${p.price}</p>
+                </div>
+                <button type="button" onclick="openProductModal('${escapeHtml(p.product_id || p.id)}')" class="px-3 py-1 bg-primary text-on-primary text-xs rounded">Restock (${p.stock})</button>
+            </div>
+        `).join('');
+}
+
+// ==================== SETTINGS ====================
+async function loadSettings() {
+    const res = await fetch('/admin/api/settings');
+    const data = await res.json();
+    if (!data.success) return;
+    const s = data.settings || {};
+    document.getElementById('settingStoreName').value = s.store_name || 'PS Kolhapuri';
+    document.getElementById('settingTagline').value = s.tagline || '';
+    document.getElementById('settingShipping').value = s.free_shipping_threshold ?? 1999;
+    document.getElementById('settingEmail').value = s.support_email || '';
+    document.getElementById('settingAddress').value = s.workshop_address || '';
+}
+
+async function handleSettingsSubmit(e) {
+    e.preventDefault();
+    const res = await fetch('/admin/api/settings', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+            store_name: document.getElementById('settingStoreName').value,
+            tagline: document.getElementById('settingTagline').value,
+            free_shipping_threshold: document.getElementById('settingShipping').value,
+            support_email: document.getElementById('settingEmail').value,
+            workshop_address: document.getElementById('settingAddress').value
+        })
+    });
+    const data = await res.json();
+    if (data.success) {
+        showToast('Store settings saved!');
+    }
+}
+</script>
 </body></html>

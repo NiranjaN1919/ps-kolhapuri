@@ -1,8 +1,180 @@
-{% extends "base.html" %}
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Your Cart | PS Kolhapuri</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&amp;family=Manrope:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "tertiary-fixed": "#ffdea5",
+                "surface-container-lowest": "#ffffff",
+                "primary": "#6c2f00",
+                "on-secondary": "#ffffff",
+                "surface-container-low": "#f6f3f2",
+                "secondary-container": "#da3433",
+                "primary-container": "#8b4513",
+                "on-tertiary-fixed-variant": "#5d4201",
+                "inverse-primary": "#ffb68c",
+                "on-secondary-fixed": "#410003",
+                "error": "#ba1a1a",
+                "surface-container-high": "#eae7e7",
+                "surface": "#fcf9f8",
+                "background": "#fcf9f8",
+                "surface-variant": "#e5e2e1",
+                "primary-fixed-dim": "#ffb68c",
+                "on-surface": "#1c1b1b",
+                "tertiary": "#563c00",
+                "error-container": "#ffdad6",
+                "on-error-container": "#93000a",
+                "surface-bright": "#fcf9f8",
+                "on-secondary-container": "#fffbff",
+                "secondary": "#b6171e",
+                "secondary-fixed": "#ffdad6",
+                "surface-tint": "#934b19",
+                "on-tertiary-container": "#f2c97e",
+                "on-error": "#ffffff",
+                "secondary-fixed-dim": "#ffb3ac",
+                "on-tertiary": "#ffffff",
+                "on-primary-fixed-variant": "#753401",
+                "surface-container": "#f0eded",
+                "inverse-on-surface": "#f3f0ef",
+                "on-surface-variant": "#54433a",
+                "on-tertiary-fixed": "#261900",
+                "outline-variant": "#dac2b6",
+                "tertiary-fixed-dim": "#e9c176",
+                "on-primary-container": "#ffc29f",
+                "primary-fixed": "#ffdbc9",
+                "surface-container-highest": "#e5e2e1",
+                "on-primary": "#ffffff",
+                "surface-dim": "#dcd9d9",
+                "outline": "#877369",
+                "on-background": "#1c1b1b",
+                "tertiary-container": "#705313",
+                "on-secondary-fixed-variant": "#930010",
+                "on-primary-fixed": "#321200",
+                "inverse-surface": "#313030"
+            },
+            "borderRadius": {
+                "DEFAULT": "0.125rem",
+                "lg": "0.25rem",
+                "xl": "0.5rem",
+                "full": "0.75rem"
+            },
+            "spacing": {
+                "section-padding": "120px",
+                "margin-desktop": "64px",
+                "gutter": "24px",
+                "container-max": "1280px",
+                "unit": "8px",
+                "margin-mobile": "20px"
+            },
+            "fontFamily": {
+                "label-caps": ["Manrope"],
+                "headline-md": ["Playfair Display"],
+                "body-lg": ["Manrope"],
+                "headline-lg-mobile": ["Playfair Display"],
+                "display-hero": ["Playfair Display"],
+                "body-md": ["Manrope"],
+                "headline-lg": ["Playfair Display"]
+            },
+            "fontSize": {
+                "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "700"}],
+                "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                "headline-lg-mobile": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                "display-hero": ["84px", {"lineHeight": "90px", "letterSpacing": "-0.02em", "fontWeight": "900"}],
+                "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                "headline-lg": ["48px", {"lineHeight": "56px", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body{
+            background: linear-gradient(
+                90deg,
+                #D4AF8A 0%,
+                #D4AF8A 10%,
+                #D4AF8A 22%,
+                #D4AF8A 50%,
+                #D4AF8A 78%,
+                #D4AF8A 90%,
+                #D4AF8A 100%
+                );
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md overflow-x-hidden min-h-screen flex flex-col justify-between">
+<!-- TopNavBar (matches logged-in pages: Home, Categories, Men, Women, Festive) -->
+<header class="bg-surface/80 dark:bg-surface-dim/80 backdrop-blur-xl docked full-width top-0 sticky z-50 border-b border-outline-variant/30 dark:border-outline/20">
+<div class="flex justify-between items-center w-full px-margin-desktop py-4 max-w-container-max mx-auto">
 
-{% block title %}Your Cart | PS Kolhapuri{% endblock %}
+<!-- Brand Logo -->
+<a href="{{ url_for('home') if user_name else url_for('index') }}" class="flex items-center gap-3">
+        <img src="{{ url_for('static', filename='logo.svg') }}" alt="Prasad Shoes Logo" class="h-10 w-10 object-contain"/>
+        <span class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed-dim">PS Kolhapuri</span>
+</a>
+<nav class="hidden md:flex items-center gap-8">
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-primary transition-colors duration-200 font-label-caps text-label-caps" href="{{ url_for('home') }}">Home</a>
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-primary transition-colors duration-200 font-label-caps text-label-caps" href="{{ url_for('categories') }}">Categories</a>
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-primary transition-colors duration-200 font-label-caps text-label-caps" href="{{ url_for('mens_section') }}">Men</a>
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-primary transition-colors duration-200 font-label-caps text-label-caps" href="{{ url_for('womens_section') }}">Women</a>
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-primary transition-colors duration-200 font-label-caps text-label-caps" href="{{ url_for('festive_section') }}">Festive</a>
+</nav>
+<div class="flex items-center gap-6">
+<div class="hidden lg:flex items-center bg-surface-container-low px-4 py-2 rounded-full border border-outline-variant/20">
+<span class="material-symbols-outlined text-outline text-sm mr-2">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm w-48" placeholder="Search heritage..." type="text"/>
+</div>
+<div class="flex items-center gap-4">
+<a href="{{ url_for('profile') }}" class="hover:text-secondary transition-all duration-300 relative" title="Profile">
+<span class="material-symbols-outlined">person</span>
+<span class="absolute -top-1 -right-1 w-2 h-2 bg-secondary rounded-full"></span>
+</a>
 
-{% block content %}
+<!-- Cart link -->
+<a href="{{ url_for('cart') }}" class="hover:text-secondary transition-all duration-300 relative" title="Your Cart">
+    <span class="material-symbols-outlined text-secondary">
+        shopping_cart
+    </span>
+    {% if cart_count and cart_count > 0 %}
+    <span class="absolute -top-2 -right-2 bg-secondary text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center font-bold">{{ cart_count }}</span>
+    {% endif %}
+</a>
+
+<button class="md:hidden" type="button">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</div>
+</div>
+</header>
+
+<main class="flex-grow">
+    <!-- Toast Notification Area -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="max-w-container-max mx-auto px-4 md:px-margin-desktop mt-4">
+                {% for category, message in messages %}
+                    <div class="p-4 mb-4 rounded-lg {% if category == 'error' %}bg-error-container text-on-error-container{% else %}bg-primary-fixed text-on-primary-fixed-variant{% endif %} flex justify-between items-center shadow-sm">
+                        <span class="font-body-md">{{ message }}</span>
+                        <button onclick="this.parentElement.remove()" class="material-symbols-outlined hover:opacity-70">close</button>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
 <section class="px-4 md:px-margin-desktop py-12 max-w-container-max mx-auto">
     <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-10">
         <div>
@@ -28,13 +200,13 @@
                             </div>
                             <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mt-4">
                                 <div class="flex items-center border border-outline-variant rounded-lg p-1 w-fit">
-                                    <button class="w-9 h-9 flex items-center justify-center hover:bg-surface-container rounded" onclick="modifyCartQty('{{ item.id }}', 'remove')">-</button>
+                                    <button type="button" class="w-9 h-9 flex items-center justify-center hover:bg-surface-container rounded" onclick="modifyCartQty('{{ item.id }}', 'remove')">-</button>
                                     <span class="px-4 font-bold">{{ item.qty }}</span>
-                                    <button class="w-9 h-9 flex items-center justify-center hover:bg-surface-container rounded" onclick="modifyCartQty('{{ item.id }}', 'add')">+</button>
+                                    <button type="button" class="w-9 h-9 flex items-center justify-center hover:bg-surface-container rounded" onclick="modifyCartQty('{{ item.id }}', 'add')">+</button>
                                 </div>
                                 <div class="flex items-center justify-between gap-4">
                                     <span class="font-bold text-primary">Subtotal: ₹{{ item.subtotal }}</span>
-                                    <button class="text-sm text-error hover:opacity-80" onclick="modifyCartQty('{{ item.id }}', 'remove')">Remove</button>
+                                    <button type="button" class="text-sm text-error hover:opacity-80" onclick="modifyCartQty('{{ item.id }}', 'delete')">Remove</button>
                                 </div>
                             </div>
                         </div>
@@ -53,14 +225,67 @@
                     <span class="font-headline-md text-headline-md text-primary">Total</span>
                     <span class="font-headline-md text-headline-md text-primary">₹{{ total }}</span>
                 </div>
-                <button class="w-full mt-6 bg-secondary text-white py-4 rounded-lg font-label-caps text-label-caps uppercase tracking-widest hover:bg-secondary-container transition-all" onclick="checkoutCart()">Secure Checkout</button>
+                <button id="checkout-btn" type="button" class="w-full mt-6 bg-secondary text-white py-4 rounded-lg font-label-caps text-label-caps uppercase tracking-widest hover:bg-secondary-container transition-all" onclick="checkoutCart()">Secure Checkout</button>
             </aside>
         </div>
     {% else %}
         <div class="bg-surface-container-lowest rounded-xl border border-outline-variant/20 p-10 text-center">
             <p class="text-on-surface-variant mb-4">Your shopping bag is empty.</p>
-            <a href="{{ url_for('index') }}" class="inline-block bg-primary text-white px-6 py-3 rounded-lg font-label-caps text-label-caps uppercase tracking-widest">Continue Shopping</a>
+            <a href="{{ url_for('home') if user_name else url_for('index') }}" class="inline-block bg-primary text-white px-6 py-3 rounded-lg font-label-caps text-label-caps uppercase tracking-widest">Continue Shopping</a>
         </div>
     {% endif %}
 </section>
-{% endblock %}
+</main>
+
+<!-- Global Footer -->
+<footer class="container-low py-12 border-t border-outline-variant/20">
+    <div class="max-w-container-max mx-auto px-4 md:px-margin-desktop flex flex-col md:flex-row justify-between items-center gap-6">
+        <div class="text-on-surface-variant font-label-caps text-[11px] tracking-widest uppercase">
+            © 2026 Prasad Shoes. Handcrafted in Kolhapur.
+        </div>
+        <div class="flex gap-8 text-[11px] font-label-caps tracking-wider uppercase text-outline">
+            <a class="hover:text-primary transition-colors" href="#">Privacy Policy</a>
+            <a class="hover:text-primary transition-colors" href="#">Shipping &amp; Return</a>
+            <a class="hover:text-primary transition-colors" href="#">Contact Us</a>
+        </div>
+    </div>
+</footer>
+
+<script>
+    function modifyCartQty(productId, action) {
+        const endpoint = action === 'add' ? '/add-to-cart' : '/remove-from-cart';
+        const body = action === 'delete'
+            ? { product_id: productId, remove_all: true }
+            : { product_id: productId };
+        fetch(endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(body)
+        })
+        .then(res => res.json())
+        .then(data => {
+            if (data.success) {
+                window.location.reload();
+            }
+        });
+    }
+
+    function checkoutCart() {
+        const btn = document.getElementById('checkout-btn');
+        if (btn) {
+            btn.disabled = true;
+            btn.innerText = 'PROCESSING...';
+        }
+        fetch('/checkout', { method: 'POST' })
+            .then(res => res.json())
+            .then(data => {
+                if (data.success) {
+                    if (btn) btn.innerText = 'SUCCESS!';
+                    setTimeout(() => {
+                        window.location.reload();
+                    }, 800);
+                }
+            });
+    }
+</script>
+</body></html>
