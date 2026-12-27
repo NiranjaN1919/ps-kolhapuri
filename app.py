@@ -24,6 +24,7 @@ from werkzeug.utils import secure_filename
 
 from seed_data import (
     INITIAL_CATEGORIES,
+    INITIAL_CATEGORY_SECTION_MAP,
     INITIAL_HOME_PRODUCTS,
     INITIAL_MENS_PRODUCTS,
     INITIAL_WOMENS_PRODUCTS,
@@ -210,6 +211,36 @@ def seed_initial_data():
             {"_id": "seed_v1", "done": True, "seeded_at": datetime.now(timezone.utc).isoformat()}
         )
 
+    # Idempotent migration: assign category_sections and category slugs once
+    cat_sec_marker = settings_collection.find_one({"_id": "seed_category_sections_v1"})
+    if not cat_sec_marker:
+        for pid, cat_secs in INITIAL_CATEGORY_SECTION_MAP.items():
+            existing = chappals_collection.find_one({"product_id": pid})
+            if existing and "category_sections" not in existing:
+                chappals_collection.update_one(
+                    {"_id": existing["_id"]},
+                    {"$set": {"category_sections": cat_secs}},
+                )
+        for cat in categories_collection.find({}):
+            if not cat.get("slug"):
+                categories_collection.update_one(
+                    {"_id": cat["_id"]},
+                    {"$set": {"slug": _slugify_category(cat.get("name", ""))}},
+                )
+        settings_collection.insert_one(
+            {
+                "_id": "seed_category_sections_v1",
+                "done": True,
+                "seeded_at": datetime.now(timezone.utc).isoformat(),
+            }
+        )
+
+
+def _slugify_category(name):
+    import re
+    slug = re.sub(r"[^a-z0-9]+", "-", (name or "").strip().lower()).strip("-")
+    return slug or "collection"
+
 
 def serialize_doc(doc):
     if not doc:
@@ -235,12 +266,14 @@ def get_page_context():
     }
 
 
-def get_products(section=None):
+def get_products(section=None, category_section=None):
     if not USE_MONGO:
         return []
     query = {}
     if section:
         query["sections"] = section
+    if category_section:
+        query["category_sections"] = category_section
     docs = list(chappals_collection.find(query))
     # Newly added custom products appear first (created_at desc), seeded items keep original sort_order
     docs.sort(
@@ -450,8 +483,44 @@ def categories():
     context = get_page_context()
     cats = []
     if USE_MONGO:
-        cats = [serialize_doc(c) for c in categories_collection.find({}).sort("sort_order", 1)]
+        all_prods = list(chappals_collection.find({}, {"category_sections": 1}))
+        counts = {}
+        for p in all_prods:
+            for cs in (p.get("category_sections") or []):
+                counts[cs] = counts.get(cs, 0) + 1
+        for c in categories_collection.find({}).sort("sort_order", 1):
+            doc = serialize_doc(c)
+            doc["slug"] = doc.get("slug") or _slugify_category(doc.get("name", ""))
+            doc["live_count"] = counts.get(doc.get("name", ""), 0)
+            cats.append(doc)
     return render_template("Categories.html", categories=cats, **context)
+
+
+@app.route("/categories/<category_slug>")
+def category_section_page(category_slug):
+    context = get_page_context()
+    category_doc = None
+    if USE_MONGO:
+        all_cats = [serialize_doc(c) for c in categories_collection.find({}).sort("sort_order", 1)]
+        target_slug = _slugify_category(category_slug)
+        for c in all_cats:
+            c_slug = c.get("slug") or _slugify_category(c.get("name", ""))
+            if c_slug == target_slug or c.get("category_id") == category_slug or c.get("name", "").lower() == category_slug.lower():
+                category_doc = c
+                category_doc["slug"] = c_slug
+                break
+
+    if not category_doc:
+        flash("Requested category section was not found.", "error")
+        return redirect(url_for("categories"))
+
+    products = get_products(category_section=category_doc["name"])
+    return render_template(
+        "Category_detail.html",
+        category=category_doc,
+        products=products,
+        **context,
+    )
 
 
 @app.route("/festive")
@@ -761,6 +830,9 @@ def _parse_product_payload():
         sections = request.form.getlist("sections")
         if not sections and data.get("sections"):
             sections = [s.strip() for s in data.get("sections", "").split(",") if s.strip()]
+        category_sections = request.form.getlist("category_sections")
+        if not category_sections and data.get("category_sections"):
+            category_sections = [s.strip() for s in data.get("category_sections", "").split(",") if s.strip()]
         sizes = request.form.getlist("sizes")
         if not sizes and data.get("sizes"):
             sizes = [s.strip() for s in data.get("sizes", "").split(",") if s.strip()]
@@ -770,6 +842,7 @@ def _parse_product_payload():
         return {
             "name": (data.get("name") or "").strip(),
             "category": (data.get("category") or "").strip(),
+            "category_sections": category_sections,
             "price": data.get("price"),
             "stock": data.get("stock", 25),
             "description": (data.get("description") or "").strip(),
@@ -786,12 +859,16 @@ def _parse_product_payload():
     sections = payload.get("sections") or []
     if isinstance(sections, str):
         sections = [s.strip() for s in sections.split(",") if s.strip()]
+    category_sections = payload.get("category_sections") or []
+    if isinstance(category_sections, str):
+        category_sections = [s.strip() for s in category_sections.split(",") if s.strip()]
     sizes = payload.get("sizes") or []
     if isinstance(sizes, str):
         sizes = [s.strip() for s in sizes.split(",") if s.strip()]
     return {
         "name": (payload.get("name") or "").strip(),
         "category": (payload.get("category") or "").strip(),
+        "category_sections": category_sections,
         "price": payload.get("price"),
         "stock": payload.get("stock", 25),
         "description": (payload.get("description") or "").strip(),
@@ -863,6 +940,7 @@ def admin_list_products():
 
     section = (request.args.get("section") or "").strip().lower()
     category = (request.args.get("category") or "").strip()
+    category_section = (request.args.get("category_section") or "").strip()
     search = (request.args.get("search") or "").strip().lower()
 
     query = {}
@@ -870,6 +948,8 @@ def admin_list_products():
         query["sections"] = section
     if category and category.lower() != "all categories":
         query["category"] = category
+    if category_section and category_section.lower() != "all":
+        query["category_sections"] = category_section
 
     docs = list(chappals_collection.find(query))
     docs.sort(
@@ -923,9 +1003,10 @@ def admin_create_product():
         stock = 25
 
     sections = [s for s in data["sections"] if s in ("mens", "womens", "festive", "home")]
-    if not sections:
+    category_sections = [c for c in data.get("category_sections", []) if c]
+    if not sections and not category_sections:
         return jsonify(
-            {"success": False, "error": "Select at least one section (Men's, Women's, Festive, or Home)."}
+            {"success": False, "error": "Select at least one website section or category section."}
         ), 400
 
     if not data["image_url"]:
@@ -956,6 +1037,7 @@ def admin_create_product():
         "id": product_id,
         "name": data["name"],
         "category": category,
+        "category_sections": category_sections,
         "color": data["color"] or "Tan",
         "colors": data["color"] or "Tan",
         "style": data["style"] or "Classic",
@@ -1003,8 +1085,9 @@ def admin_update_product(product_id):
         stock = existing.get("stock", 25)
 
     sections = [s for s in data["sections"] if s in ("mens", "womens", "festive", "home")]
-    if not sections:
-        return jsonify({"success": False, "error": "Select at least one section."}), 400
+    category_sections = [c for c in data.get("category_sections", []) if c]
+    if not sections and not category_sections:
+        return jsonify({"success": False, "error": "Select at least one website section or category section."}), 400
 
     image_url = data["image_url"] or existing.get("image_url", "")
     tag = data["tag"]
@@ -1013,6 +1096,7 @@ def admin_update_product(product_id):
     update_fields = {
         "name": data["name"],
         "category": data["category"] or existing.get("category", "Heritage Leather"),
+        "category_sections": category_sections,
         "color": data["color"] or existing.get("color", "Tan"),
         "colors": data["color"] or existing.get("colors", "Tan"),
         "style": data["style"] or existing.get("style", "Classic"),
@@ -1046,13 +1130,47 @@ def admin_delete_product(product_id):
     return jsonify({"success": True, "message": "Chappal deleted successfully."})
 
 
+@app.route("/admin/api/products/<product_id>/remove-category", methods=["POST"])
+@admin_required(api=True)
+def admin_remove_category_from_product(product_id):
+    if not USE_MONGO:
+        return jsonify({"success": False, "error": "Database unavailable"}), 500
+
+    existing = get_product(product_id)
+    if not existing:
+        return jsonify({"success": False, "error": "Product not found."}), 404
+
+    payload = request.get_json(silent=True) or {}
+    cat_name = (payload.get("category_name") or "").strip()
+    if not cat_name:
+        return jsonify({"success": False, "error": "Category name is required."}), 400
+
+    new_cat_secs = [c for c in (existing.get("category_sections") or []) if c != cat_name]
+    chappals_collection.update_one(
+        {"_id": existing["_id"]},
+        {"$set": {"category_sections": new_cat_secs}},
+    )
+    return jsonify({"success": True, "category_sections": new_cat_secs})
+
+
 @app.route("/admin/api/categories", methods=["GET"])
 @admin_required(api=True)
 def admin_list_categories():
     if not USE_MONGO:
         return jsonify({"success": False, "error": "Database unavailable"}), 500
 
-    cats = [serialize_doc(c) for c in categories_collection.find({}).sort("sort_order", 1)]
+    all_prods = list(chappals_collection.find({}, {"category_sections": 1}))
+    counts = {}
+    for p in all_prods:
+        for cs in (p.get("category_sections") or []):
+            counts[cs] = counts.get(cs, 0) + 1
+
+    cats = []
+    for c in categories_collection.find({}).sort("sort_order", 1):
+        doc = serialize_doc(c)
+        doc["slug"] = doc.get("slug") or _slugify_category(doc.get("name", ""))
+        doc["live_count"] = counts.get(doc.get("name", ""), 0)
+        cats.append(doc)
     return jsonify({"success": True, "categories": cats})
 
 
@@ -1079,6 +1197,7 @@ def admin_create_category():
     cat_doc = {
         "category_id": f"cat-{uuid.uuid4().hex[:6]}",
         "name": name,
+        "slug": _slugify_category(name),
         "style_count": style_count,
         "image_url": image_url,
         "sort_order": categories_collection.count_documents({}) + 1,
