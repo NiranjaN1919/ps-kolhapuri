@@ -372,6 +372,13 @@ Open Festive Page <span class="material-symbols-outlined text-sm">open_in_new</s
 <p class="text-xs text-on-surface-variant mt-0.5">Add, edit, or remove chappals — changes appear immediately on the storefront.</p>
 </div>
 <div class="flex flex-wrap items-center gap-3">
+<span class="text-on-surface-variant text-sm font-label-caps">Category Section:</span>
+<select id="categorySectionFilterSelect" class="bg-surface border-outline-variant text-sm rounded px-3 py-1 focus:ring-primary focus:border-primary">
+<option value="All">All Category Sections</option>
+</select>
+<button id="quickAddCatBtn" type="button" onclick="openProductModal(null, currentSectionFilter === 'all' ? null : currentSectionFilter, document.getElementById('categorySectionFilterSelect').value !== 'All' ? document.getElementById('categorySectionFilterSelect').value : null)" class="hidden px-3 py-1 bg-secondary text-on-secondary text-xs font-label-caps rounded hover:bg-secondary-container transition-all">
++ Add to Category
+</button>
 <span class="text-on-surface-variant text-sm font-label-caps">Filter By:</span>
 <select id="categoryFilterSelect" class="bg-surface border-outline-variant text-sm rounded px-3 py-1 focus:ring-primary focus:border-primary">
 <option value="All Categories">All Categories</option>
@@ -707,6 +714,14 @@ Save Store Settings
 </div>
 </div>
 
+<!-- Category Sections Selector (Classic Flat, Kapshi, Pukari, Angutha, etc.) -->
+<div>
+<label class="block font-label-caps text-[11px] text-on-surface-variant mb-2 uppercase tracking-wider">Category Sections (from Categories Page)</label>
+<div id="modalCategorySectionsContainer" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2 max-h-40 overflow-y-auto p-3 rounded-lg border border-outline-variant/40 bg-surface-container-low">
+<span class="text-xs text-on-surface-variant">Loading categories...</span>
+</div>
+</div>
+
 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
 <div>
 <label class="block font-label-caps text-[11px] text-on-surface-variant mb-1 uppercase">Chappal Name *</label>
@@ -834,6 +849,7 @@ Save Store Settings
 <!-- Admin Console Script -->
 <script>
 let allProducts = [];
+let allCategories = [];
 let filteredProducts = [];
 let currentView = 'dashboard';
 let currentSectionFilter = 'all';
@@ -863,6 +879,18 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // Filters & Search
+    document.getElementById('categorySectionFilterSelect').addEventListener('change', (e) => {
+        currentPage = 1;
+        const val = e.target.value;
+        const quickBtn = document.getElementById('quickAddCatBtn');
+        if (val && val !== 'All') {
+            quickBtn.textContent = `+ Add to ${val}`;
+            quickBtn.classList.remove('hidden');
+        } else {
+            quickBtn.classList.add('hidden');
+        }
+        applyTableFilters();
+    });
     document.getElementById('categoryFilterSelect').addEventListener('change', () => {
         currentPage = 1;
         applyTableFilters();
@@ -940,7 +968,34 @@ function togglePopover(id) {
 }
 
 async function refreshDashboardData() {
-    await Promise.all([loadOverviewStats(), loadProducts()]);
+    await Promise.all([loadOverviewStats(), loadProducts(), loadCategoryOptions()]);
+}
+
+async function loadCategoryOptions() {
+    try {
+        const res = await fetch('/admin/api/categories');
+        const data = await res.json();
+        if (!data.success) return;
+        allCategories = data.categories || [];
+
+        const filterSel = document.getElementById('categorySectionFilterSelect');
+        const prevVal = filterSel.value;
+        filterSel.innerHTML = '<option value="All">All Category Sections</option>' +
+            allCategories.map(c => `<option value="${escapeHtml(c.name)}">${escapeHtml(c.name)} (${c.live_count || 0})</option>`).join('');
+        if (allCategories.some(c => c.name === prevVal)) {
+            filterSel.value = prevVal;
+        }
+
+        const modalCont = document.getElementById('modalCategorySectionsContainer');
+        modalCont.innerHTML = allCategories.map(c => `
+            <label class="flex items-center gap-2 p-2 rounded border border-outline-variant/40 bg-surface-container-lowest text-xs cursor-pointer hover:border-primary">
+                <input type="checkbox" name="modalCategorySections" value="${escapeHtml(c.name)}" class="rounded text-primary focus:ring-primary"/>
+                <span class="truncate font-medium text-on-surface">${escapeHtml(c.name)}</span>
+            </label>
+        `).join('');
+    } catch (err) {
+        console.error(err);
+    }
 }
 
 async function loadOverviewStats() {
@@ -1091,20 +1146,35 @@ function filterBySection(section) {
 
 function applyTableFilters() {
     const categoryVal = document.getElementById('categoryFilterSelect').value;
+    const categorySectionVal = document.getElementById('categorySectionFilterSelect').value;
     const searchVal = document.getElementById('globalSearchInput').value.trim().toLowerCase();
 
     filteredProducts = allProducts.filter(p => {
         const secs = p.sections || [];
+        const catSecs = p.category_sections || [];
         if (currentSectionFilter !== 'all' && !secs.includes(currentSectionFilter)) return false;
         if (categoryVal !== 'All Categories' && p.category !== categoryVal) return false;
+        if (categorySectionVal !== 'All' && !catSecs.includes(categorySectionVal)) return false;
         if (searchVal) {
-            const hay = `${p.name} ${p.product_id} ${p.category} ${p.description || ''} ${p.color || ''} ${p.style || ''}`.toLowerCase();
+            const hay = `${p.name} ${p.product_id} ${p.category} ${catSecs.join(' ')} ${p.description || ''} ${p.color || ''} ${p.style || ''}`.toLowerCase();
             if (!hay.includes(searchVal)) return false;
         }
         return true;
     });
 
     renderProductsTable();
+}
+
+function manageCategorySection(catName) {
+    switchView('products', 'all');
+    const sel = document.getElementById('categorySectionFilterSelect');
+    sel.value = catName;
+    const quickBtn = document.getElementById('quickAddCatBtn');
+    quickBtn.textContent = `+ Add to ${catName}`;
+    quickBtn.classList.remove('hidden');
+    document.getElementById('productsTableTitle').textContent = `${catName} Category Chappals`;
+    currentPage = 1;
+    applyTableFilters();
 }
 
 function renderProductsTable() {
@@ -1133,6 +1203,10 @@ function renderProductsTable() {
                 const map = { mens: "Men's", womens: "Women's", festive: 'Festive', home: 'Home' };
                 return `<span class="bg-primary-fixed/40 text-primary text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wider">${map[sec] || sec}</span>`;
             }).join(' ');
+            const catSectionBadges = (p.category_sections || []).map(cs =>
+                `<span class="bg-surface-container-high text-on-surface-variant text-[10px] font-medium px-2 py-0.5 rounded">${escapeHtml(cs)}</span>`
+            ).join(' ');
+            const activeCatSec = document.getElementById('categorySectionFilterSelect').value;
             const pid = escapeHtml(p.product_id || p.id);
 
             return `
@@ -1150,6 +1224,7 @@ function renderProductsTable() {
                 </td>
                 <td class="px-gutter py-5">
                     <div class="flex flex-wrap gap-1 mb-1">${sectionBadges}</div>
+                    <div class="flex flex-wrap gap-1 mb-1">${catSectionBadges}</div>
                     <span class="bg-tertiary-fixed/40 text-tertiary text-[10px] font-bold px-2 py-1 rounded uppercase tracking-wider">${escapeHtml(p.category || 'Heritage')}</span>
                 </td>
                 <td class="px-gutter py-5 font-bold text-primary">₹ ${Number(p.price || 0).toLocaleString('en-IN')}</td>
@@ -1161,6 +1236,10 @@ function renderProductsTable() {
                 </td>
                 <td class="px-gutter py-5 text-right">
                     <div class="flex justify-end gap-2">
+                        ${activeCatSec && activeCatSec !== 'All' ? `
+                        <button type="button" onclick="removeProductFromCategory('${pid}', '${escapeHtml(activeCatSec)}')" title="Remove from ${escapeHtml(activeCatSec)}" class="p-2 hover:bg-tertiary-fixed/40 rounded-full transition-colors text-on-surface-variant hover:text-tertiary">
+                            <span class="material-symbols-outlined text-lg">link_off</span>
+                        </button>` : ''}
                         <button type="button" onclick="openProductModal('${pid}')" title="Edit Chappal" class="p-2 hover:bg-primary-fixed/30 rounded-full transition-colors text-on-surface-variant hover:text-primary">
                             <span class="material-symbols-outlined text-lg">edit</span>
                         </button>
@@ -1195,7 +1274,13 @@ function goPage(page) {
     renderProductsTable();
 }
 
-function openProductModal(productId = null, defaultSection = null) {
+function openProductModal(productId = null, defaultSection = null, defaultCategorySection = null) {
+    if (!productId && !defaultCategorySection) {
+        const activeCatSec = document.getElementById('categorySectionFilterSelect')?.value;
+        if (activeCatSec && activeCatSec !== 'All') {
+            defaultCategorySection = activeCatSec;
+        }
+    }
     const modal = document.getElementById('productModal');
     const form = document.getElementById('productForm');
     form.reset();
@@ -1222,20 +1307,28 @@ function openProductModal(productId = null, defaultSection = null) {
         document.querySelectorAll('input[name="modalSections"]').forEach(cb => {
             cb.checked = secs.includes(cb.value);
         });
+        const catSecs = prod.category_sections || [];
+        document.querySelectorAll('input[name="modalCategorySections"]').forEach(cb => {
+            cb.checked = catSecs.includes(cb.value);
+        });
         const szs = (prod.sizes || []).map(String);
         document.querySelectorAll('input[name="modalSizes"]').forEach(cb => {
             cb.checked = szs.includes(cb.value);
         });
     } else {
         document.getElementById('modalTitle').textContent =
-            defaultSection === 'mens' ? "Add Chappal to Men's Section" :
+            defaultCategorySection ? `Add Chappal to ${defaultCategorySection}` :
+            (defaultSection === 'mens' ? "Add Chappal to Men's Section" :
             (defaultSection === 'womens' ? "Add Chappal to Women's Section" :
-            (defaultSection === 'festive' ? 'Add Chappal to Festive Section' : 'Add New Kolhapuri Chappal'));
+            (defaultSection === 'festive' ? 'Add Chappal to Festive Section' : 'Add New Kolhapuri Chappal')));
 
         const secToSelect = defaultSection && ['mens', 'womens', 'festive', 'home'].includes(defaultSection)
-            ? defaultSection : 'mens';
+            ? defaultSection : (defaultCategorySection ? '' : 'mens');
         document.querySelectorAll('input[name="modalSections"]').forEach(cb => {
             cb.checked = (cb.value === secToSelect);
+        });
+        document.querySelectorAll('input[name="modalCategorySections"]').forEach(cb => {
+            cb.checked = (defaultCategorySection && cb.value === defaultCategorySection);
         });
 
         if (secToSelect === 'womens') {
@@ -1262,10 +1355,11 @@ async function handleProductSubmit(e) {
     e.preventDefault();
     const editingId = document.getElementById('editingProductId').value;
     const sections = Array.from(document.querySelectorAll('input[name="modalSections"]:checked')).map(cb => cb.value);
+    const categorySections = Array.from(document.querySelectorAll('input[name="modalCategorySections"]:checked')).map(cb => cb.value);
     const sizes = Array.from(document.querySelectorAll('input[name="modalSizes"]:checked')).map(cb => cb.value);
 
-    if (sections.length === 0) {
-        showToast('Please select at least one website section (Men\'s, Women\'s, Festive, or Home).', true);
+    if (sections.length === 0 && categorySections.length === 0) {
+        showToast('Please select at least one website section or category section.', true);
         return;
     }
 
@@ -1280,6 +1374,7 @@ async function handleProductSubmit(e) {
     formData.append('image_url', document.getElementById('prodImageUrl').value.trim());
     formData.append('description', document.getElementById('prodDescription').value.trim());
     sections.forEach(s => formData.append('sections', s));
+    categorySections.forEach(cs => formData.append('category_sections', cs));
     sizes.forEach(sz => formData.append('sizes', sz));
 
     const fileInput = document.getElementById('prodImageFile');
@@ -1327,24 +1422,54 @@ async function deleteProduct(productId, name) {
     }
 }
 
+async function removeProductFromCategory(productId, categoryName) {
+    if (!confirm(`Remove this chappal from "${categoryName}"? (The chappal stays in the rest of the store.)`)) return;
+    const res = await fetch(`/admin/api/products/${encodeURIComponent(productId)}/remove-category`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ category_name: categoryName })
+    });
+    const data = await res.json();
+    if (data.success) {
+        showToast(`Removed from "${categoryName}".`);
+        await refreshDashboardData();
+    } else {
+        showToast(data.error || 'Could not update category.', true);
+    }
+}
+
 // ==================== CATEGORIES ====================
 async function loadCategories() {
     const res = await fetch('/admin/api/categories');
     const data = await res.json();
     const grid = document.getElementById('categoriesListGrid');
     if (!data.success) return;
-    grid.innerHTML = (data.categories || []).map(c => `
-        <div class="bg-surface-container-low rounded-lg border border-outline-variant/30 p-3 flex items-center justify-between gap-3">
-            <div class="flex items-center gap-3 min-w-0">
-                <img src="${escapeHtml(c.image_url)}" alt="${escapeHtml(c.name)}" class="w-12 h-12 rounded object-cover flex-shrink-0 bg-surface-container"/>
-                <div class="min-w-0">
-                    <p class="font-bold text-sm text-primary truncate">${escapeHtml(c.name)}</p>
-                    <p class="text-xs text-on-surface-variant">${escapeHtml(c.style_count)}</p>
+    allCategories = data.categories || [];
+    grid.innerHTML = allCategories.map(c => `
+        <div class="bg-surface-container-low rounded-lg border border-outline-variant/30 p-4 flex flex-col justify-between gap-3">
+            <div class="flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3 min-w-0">
+                    <img src="${escapeHtml(c.image_url)}" alt="${escapeHtml(c.name)}" class="w-12 h-12 rounded object-cover flex-shrink-0 bg-surface-container"/>
+                    <div class="min-w-0">
+                        <p class="font-bold text-sm text-primary truncate">${escapeHtml(c.name)}</p>
+                        <p class="text-xs text-on-surface-variant">${c.live_count || 0} chappals</p>
+                    </div>
                 </div>
+                <button type="button" onclick="deleteCategory('${escapeHtml(c.category_id)}')" title="Delete Category" class="p-1.5 text-on-surface-variant hover:text-secondary rounded-full">
+                    <span class="material-symbols-outlined text-base">delete</span>
+                </button>
             </div>
-            <button type="button" onclick="deleteCategory('${escapeHtml(c.category_id)}')" class="p-1.5 text-on-surface-variant hover:text-secondary rounded-full">
-                <span class="material-symbols-outlined text-base">delete</span>
-            </button>
+            <div class="flex items-center gap-2 pt-2 border-t border-outline-variant/20">
+                <button type="button" onclick="openProductModal(null, null, '${escapeHtml(c.name)}')" class="flex-1 py-1.5 px-2 bg-secondary text-on-secondary rounded text-[11px] font-label-caps uppercase hover:bg-secondary-container transition-colors">
+                    + Add Chappal
+                </button>
+                <button type="button" onclick="manageCategorySection('${escapeHtml(c.name)}')" class="py-1.5 px-2.5 border border-primary text-primary rounded text-[11px] font-label-caps uppercase hover:bg-primary/5 transition-colors">
+                    Manage
+                </button>
+                <a href="/categories/${escapeHtml(c.slug)}" target="_blank" title="Open Storefront Page" class="p-1.5 text-primary hover:text-secondary">
+                    <span class="material-symbols-outlined text-base">open_in_new</span>
+                </a>
+            </div>
         </div>
     `).join('');
 }
