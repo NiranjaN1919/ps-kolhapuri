@@ -191,10 +191,10 @@
 </div>
 
 <div class="relative w-full md:w-auto">
-<select class="w-full md:w-48 bg-surface-container-low border-none border-b border-primary-container font-body-md py-3 pr-10 appearance-none focus:ring-0 focus:border-primary">
-<option>Popularity</option>
-<option>A-Z</option>
-<option>Style Count</option>
+<select id="categorySortSelect" class="w-full md:w-48 bg-surface-container-low border-none border-b border-primary-container font-body-md py-3 pr-10 appearance-none focus:ring-0 focus:border-primary">
+<option value="popular">Popularity</option>
+<option value="az">A-Z</option>
+<option value="count">Style Count</option>
 </select>
 <span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-primary-container pointer-events-none">expand_more</span>
 </div>
@@ -205,7 +205,7 @@
 <section class="px-margin-desktop max-w-container-max mx-auto">
 <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-gutter" id="collectionGrid">
 {% for cat in categories %}
-<div class="perspective-card group cursor-pointer" data-category="{{ cat.name }}">
+<a href="{{ url_for('category_section_page', category_slug=cat.slug) }}" class="perspective-card group cursor-pointer block" data-category="{{ cat.name }}" data-count="{{ cat.live_count or 0 }}" data-order="{{ loop.index }}">
 <div class="card-inner relative rounded-xl bg-surface-container-low p-6 h-full flex flex-col justify-between overflow-hidden" style="background-color: #65360fa3;">
 <div class="absolute -right-4 -top-4 opacity-5 pointer-events-none select-none">
 
@@ -214,13 +214,13 @@
 <img class="w-full h-full object-contain scale-110 transition-transform duration-700 group-hover:scale-125" alt="{{ cat.name }}" src="{{ cat.image_url }}">
 </div>
 <div>
-<span class="font-label-caps text-label-caps text-white block mb-1">{{ cat.style_count }}</span>
+<span class="font-label-caps text-label-caps text-white block mb-1">{{ (cat.live_count ~ ' Styles') if cat.live_count else cat.style_count }}</span>
 <h3 class="inline-block bg-white/90 text-black font-headline-md text-headline-md px-3 py-2 rounded-xl">
     {{ cat.name }}
 </h3>
 </div>
 </div>
-</div>
+</a>
 {% endfor %}
 </div>
 </section>
@@ -287,6 +287,26 @@
                     const category = (card.getAttribute('data-category') || '').toLowerCase();
                     card.style.display = category.includes(term) ? 'block' : 'none';
                 });
+            });
+        }
+
+        // Sort Categories
+        const sortSelect = document.getElementById('categorySortSelect');
+        const collectionGrid = document.getElementById('collectionGrid');
+        if (sortSelect && collectionGrid) {
+            sortSelect.addEventListener('change', (e) => {
+                const mode = e.target.value;
+                const cards = Array.from(collectionGrid.querySelectorAll('.perspective-card'));
+                cards.sort((a, b) => {
+                    if (mode === 'az') {
+                        return (a.dataset.category || '').localeCompare(b.dataset.category || '');
+                    }
+                    if (mode === 'count') {
+                        return Number(b.dataset.count || 0) - Number(a.dataset.count || 0);
+                    }
+                    return Number(a.dataset.order || 0) - Number(b.dataset.order || 0);
+                });
+                cards.forEach(c => collectionGrid.appendChild(c));
             });
         }
 

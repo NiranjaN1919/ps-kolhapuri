@@ -342,11 +342,11 @@
 <div class="group cursor-pointer">
 <div class="aspect-[4/5] bg-[#F9F9F9] relative overflow-hidden p-8 flex items-center justify-center transition-all duration-500 group-hover:shadow-lg">
 <div class="absolute top-4 left-4 bg-tertiary-fixed text-[10px] font-bold px-2 py-1 rounded-sm">BESTSELLER</div>
-<button class="absolute top-4 right-4 text-on-surface-variant hover:text-secondary transition-colors">
-<span class="material-symbols-outlined">favorite</span>
+<button type="button" onclick="toggleFavoriteHome('4', this)" class="absolute top-4 right-4 z-10 {% if '4' in (favorite_ids or []) %}text-secondary{% else %}text-on-surface-variant{% endif %} hover:text-secondary transition-colors" title="Save to Favorites">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' {% if '4' in (favorite_ids or []) %}1{% else %}0{% endif %}">favorite</span>
 </button>
 <img class="w-full h-full object-contain transition-transform duration-700 group-hover:scale-110" data-alt="A clean product shot of the 'Maharaja Gold' Kolhapuri chappal, featuring vibrant yellow-gold leather and traditional red wool pom-poms. The leather is soft and hand-tooled. The lighting is bright and even, casting a soft shadow on the white background. High-end e-commerce style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAoNJ7TQ2TEP8TQhTd25B52dCYR8EhDh9Y7wuGj5r6yboJNorR3ZPJqPyPDORVKqP5cefNan_x3NPKu1aXKm46ebGd-Q-MaffegVt-qksesNJn15N_MjmSNUdXzolZgoDCC7VWwL7Fs-I4svIhS1GIws7928H6KSedOXmGEDoeIOo5rKXjHafPAAEpC0ybXgF_WNMX1Bf0r2K8LNTgWPrcxOvdnE7y0Pbfm593UmzbbTm6zHv14pnMlk8PNzMqzYvUP_rZV6CeFCf9g"/>
-<div class="absolute bottom-0 left-0 right-0 p-4 translate-y-full group-hover:translate-y-0 transition-transform bg-primary text-white text-center font-label-caps text-[10px] py-3">
+<div onclick="quickAddHome('4', this)" class="absolute bottom-0 left-0 right-0 p-4 translate-y-full group-hover:translate-y-0 transition-transform bg-primary text-white text-center font-label-caps text-[10px] py-3">
                             QUICK ADD TO CART
                         </div>
 </div>
@@ -361,8 +361,11 @@
 <!-- Product Card 2 -->
 <div class="group cursor-pointer">
 <div class="aspect-[4/5] bg-[#F9F9F9] relative overflow-hidden p-8 flex items-center justify-center transition-all duration-500 group-hover:shadow-lg">
+<button type="button" onclick="toggleFavoriteHome('PS-M003', this)" class="absolute top-4 right-4 z-10 {% if 'PS-M003' in (favorite_ids or []) %}text-secondary{% else %}text-on-surface-variant{% endif %} hover:text-secondary transition-colors" title="Save to Favorites">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' {% if 'PS-M003' in (favorite_ids or []) %}1{% else %}0{% endif %}">favorite</span>
+</button>
 <img class="w-full h-full object-contain transition-transform duration-700 group-hover:scale-110" data-alt="A high-quality product shot of a dark chocolate brown T-strap Kolhapuri sandal with minimalist stitching and a double-layered sole. The leather has a beautiful matte finish. The image is bright and professional, set against a neutral grey-white background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBrLbwUwXVbyXPUj1WZ5g8KYhGmW9AgwYS0ApPoQ9jHd98d5mdN0-lqGgO7vNTZuBs4OZnbrxmg7kf6eI7hNIDNuk25s1wnpVTd0ccyA9F_bFGF3Fhhs6allHPiNZHYDNys4HAdLc6Ovp5W6STrLu3No19nL6XELNoG6GixoH1GUodNNUKkuKC_l76TZGA6sjaw_d884ZxWm9lMHruJLTnrBrYsm_nhmYhjx9DXwJAe9E3R-_IBBw5FA6wBZX8v238TBv00AxY998n7"/>
-<div class="absolute bottom-0 left-0 right-0 p-4 translate-y-full group-hover:translate-y-0 transition-transform bg-primary text-white text-center font-label-caps text-[10px] py-3">
+<div onclick="quickAddHome('PS-M003', this)" class="absolute bottom-0 left-0 right-0 p-4 translate-y-full group-hover:translate-y-0 transition-transform bg-primary text-white text-center font-label-caps text-[10px] py-3">
                             QUICK ADD TO CART
                         </div>
 </div>
@@ -378,8 +381,11 @@
 <div class="group cursor-pointer">
 <div class="aspect-[4/5] bg-[#F9F9F9] relative overflow-hidden p-8 flex items-center justify-center transition-all duration-500 group-hover:shadow-lg">
 <div class="absolute top-4 left-4 bg-secondary text-white text-[10px] font-bold px-2 py-1 rounded-sm">-20% OFF</div>
+<button type="button" onclick="toggleFavoriteHome('PS-M004', this)" class="absolute top-4 right-4 z-10 {% if 'PS-M004' in (favorite_ids or []) %}text-secondary{% else %}text-on-surface-variant{% endif %} hover:text-secondary transition-colors" title="Save to Favorites">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' {% if 'PS-M004' in (favorite_ids or []) %}1{% else %}0{% endif %}">favorite</span>
+</button>
 <img class="w-full h-full object-contain transition-transform duration-700 group-hover:scale-110" data-alt="A detailed studio photograph of a tan leather Kolhapuri chappal with intricate hand-woven braiding along the straps. The sole shows a natural cork-infused comfort layer. The lighting is warm and invites a sense of touch and quality. Neutral background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA_UyEUR-lvhThKVfcMaDRUQYpX_MMsIjeJO93MzKTr0Wtc-skkfTmMVw9nQxf2cfMoxVWmx9jTXm0VaLvW1j2hLFb58OkSEouR3M_MLknCmeW08eRtvucLehjuI8W1lMrYM2VRVMTfO6cXUJumtTfzH3lmGv_dfgl0hMXITlLgtBqANNcbf4meM9ZShTFhRCsd63djKQoQ9y361szCj6WN2h0SC8Crnc7ANImcuMFUEF1o41BeHtpPg8FT0-yW5WAiQQf5NZowO8Sh"/>
-<div class="absolute bottom-0 left-0 right-0 p-4 translate-y-full group-hover:translate-y-0 transition-transform bg-primary text-white text-center font-label-caps text-[10px] py-3">
+<div onclick="quickAddHome('PS-M004', this)" class="absolute bottom-0 left-0 right-0 p-4 translate-y-full group-hover:translate-y-0 transition-transform bg-primary text-white text-center font-label-caps text-[10px] py-3">
                             QUICK ADD TO CART
                         </div>
 </div>
@@ -397,8 +403,11 @@
 <!-- Product Card 4 -->
 <div class="group cursor-pointer">
 <div class="aspect-[4/5] bg-[#F9F9F9] relative overflow-hidden p-8 flex items-center justify-center transition-all duration-500 group-hover:shadow-lg">
+<button type="button" onclick="toggleFavoriteHome('PS-M001', this)" class="absolute top-4 right-4 z-10 {% if 'PS-M001' in (favorite_ids or []) %}text-secondary{% else %}text-on-surface-variant{% endif %} hover:text-secondary transition-colors" title="Save to Favorites">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' {% if 'PS-M001' in (favorite_ids or []) %}1{% else %}0{% endif %}">favorite</span>
+</button>
 <img class="w-full h-full object-contain transition-transform duration-700 group-hover:scale-110" data-alt="A premium photograph of a jet-black polished leather Kolhapuri chappal with silver-colored metallic details and traditional embroidery. The image is sophisticated and moody, with the product being the hero under a focused spotlight. Minimalist white-light-grey backdrop." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBQSFABSzwiFCQMDFmaLnnAmubuu58PcPZIood5TIRAC4DeGEvbpRRKVN3MSp92UaInJOtOyPtqtTxjLCjyKVSroKDD-3UfQymVhvx7A9tD3QcPLUrm56tKCP7TEWgOZEMMumxzadT60h0iQtNIN2ohL7JLdf2HK9QJ4dZuzvuAX7lZBSjUxVTlqSpNWVqOZ3UNUV7lI6D0ZRjsDZpTofutc1A4xP0t4-cNZI9GfE80ZhflWn5TyWjA5w-Ao_JgwPJsAMLMsoury0S_"/>
-<div class="absolute bottom-0 left-0 right-0 p-4 translate-y-full group-hover:translate-y-0 transition-transform bg-primary text-white text-center font-label-caps text-[10px] py-3">
+<div onclick="quickAddHome('PS-M001', this)" class="absolute bottom-0 left-0 right-0 p-4 translate-y-full group-hover:translate-y-0 transition-transform bg-primary text-white text-center font-label-caps text-[10px] py-3">
                             QUICK ADD TO CART
                         </div>
 </div>
@@ -479,5 +488,40 @@
                 header.classList.remove('shadow-md');
             }
         });
+
+        function toggleFavoriteHome(productId, btn) {
+            fetch('/toggle-favorite', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ product_id: productId })
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.success && btn) {
+                    const icon = btn.querySelector('.material-symbols-outlined');
+                    btn.classList.toggle('text-secondary', data.favorited);
+                    btn.classList.toggle('text-on-surface-variant', !data.favorited);
+                    if (icon) {
+                        icon.style.fontVariationSettings = data.favorited ? "'FILL' 1" : "'FILL' 0";
+                    }
+                }
+            });
+        }
+
+        function quickAddHome(productId, el) {
+            fetch('/add-to-cart', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ product_id: productId })
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.success && el) {
+                    const prev = el.textContent;
+                    el.textContent = 'ADDED TO CART';
+                    setTimeout(() => { el.textContent = prev; }, 1200);
+                }
+            });
+        }
     </script>
 </body></html>
